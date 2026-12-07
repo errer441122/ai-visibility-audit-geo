@@ -195,13 +195,20 @@ def _http_post(url: str, headers: dict, body: dict, timeout: int = 45) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+SECRET_RE = re.compile(r"(AIza[0-9A-Za-z_-]{20,}|sk-ant-[0-9A-Za-z_-]{15,}|sk-[0-9A-Za-z_-]{15,}|pat-[a-z0-9-]{15,}|key=[^&\s\"']+)")
+
+
+def redact_secrets(text: str) -> str:
+    return SECRET_RE.sub("[REDACTED]", text)
+
+
 def query_engine(engine: str, prompt: str) -> tuple[str, list[str]]:
     """Query one live web-search-enabled AI engine and return (answer_text, cited_urls)."""
     if engine == "gemini":
         key = os.environ["GEMINI_API_KEY"]
         data = _http_post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}",
-            {},
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            {"x-goog-api-key": key},
             {"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}]},
         )
         cand = (data.get("candidates") or [{}])[0]
@@ -336,6 +343,7 @@ def main(argv: list[str] | None = None) -> int:
                         })
                         print(f"  [ok] {engine:<10} {q['id']} run {run_idx}/{args.runs}")
                     except Exception as exc:
+                        safe_err = redact_secrets(str(exc))[:250]
                         records.append({
                             "query_id": q["id"],
                             "intent": q["intent"],
@@ -344,11 +352,11 @@ def main(argv: list[str] | None = None) -> int:
                             "engine": engine,
                             "run_index": run_idx,
                             "status": "error",
-                            "error": str(exc)[:250],
+                            "error": safe_err,
                             "answer_text": "",
                             "cited_urls": [],
                         })
-                        print(f"  [error] {engine:<10} {q['id']} run {run_idx}/{args.runs}: {exc}")
+                        print(f"  [error] {engine:<10} {q['id']} run {run_idx}/{args.runs}: {safe_err}")
 
     summary = score_audit(config, records)
     bundle = {

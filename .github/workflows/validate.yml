@@ -23,11 +23,16 @@ jobs:
       - name: Verify live benchmark CSV, raw JSON evidence, and repo hygiene
         run: |
           python - <<'PY'
-          import csv, json
+          import csv, json, re
+          from pathlib import Path
           rows = list(csv.DictReader(open('case-studies/saas-ai-crawler-benchmark.csv')))
           assert len(rows) == 5, rows
           raw = json.load(open('data/crawler-audit-raw.json'))
           assert len(raw) == 5 and [r['domain'] for r in raw] == [r['domain'] for r in rows]
+          secret_re = re.compile(r'(AIza[0-9A-Za-z_-]{20,}|sk-ant-[0-9A-Za-z_-]{15,}|sk-[0-9A-Za-z_-]{15,})')
+          for p in Path('data').rglob('*'):
+              if p.is_file():
+                  assert not secret_re.search(p.read_text(encoding='utf-8', errors='ignore')), f'Secret pattern in {p}'
           PY
           test -f docs/index.html
           test ! -f .env
