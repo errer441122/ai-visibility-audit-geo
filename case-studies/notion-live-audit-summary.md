@@ -1,74 +1,32 @@
-# Live Multi-Engine GEO Audit Case Study: Notion (Productivity & Knowledge Management)
+# Notion Audit Note — Why the Earlier June 2026 Single-Run Readout Was Retired
 
-**Audit date:** June 2026 (Italy market · Italian language queries)  
-**Engines queried with live web search:** Google Gemini · OpenAI GPT · Perplexity  
-**Competitive set:** Notion (target) vs. ClickUp, Airtable, Coda  
-**Queries evaluated:** 15 total (14 answered, 1 provider error transparently flagged); branded queries explicitly excluded from Share of Voice.  
-**Sample size:** 5 queries per engine, 15 answers in all. That is small: read the numbers as a direction, not a precise measurement. A client audit uses more queries and repeated runs.
+An earlier version of this repository published a summary readout from a **June 2026 local-prototype run** (`assets/ui-landing.png`, `assets/ui-report-top.png`) that queried 5 Italian productivity prompts once across Gemini, OpenAI GPT, and Perplexity.
 
----
+During a technical self-audit, three methodological and mathematical problems were identified in that early prototype output:
 
-## 1. Executive Scorecard
+1. **Sample size contradicted our own methodology:** The framework requires multi-run sampling (2–3 repetitions), paraphrase variants, and 4 engines including Claude. The June prototype ran 5 queries × 1 run × 0 paraphrases across 3 engines without archiving raw JSON responses.
+2. **Gap & error-denominator inconsistencies:** The prototype UI flagged 3 unbranded queries as "absent" even when at least one engine mentioned Notion (mixing *engine-specific gaps* with *all-engine absence*), and displayed Perplexity's provider error on the branded query (`recensioni Notion`) alongside a `33%` non-branded figure (`1/3`) that conflicted with having 4 non-branded answers.
+3. **Unauditable Share of Voice weighting:** Without saved raw responses, the prototype's rounded Share of Voice percentages (`53% / 27% / 15% / 5%`) could not be reproduced from simple integer non-branded mention counts.
 
-| Metric | Value | Definition |
-| --- | --- | --- |
-| **Non-Branded AI Share of Voice** | **53%** | Share of total competitor mentions on unbranded category queries |
-| **Non-Branded Visibility Rate** | **53%** | Share of unbranded queries where Notion appears (average of the three engines) |
-| **Average Mention Position** | **1.4** | Average rank when mentioned (`1.0` = top recommendation) |
-| **Direct Brand Domain Citations** | **2 answers** | Answers explicitly citing `notion.so` as a source |
-| **High-Priority Content Gaps** | **3 queries** | High-intent unbranded queries where Notion is absent |
-
-### Visibility Divergence by AI Engine
-| AI Engine | Overall Visibility | Non-Branded Detail |
-| --- | ---: | --- |
-| **Google Gemini** | **80%** | Non-branded 75% · 9 mentions · 5/5 responses |
-| **OpenAI GPT** | **60%** | Non-branded 50% · 6 mentions · 5/5 responses |
-| **Perplexity** | **50%** | Non-branded 33% · 4 mentions · 4/5 responses |
-
-> **Operational takeaway:** A team checking only Google Gemini would assume Notion dominates at 80%. Checking Perplexity reveals only **33% non-branded visibility** — proving why multi-engine monitoring is mandatory.
-
-### Competitive Share of Voice (Unbranded Queries)
-| Rank | Brand | Share of Voice | Mentions (all answers, branded included) | Avg. Position |
-| ---: | --- | ---: | ---: | ---: |
-| 1 | **Notion** | **53%** | 19 | 1.4 |
-| 2 | **ClickUp** | **27%** | 11 | 2.1 |
-| 3 | **Airtable** | **15%** | 6 | 2.8 |
-| 4 | **Coda** | **5%** | 2 | 3.5 |
-
-> **How share of voice is computed:** a brand's mentions in the non-branded answers ÷ the mentions of all four brands in those same answers (the formula in the audit tool). The mention column counts every answer, the branded query included, so it does not divide into the percentages.
+Rather than leave unverifiable or contradictory numbers published, those figures have been **retired**.
 
 ---
 
-## 2. Source Gap Analysis (Where AI Models Actually Pull Consensus)
+## Running a Fresh, Auditable Multi-Run Audit
 
-Across the responses, AI engines relied primarily on **third-party publishers and software directories** rather than Notion's own domain:
+The open runner [`scripts/run_geo_audit.py`](../scripts/run_geo_audit.py) enforces all three fixes automatically and is regression-tested in [`tests/test_geo_tools.py`](../tests/test_geo_tools.py):
 
-| Cited Domain | Citation Count | Ownership | Strategic Implication |
-| --- | ---: | --- | --- |
-| `zapier.com` | **6** | Third-party comparison | Primary consensus driver — target updated comparison guides & feature accuracy |
-| `pcmag.com` | **4** | Editorial review | High authority for B2B validation |
-| `techradar.com` | **3** | Editorial review | Frequently pulled into "best tool for..." answers |
-| `notion.so` | **2** | **Owned domain** | Under-cited relative to 53% brand mention share — needs structured FAQ & pricing data |
-| `g2.com` | **2** | Review directory | Critical for B2B buyer verification |
-| `capterra.it` | **1** | Local IT directory | Strong local Italian signal for non-English queries |
+- **Raw evidence saved by default:** Every prompt variant, run index, provider status, answer text, and cited URL is stored in `data/geo-audit-raw.json`.
+- **Branded errors isolated from non-branded denominators:** Provider errors on branded queries are reported in `branded_errors` and never shrink `non_branded_answered`.
+- **Strict gap taxonomy:** `all_engine_gaps` lists only intents with `0` hits across every answered run; partial coverage is separated into `engine_specific_gaps` and `wording_sensitive_intents`.
+- **Exact integer Share of Voice:** Computed strictly from non-branded mention counts so every percentage can be checked by hand.
 
----
+### Commands
 
-## 3. Content Gaps Identified (High-Intent Unbranded Queries)
+```bash
+# 1. Inspect the upfront upper-bound API cost ceiling (zero network calls)
+python scripts/run_geo_audit.py --config data/query-set-productivity-it.json --runs 2
 
-| Priority | Unbranded Query | Current Outcome | Actionable Opportunity |
-| --- | --- | --- | --- |
-| **HIGH** | *"come centralizzare le informazioni del team"* | Notion absent; **ClickUp cited alone** | Publish a structured Italian "answer-first" team-wiki playbook with real templates and comparison tables |
-| **HIGH** | *"automazione task ripetitivi per team"* | **Whitespace** (none of the 4 brands cited) | First-mover opportunity: create a dedicated workflow-automation guide targeting team operations |
-| **MEDIUM** | *"quanto costa un software di knowledge management"* | Notion absent (key pricing terms missing from retrieved snippets) | Build a transparent Italian pricing & TCO comparison page with `FAQPage` JSON-LD |
-
----
-
-## 4. 4-Week Execution Plan (From Diagnosis to Measurable Re-Audit)
-
-| Week | Action | Owner | Deliverable |
-| --- | --- | --- | --- |
-| **Week 1** | On-site optimization + practical guide | SEO / Content | Add explicit answer-first FAQs & structured schema to key Italian pages; publish *"Come centralizzare le informazioni del team"* |
-| **Week 2** | Pricing & comparison page | Content | Publish clear Italian pricing/FAQ page answering *"quanto costa un software di knowledge management"* |
-| **Week 3** | Source Gap outreach (Digital PR) | Founder / PR | Pitch updated comparisons & Italian review refresh on top cited domains (`zapier.com`, `g2.com`, `capterra.it`) |
-| **Week 4** | Controlled re-audit | Marketing Ops | Re-run the **exact same locked query set** across Gemini, GPT, and Perplexity to measure real before/after deltas |
+# 2. Configure one or more keys in .env (see .env.example) and execute live
+python scripts/run_geo_audit.py --config data/query-set-productivity-it.json --runs 2 --live --out data/geo-audit-raw.json
+```

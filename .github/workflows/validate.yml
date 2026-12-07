@@ -1,4 +1,4 @@
-name: Validate Showcase
+name: Validate GEO Toolkit & Benchmark
 
 on:
   push:
@@ -11,11 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify CSV benchmark integrity and required assets
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests for crawler audit, log parser, and GEO scorer invariants
+        run: python -m unittest discover -s tests -v
+      - name: Run offline server-log parser and dry-run multi-run GEO planner
         run: |
-          python3 -c "import csv; rows=list(csv.DictReader(open('case-studies/saas-ai-crawler-benchmark.csv'))); assert len(rows)==5, rows"
-          test -f assets/ui-landing.png
-          test -f assets/ui-report-top.png
+          python scripts/parse_ai_crawler_logs.py data/sample-access.log
+          python scripts/run_geo_audit.py --config data/query-set-productivity-it.json --runs 2
+      - name: Verify live benchmark CSV, raw JSON evidence, and repo hygiene
+        run: |
+          python - <<'PY'
+          import csv, json
+          rows = list(csv.DictReader(open('case-studies/saas-ai-crawler-benchmark.csv')))
+          assert len(rows) == 5, rows
+          raw = json.load(open('data/crawler-audit-raw.json'))
+          assert len(raw) == 5 and [r['domain'] for r in raw] == [r['domain'] for r in rows]
+          PY
           test -f docs/index.html
           test ! -f .env
           test ! -f PLAYBOOK.md

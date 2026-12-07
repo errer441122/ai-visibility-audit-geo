@@ -1,0 +1,181 @@
+[
+  {
+    "brand": "Asana",
+    "domain": "asana.com",
+    "checked_at": "2026-12-07T16:34:16.491788+00:00",
+    "robots_status": 200,
+    "robots_bytes": 1746,
+    "llms_txt_status": 200,
+    "llms_txt_bytes": 24717,
+    "named_ai_bots": [
+      "Amazonbot",
+      "Applebot-Extended",
+      "CCBot",
+      "ChatGPT-User",
+      "Claude-SearchBot",
+      "Claude-User",
+      "ClaudeBot",
+      "DuckAssistBot",
+      "GPTBot",
+      "Google-Extended",
+      "Meta-ExternalAgent",
+      "MistralAI-User",
+      "OAI-SearchBot",
+      "Perplexity-User",
+      "PerplexityBot"
+    ],
+    "sitemaps": [
+      "https://asana.com/sitemap-index.xml"
+    ],
+    "verdict": {
+      "brand": "Asana",
+      "domain": "asana.com",
+      "verified_date": "2026-12-07",
+      "robots_status": 200,
+      "robots_rule_count": 32,
+      "explicit_ai_agent_rules": "yes (15 bots)",
+      "oai_searchbot": "allow_public",
+      "perplexitybot": "allow_public",
+      "claude_searchbot": "allow_public",
+      "gptbot": "allow_public",
+      "amazonbot": "allow_public",
+      "utm_params_blocked": "no",
+      "llms_txt_status": 200,
+      "llms_txt_bytes": 24717,
+      "sitemap_count": 1
+    }
+  },
+  {
+    "brand": "Notion",
+    "domain": "notion.so",
+    "checked_at": "2026-12-07T16:34:17.502430+00:00",
+    "robots_status": 200,
+    "robots_bytes": 1136,
+    "llms_txt_status": 200,
+    "llms_txt_bytes": 6780,
+    "named_ai_bots": [
+      "Amazonbot"
+    ],
+    "sitemaps": [
+      "https://sitemaps.notion.com/sitemap-categories.xml",
+      "https://sitemaps.notion.com/sitemap-collections.xml",
+      "https://www.notion.com/blog/sitemap.xml",
+      "https://www.notion.com/customers/sitemap.xml",
+      "https://www.notion.com/help/sitemap.xml",
+      "https://www.notion.com/md/sitemap.xml",
+      "https://www.notion.com/pages/sitemap.xml",
+      "https://www.notion.com/product/sitemap.xml",
+      "https://www.notion.com/releases/sitemap.xml",
+      "https://www.notion.com/sitemap.xml",
+      "https://www.notion.com/use-case/sitemap.xml"
+    ],
+    "verdict": {
+      "brand": "Notion",
+      "domain": "notion.so",
+      "verified_date": "2026-12-07",
+      "robots_status": 200,
+      "robots_rule_count": 17,
+      "explicit_ai_agent_rules": "partial (Amazonbot)",
+      "oai_searchbot": "allow_wildcard",
+      "perplexitybot": "allow_wildcard",
+      "claude_searchbot": "allow_wildcard",
+      "gptbot": "allow_wildcard",
+      "amazonbot": "disallow",
+      "utm_params_blocked": "no",
+      "llms_txt_status": 200,
+      "llms_txt_bytes": 6780,
+      "sitemap_count": 11
+    }
+  },
+  {
+    "brand": "ClickUp",
+    "domain": "clickup.com",
+    "checked_at": "2026-12-07T16:34:18.309562+00:00",
+    "robots_status": 200,
+    "robots_bytes": 1336,
+    "llms_txt_status": 200,
+    "llms_txt_bytes": 8843,
+    "named_ai_bots": [],
+    "sitemaps": [
+      "https://clickup.com/news-sitemap.xml",
+      "https://clickup.com/sitemap.xml"
+    ],
+    "verdict": {
+      "brand": "ClickUp",
+      "domain": "clickup.com",
+      "verified_date": "2026-12-07",
+      "robots_status": 200,
+      "robots_rule_count": 37,
+      "explicit_ai_agent_rules": "no",
+      "oai_searchbot": "allow_wildcard",
+      "perplexitybot": "allow_wildcard",
+      "claude_searchbot": "allow_wildcard",
+      "gptbot": "allow_wildcard",
+      "amazonbot": "allow_wildcard",
+      "utm_params_blocked": "yes",
+      "llms_txt_status": 200,
+      "llms_txt_bytes": 8843,
+      "sitemap_count": 2
+    }
+  },
+  {
+    "brand": "Airtable",
+    "domain": "airtable.com",
+    "checked_at": "2026-12-07T16:34:19.277018+00:00",
+    "robots_status": 200,
+    "robots_bytes": 506,
+    "llms_txt_status": 404,
+    "llms_txt_bytes": 0,
+    "named_ai_bots": [],
+    "sitemaps": [
+      "https://airtable.com/sitemap.xml"
+    ],
+    "verdict": {
+      "brand": "Airtable",
+      "domain": "airtable.com",
+      "verified_date": "2026-12-07",
+      "robots_status": 200,
+      "robots_rule_count": 19,
+      "explicit_ai_agent_rules": "no",
+      "oai_searchbot": "allow_wildcard",
+      "perplexitybot": "allow_wildcard",
+      "claude_searchbot": "allow_wildcard",
+      "gptbot": "allow_wildcard",
+      "amazonbot": "allow_wildcard",
+      "utm_params_blocked": "yes",
+      "llms_txt_status": 404,
+      "llms_txt_bytes": 0,
+      "sitemap_count": 1
+    }
+  },
+  {
+    "brand": "Coda",
+    "domain": "coda.io",
+    "checked_at": "2026-12-07T16:34:20.346064+00:00",
+    "robots_status": 200,
+    "robots_bytes": 122,
+    "llms_txt_status": 404,
+    "llms_txt_bytes": 0,
+    "named_ai_bots": [],
+    "sitemaps": [
+      "https://coda.io/sitemap-index.xml"
+    ],
+    "verdict": {
+      "brand": "Coda",
+      "domain": "coda.io",
+      "verified_date": "2026-12-07",
+      "robots_status": 200,
+      "robots_rule_count": 4,
+      "explicit_ai_agent_rules": "no",
+      "oai_searchbot": "allow_wildcard",
+      "perplexitybot": "allow_wildcard",
+      "claude_searchbot": "allow_wildcard",
+      "gptbot": "allow_wildcard",
+      "amazonbot": "allow_wildcard",
+      "utm_params_blocked": "no",
+      "llms_txt_status": 404,
+      "llms_txt_bytes": 0,
+      "sitemap_count": 1
+    }
+  }
+]

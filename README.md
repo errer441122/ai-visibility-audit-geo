@@ -1,78 +1,65 @@
-# AI Visibility Audit — GEO Methodology & Real-Brand Case Studies
+# AI Visibility Audit — GEO Toolkit, Methodology & Live AI-Crawler Benchmark
 
-🇮🇹 **In italiano:** misura quanto spesso Gemini, GPT, Perplexity e Claude consigliano un marchio e quali fonti citano, con un audit reale su Notion. [Apri la pagina in italiano](https://errer441122.github.io/ai-visibility-audit-geo/?lang=it)
+🇮🇹 **In italiano:** toolkit Python riproducibile per Generative Engine Optimization (GEO / AEO): audit live `robots.txt` e `/llms.txt`, parser dei log server per 18 crawler AI e runner multi-run con JSON grezzi verificabili per Gemini, GPT, Perplexity e Claude. [Apri la pagina in italiano](https://errer441122.github.io/ai-visibility-audit-geo/?lang=it)
 
-> **Public Methodology & Case Study Showcase.** The full multi-tenant application behind this work is maintained in a private repository for commercial use. This repository documents the measurement framework, anti-roadmap, live product outputs, and verifiable real-brand AI search benchmarks.
+> **What is real and runnable here:** this repository contains **open, zero-dependency Python tooling** (`scripts/`), CI-verified unit tests (`tests/`), a **live-fetched 5-brand SaaS `robots.txt` & `/llms.txt` benchmark** (`case-studies/saas-ai-crawler-benchmark.csv` + raw timestamped JSON in `data/crawler-audit-raw.json`), an interactive RFC 9309 `robots.txt` builder on GitHub Pages, and the GEO measurement framework.
+>
+> **Scope note on the earlier local prototype:** an earlier June 2026 local-only prototype UI (`assets/ui-landing.png`, `assets/ui-report-top.png`) ran a small 5-query single-run Notion check without archiving raw responses. Those single-run figures have been **retired** after a self-audit caught small-sample and aggregation inconsistencies (see [`case-studies/notion-live-audit-summary.md`](case-studies/notion-live-audit-summary.md)) and replaced by the open, auditable multi-run runner in [`scripts/run_geo_audit.py`](scripts/run_geo_audit.py).
 
-**[Explore the interactive showcase page](https://errer441122.github.io/ai-visibility-audit-geo/)**
+**[Explore the interactive showcase & `robots.txt` builder](https://errer441122.github.io/ai-visibility-audit-geo/)**
 
-[![The showcase page: Notion named in 75% of Gemini answers, 50% on GPT and 33% on Perplexity for the same questions](assets/page.png)](https://errer441122.github.io/ai-visibility-audit-geo/)
+---
 
-> **Live Testing & Scope:** Both real-brand datasets in this repository were collected **live**: the Notion multi-engine Share of Voice & Source Gap readout ran through the private *AI Visibility Audit* application against Google Gemini, OpenAI GPT, and Perplexity live web search; the 5-brand SaaS `robots.txt` & `/llms.txt` benchmark (`case-studies/saas-ai-crawler-benchmark.csv`) was verified live via HTTP on 2026-11-20. Commercial application source code stays private.
+## Reproducible Python Toolkit (`scripts/`, pure standard library)
+
+Every core layer of the GEO methodology is runnable from the command line with zero third-party packages:
+
+| Tool | Command | What it does |
+| --- | --- | --- |
+| **1. Live AI-Crawler Governance Audit** | `python scripts/audit_ai_crawlers.py --csv case-studies/saas-ai-crawler-benchmark.csv --json data/crawler-audit-raw.json` | Fetches live HTTPS `robots.txt` and `/llms.txt`, parses RFC 9309 named `User-agent` groups vs `*` fallback, detects UTM crawl-budget blocks and sitemap counts, and saves raw timestamped evidence. |
+| **2. Server Log AI-Crawler Parser** | `python scripts/parse_ai_crawler_logs.py data/sample-access.log` | Parses Nginx/Apache Combined Log Format and Cloudflare Logpush NDJSON to classify **18 vendor-documented AI crawlers** (`ai_search`, `live_user_fetch`, `model_training`), status classes, top paths, and `403`/`404` blocks invisible to GA4. |
+| **3. Multi-Run & Paraphrase GEO Runner** | `python scripts/run_geo_audit.py` *(dry-run)* · `python scripts/run_geo_audit.py --live --runs 2` | Computes upfront API cost ceiling before execution; in `--live` mode queries Gemini, OpenAI GPT, Perplexity and/or Claude across locked non-branded query variants, archives raw responses, and enforces strict mathematical invariants (branded errors never alter non-branded denominators; Share of Voice sums from integer mentions; all-engine gaps separated from engine-specific gaps). |
+
+Run the full test suite locally (also executed in GitHub Actions CI):
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/parse_ai_crawler_logs.py data/sample-access.log
+python scripts/run_geo_audit.py
+```
 
 ---
 
 ## The Business Problem
 
-Buyers increasingly ask **ChatGPT, Google Gemini, Perplexity, and Claude** for category recommendations (*"best workspace software for startups"*, *"best CRM for e-commerce"*) before clicking a traditional Google result. Yet most marketing teams face three blind spots:
+Buyers increasingly ask **ChatGPT, Google Gemini, Perplexity, and Claude** for category recommendations before clicking a traditional Google result. Most teams face three blind spots:
 
-1. **Single-prompt vanity scores:** Asking an LLM once produces a lottery ticket. A 2026 paper on LLM text annotation (Camuffo, Gambardella et al., *Variance-Aware LLM Annotation for Strategy Research*, arXiv 2601.02370) found that small design choices such as prompt phrasing or model selection shift results by **12–85 percentage points**. It does not measure brand visibility, but brand-recommendation answers come from the same models, so I treat one answer as one sample, not a score.
-2. **Missing the Source Layer:** B2B buyers validate AI answers on third-party sources (*Forrester, The State of Business Buying 2026*). Appearing in the **third-party domains the AI cites** matters as much as being named in the text.
-3. **GA4 is blind to AI crawlers:** AI retrieval and training bots (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `GPTBot`) do not execute JavaScript, so GA4 records zero visits from them — only server logs and `robots.txt` audits reveal whether AI engines can actually read your key pages.
-
-![AI Visibility Audit — product interface showing live multi-engine Notion audit](assets/ui-landing.png)
+1. **Single-prompt vanity scores:** Asking an LLM once produces a noisy sample. Research on LLM annotation variance (Camuffo, Gambardella et al., *Variance-Aware LLM Annotation for Strategy Research*, arXiv 2601.02370) shows small prompt/model choices shift outputs by **12–85 percentage points**; while that paper studies text annotation rather than brand visibility, the same underlying variance makes single-run visibility scores unreliable.
+2. **Missing the Source Layer:** B2B buyers validate AI answers on third-party sources (*Forrester, The State of Business Buying 2026*). Tracking **which external domains AI engines cite** turns GEO into concrete Digital PR, directory, and comparison-page priorities.
+3. **GA4 is blind to AI crawlers:** AI retrieval and training bots (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `GPTBot`) do not execute JavaScript, so GA4 records zero visits from them — only `robots.txt` audits and server logs show what AI engines can actually read.
 
 ---
 
-## Core Measurement Methodology
+## Live-Verified 5-Brand SaaS AI Crawler Benchmark (`2026-12-07`)
 
-Full specification: [`methodology/geo-measurement-framework.md`](methodology/geo-measurement-framework.md)
+Generated live by [`scripts/audit_ai_crawlers.py`](scripts/audit_ai_crawlers.py) · Raw data: [`case-studies/saas-ai-crawler-benchmark.csv`](case-studies/saas-ai-crawler-benchmark.csv) · Timestamped JSON: [`data/crawler-audit-raw.json`](data/crawler-audit-raw.json) · Write-up: [`case-studies/saas-ai-crawler-benchmark.md`](case-studies/saas-ai-crawler-benchmark.md)
 
-| Pillar | What It Measures | Why It Matters |
-| --- | --- | --- |
-| **Multi-Engine Live Grounding** | Queries **Google Gemini** (Google Search grounding), **OpenAI GPT** (web search), **Perplexity**, and **Anthropic Claude** | ChatGPT's share of B2B AI referrals is shifting rapidly toward Claude, Gemini, and Perplexity — single-engine tracking hides major blind spots |
-| **Non-Branded Share of Voice** | Strictly separates unbranded discovery queries from branded queries | Counting branded queries ("Notion reviews") artificially inflates visibility; real acquisition happens on unbranded category intent |
-| **Multi-Run & Paraphrase Stability** | Repeats each intent 2–3 times and across 1–3 prompt paraphrases | Reports explicit stability bands (*"cited in 2/3 runs"*) and flags wording-sensitive gaps instead of noisy single-run scores |
-| **Source Gap Analysis** | Maps the exact third-party domains driving AI answers + month-over-month citation turnover | Turns GEO from abstract theory into concrete Digital PR, review-platform, and comparison-content actions |
-| **Full-Chain Attribution (Logs → GSC → GA4)** | Connects **Server Log AI Crawler Parsing** (19 AI bots classified by Training / AI Search / User Fetch) + **Google Search Console** + **GA4 AI Referral Traffic** | Links the full funnel: *AI crawls the page → AI cites the brand → User arrives & converts* |
-
----
-
-## Real-Brand Evidence in This Repository
-
-### 1. Live Multi-Engine Audit Readout: Notion vs. ClickUp, Airtable & Coda
-Full readout: [`case-studies/notion-live-audit-summary.md`](case-studies/notion-live-audit-summary.md)
-
-- **Scope:** 15 live queries across **Google Gemini, OpenAI GPT, and Perplexity** (Italian market, productivity & knowledge management category), excluding branded queries from Share of Voice. **Small sample:** 5 queries per engine, 15 answers in all (1 provider error): read it as a direction, not a precise measurement.
-- **Headline findings:**
-  - **Non-branded AI Share of Voice** (each brand's share of the brand mentions inside non-branded answers): Notion **53%** (avg. position **1.4**) vs. ClickUp **27%** (avg. 2.1), Airtable **15%** (avg. 2.8), Coda **5%** (avg. 3.5).
-  - **Engine divergence** (Notion named, all 5 queries per engine): Gemini **80%** · OpenAI GPT **60%** · Perplexity **50%**; on non-branded queries only, 75% · 50% · 33%. A single-engine audit would mislead.
-  - **Source Gap:** `notion.so` was cited directly in only **2 answers**; third-party domains (`zapier.com` 6×, `pcmag.com` 4×, `techradar.com` 3×, `g2.com` 2×, `capterra.it` 1×) drove the majority of AI consensus.
-  - **Actionable Gaps:** Completely absent on high-intent unbranded queries (*"come centralizzare le informazioni del team"*, where ClickUp won; *"automazione task ripetitivi per team"*, open whitespace; *"quanto costa un software di knowledge management"*, missing clear pricing/FAQ markup).
-
-![Live Notion report view — strategic recommendations and content gaps](assets/ui-report-top.png)
-
-### 2. Live-Verified 5-Brand AI Crawler Benchmark (`robots.txt` & `/llms.txt`)
-Full audit & raw CSV (verified live on **2026-11-20**): [`case-studies/saas-ai-crawler-benchmark.md`](case-studies/saas-ai-crawler-benchmark.md) · [`case-studies/saas-ai-crawler-benchmark.csv`](case-studies/saas-ai-crawler-benchmark.csv)
-
-| Brand | Explicit AI Bot Rules in `robots.txt` | AI Search & Training Access | `/llms.txt` Status | Key Technical Observation |
-| --- | --- | --- | --- | --- |
-| **Asana** (`asana.com`) | **Yes — 17 named AI agents** (`OAI-SearchBot`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, etc.) | Public pages open; gated `/ebook/` & `/resources/thank-you` blocked | **200 OK** (24.7 KB) | Most mature AI-agent governance in the peer group |
-| **Notion** (`notion.so`) | Partial (`Amazonbot` explicitly disallowed; other AI bots allowed via `*`) | Open (11 segmented sitemaps incl. `/md/sitemap.xml`) | **200 OK** (6.8 KB) | Publishes a dedicated Markdown sitemap while blocking SEO scrapers (`AhrefsBot`, `SemrushBot`) |
-| **ClickUp** (`clickup.com`) | Wildcard (`User-agent: * Allow: /`) | Open; explicitly blocks `*utm_*`, `*fbclid=`, `*gclid=` | **200 OK** (8.8 KB) | Protects crawl budget from parameterized marketing URLs |
-| **Airtable** (`airtable.com`) | Minimal wildcard (6 rules) | Open (`/studio/`, `/api/` blocked) | **404 Not Found** | No explicit AI crawler segmentation |
-| **Coda** (`coda.io`) | Minimal wildcard (6 rules) | Open (`/docs`, `/d/` user workspaces blocked) | **404 Not Found** | Protects user documents without dedicated AI crawler rules |
+| Brand | `robots.txt` Directives | Explicit AI Agent Rules | Search Bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`) | `GPTBot` | `Amazonbot` | UTM Params Blocked | `/llms.txt` | Sitemaps |
+| --- | ---: | --- | --- | --- | --- | --- | --- | ---: |
+| **Asana** (`asana.com`) | 32 | **Yes (15 bots)** | `allow_public` | `allow_public` | `allow_public` | No | **200 OK** (24.7 KB) | 1 |
+| **Notion** (`notion.so`) | 17 | Partial (`Amazonbot`) | `allow_wildcard` | `allow_wildcard` | **Disallow** | No | **200 OK** (6.8 KB) | 11 |
+| **ClickUp** (`clickup.com`) | 37 | No (`*`) | `allow_wildcard` | `allow_wildcard` | `allow_wildcard` | **Yes** | **200 OK** (8.8 KB) | 2 |
+| **Airtable** (`airtable.com`) | 19 | No (`*`) | `allow_wildcard` | `allow_wildcard` | `allow_wildcard` | **Yes** | 404 | 1 |
+| **Coda** (`coda.io`) | 4 | No (`*`) | `allow_wildcard` | `allow_wildcard` | `allow_wildcard` | No | 404 | 1 |
 
 ---
 
 ## What I Deliberately Left Out (Anti-Roadmap)
 
-Methodological honesty is what makes GEO reporting defensible in executive meetings:
-
-1. **No fake "Prompt Volume" estimates:** AI platforms do not publish prompt search volumes. Reporting invented volume numbers breaks trust.
-2. **No `llms.txt` hype score:** Independent crawl studies (Ahrefs, June 2026) found ~97% of `llms.txt` files receive zero bot discovery requests; I log it as an informational observation, never as a primary ranking KPI.
-3. **No autonomous AI CMS publishing:** Publishing unreviewed AI articles damages B2B brand authority; the output is structured editorial briefs and 4-week execution plans reviewed by humans.
-4. **Honest measurement boundaries:** API responses with live web search closely reflect real citation sources, but differ slightly from personalized consumer chat sessions; GA4 AI referral traffic is always reported as a **minimum floor** (many AI surfaces strip referrers).
+1. **No fake "Prompt Volume" estimates:** AI platforms do not publish prompt search volumes.
+2. **No `llms.txt` hype score:** Independent crawl studies (Ahrefs, June 2026) found ~97% of `llms.txt` files receive zero bot discovery requests; logged strictly as an informational signal.
+3. **No autonomous AI CMS publishing:** Publishing unreviewed AI articles damages B2B authority; outputs are structured briefs reviewed by humans.
+4. **Honest measurement boundaries:** API responses with live web search reflect real retrieval sources, but differ from personalized consumer chat sessions; GA4 AI referral traffic is always reported as a **minimum floor**.
 
 ---
 
@@ -80,13 +67,19 @@ Methodological honesty is what makes GEO reporting defensible in executive meeti
 
 | Path | Content |
 | --- | --- |
-| [`methodology/geo-measurement-framework.md`](methodology/geo-measurement-framework.md) | Complete GEO measurement protocol, 19-bot AI crawler taxonomy, GA4/GSC/Server-log funnel, and anti-roadmap |
-| [`methodology/api-unit-economics.md`](methodology/api-unit-economics.md) | Transparent public API cost model per audit (`engines × queries × runs`) and monthly cadence rationale |
-| [`case-studies/notion-live-audit-summary.md`](case-studies/notion-live-audit-summary.md) | Detailed breakdown of the live multi-engine Notion audit and 4-week remediation plan |
-| [`case-studies/saas-ai-crawler-benchmark.md`](case-studies/saas-ai-crawler-benchmark.md) | Live-verified `robots.txt` & `/llms.txt` technical audit across Notion, ClickUp, Airtable, Coda, and Asana |
-| [`assets/`](assets/) | Real product UI and live report screenshots |
-| [`docs/index.html`](docs/index.html) | Interactive executive showcase page served via GitHub Pages |
+| `scripts/audit_ai_crawlers.py` | Live HTTPS RFC 9309 `robots.txt` & `/llms.txt` auditor (pure stdlib) |
+| `scripts/parse_ai_crawler_logs.py` | Nginx/Apache Combined & Cloudflare NDJSON log parser for 18 AI crawlers |
+| `scripts/run_geo_audit.py` | Multi-run + paraphrase GEO audit runner & mathematically verified scorer |
+| `tests/test_geo_tools.py` | Unit tests covering RFC 9309 parsing, log classification, and SoV/gap math invariants |
+| `data/query-set-productivity-it.json` | Locked Italian productivity query set with paraphrase variants (ready for `--live`) |
+| `data/crawler-audit-raw.json` | Raw timestamped evidence from the `2026-12-07` live 5-brand crawl check |
+| `data/sample-access.log` | Synthetic Nginx access log sample for testing `parse_ai_crawler_logs.py` |
+| `methodology/geo-measurement-framework.md` | Complete GEO measurement protocol, 18-bot taxonomy & anti-roadmap |
+| `methodology/api-unit-economics.md` | Upfront public API cost model per audit (`engines × variants × runs`) |
+| `case-studies/saas-ai-crawler-benchmark.md` | Live-verified 5-brand SaaS crawler governance analysis |
+| `case-studies/notion-live-audit-summary.md` | Audit post-mortem explaining why the earlier n=5 prototype readout was retired |
+| `docs/index.html` | Interactive RFC 9309 `robots.txt` builder & benchmark showcase (GitHub Pages) |
 
 ## License
 
-Documentation and case studies: MIT. Product source code remains private.
+MIT. See [LICENSE](LICENSE).

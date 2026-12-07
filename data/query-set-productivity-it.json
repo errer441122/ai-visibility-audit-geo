@@ -1,0 +1,58 @@
+{
+  "target_brand": "Notion",
+  "target_domain": "notion.so",
+  "competitors": ["ClickUp", "Airtable", "Coda"],
+  "market": "Italy (IT)",
+  "queries": [
+    {
+      "id": "Q01",
+      "intent": "team_wiki",
+      "branded": false,
+      "variants": [
+        "migliore wiki aziendale per startup",
+        "quale software scegliere per la knowledge base aziendale"
+      ]
+    },
+    {
+      "id": "Q02",
+      "intent": "centralize_info",
+      "branded": false,
+      "variants": [
+        "come centralizzare le informazioni del team",
+        "strumento per raccogliere documenti e procedure interne"
+      ]
+    },
+    {
+      "id": "Q03",
+      "intent": "task_automation",
+      "branded": false,
+      "variants": [
+        "miglior software per gestione progetti e automazione task team"
+      ]
+    },
+    {
+      "id": "Q04",
+      "intent": "pricing_km",
+      "branded": false,
+      "variants": [
+        "quanto costa un software di knowledge management per PMI"
+      ]
+    },
+    {
+      "id": "Q05",
+      "intent": "docs_and_projects",
+      "branded": false,
+      "variants": [
+        "software all in one per documenti e project management"
+      ]
+    },
+    {
+      "id": "Q06",
+      "intent": "branded_reputation",
+      "branded": true,
+      "variants": [
+        "recensioni Notion per team aziendali"
+      ]
+    }
+  ]
+}

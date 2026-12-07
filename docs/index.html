@@ -298,16 +298,16 @@ footer a:hover { color: var(--accent); }
       <h1 data-i18n-html="hero_h1">Measure your company's AI visibility, not one <em>lucky</em> answer.</h1>
       <p class="lede" data-i18n="hero_lede">Ask the same unbranded buyer questions more than once on Gemini, GPT, Perplexity and Claude to see how often a company is recommended—and which third-party sources drive the answer.</p>
       <div class="ctas">
-        <a class="btn" href="#audit" data-i18n="hero_cta1">See a real company audit</a>
-        <a class="btn ghost" href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/methodology/geo-measurement-framework.md" data-i18n="hero_cta2">Read the method</a>
+        <a class="btn" href="#crawlers" data-i18n="hero_cta1">Build a robots.txt &amp; see live benchmark</a>
+        <a class="btn ghost" href="#toolkit" data-i18n="hero_cta2">Run the open Python toolkit</a>
       </div>
     </div>
     <figure class="instrument" aria-labelledby="ins-t">
-      <div class="ins-head"><b id="ins-t" data-i18n="ins_title">Is the company named in the answer?</b><span data-i18n="ins_sub">real example: Notion · live search</span></div>
-      <div class="eng" style="--v:75"><span class="name">Gemini</span><span class="bar"></span><b class="big num" data-v="75">75<small>%</small></b></div>
-      <div class="eng" style="--v:50;--d:.12s"><span class="name">GPT</span><span class="bar"></span><b class="big num" data-v="50">50<small>%</small></b></div>
-      <div class="eng" style="--v:33;--d:.24s"><span class="name">Perplexity</span><span class="bar"></span><b class="big num" data-v="33">33<small>%</small></b></div>
-      <figcaption class="ins-foot" data-i18n-html="ins_foot">Same company, same generic buyer questions. A team checking only Gemini sees 75%; on Perplexity it drops to 33%.<span>unbranded questions only · live example on Notion, Italian market, June 2026</span></figcaption>
+      <div class="ins-head"><b id="ins-t" data-i18n="ins_title">Open, reproducible GEO toolkit</b><span data-i18n="ins_sub">pure Python stdlib · CI-tested</span></div>
+      <div class="eng" style="--v:100"><span class="name">Layer 1</span><span class="bar"></span><b class="big num">18<small> bots</small></b></div>
+      <div class="eng" style="--v:100;--d:.12s"><span class="name">Live HTTP</span><span class="bar"></span><b class="big num">5<small> SaaS</small></b></div>
+      <div class="eng" style="--v:100;--d:.24s"><span class="name">Multi-Run</span><span class="bar"></span><b class="big num">4<small> LLMs</small></b></div>
+      <figcaption class="ins-foot" data-i18n-html="ins_foot">Live RFC 9309 <code>robots.txt</code> auditor, Nginx/Cloudflare AI-bot log parser, and multi-run GEO runner with auditable raw JSON outputs.<span>verified live on 2026-12-07 · zero external dependencies</span></figcaption>
     </figure>
   </section>
 
@@ -328,71 +328,15 @@ footer a:hover { color: var(--accent); }
     </div>
   </section>
 
-  <section class="wrap band" id="audit">
-    <p class="eyebrow" data-i18n="audit_eyebrow">real benchmark example · works for any brand</p>
-    <h2 data-i18n="audit_h2">How an audit looks: Target Company vs. 3 competitors</h2>
-    <p class="sub2" data-i18n="audit_sub">The same method works for any B2B or e-commerce company. Below is a live example run in the Italian productivity category (using Notion as the target company against ClickUp, Airtable and Coda) with web search enabled.</p>
-    <div class="meta">
-      <span data-i18n="meta_1">June 2026</span>
-      <span>Gemini, GPT, Perplexity</span>
-      <span data-i18n="meta_2">15 queries, 14 answered, 1 provider error flagged</span>
-      <span data-i18n="meta_3">5 per engine: a direction, not a precise measure</span>
-    </div>
-
-    <div class="split">
-      <div>
-      <div class="board">
-        <h3 data-i18n="board_h">Share of voice on unbranded questions</h3>
-        <p class="q" data-i18n="board_q">Each company's share of total brand mentions in unbranded answers, and its average position when named.</p>
-        <ol class="rank">
-          <li class="head" aria-hidden="true"><span></span><span></span><span data-i18n="th_company">company</span><span></span><span data-i18n="th_share">share</span><span data-i18n="th_pos">position</span></li>
-          <li class="me" style="--v:53"><span class="rk">1</span><span class="badge" aria-hidden="true">A</span><span class="bn">Notion<small data-i18n="lbl_target">target company</small></span><span class="bar"></span><span class="pct">53%</span><span class="pos">1.4</span></li>
-          <li style="--v:27"><span class="rk">2</span><span class="badge" aria-hidden="true">C</span><span class="bn">ClickUp<small style="color:var(--muted)" data-i18n="lbl_comp">competitor</small></span><span class="bar"></span><span class="pct">27%</span><span class="pos">2.1</span></li>
-          <li style="--v:15"><span class="rk">3</span><span class="badge" aria-hidden="true">A</span><span class="bn">Airtable<small style="color:var(--muted)" data-i18n="lbl_comp">competitor</small></span><span class="bar"></span><span class="pct">15%</span><span class="pos">2.8</span></li>
-          <li style="--v:5"><span class="rk">4</span><span class="badge" aria-hidden="true">C</span><span class="bn">Coda<small style="color:var(--muted)" data-i18n="lbl_comp">competitor</small></span><span class="bar"></span><span class="pct">5%</span><span class="pos">3.5</span></li>
-        </ol>
-      </div>
-      <div class="cites">
-      <h3 class="cites-h" data-i18n="cites_h">Which websites the AI engines actually cite</h3>
-      <p class="q" style="color:var(--muted);font-size:15px;margin-top:4px" data-i18n="cites_q">One square per citation, across all answers.</p>
-      <div class="cites-row" role="img" aria-label="Citations: zapier.com 6, pcmag.com 4, techradar.com 3, g2.com 2, capterra.it 1, target company site 2">
-        <div class="cg"><div class="sqs"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>zapier.com<b>6</b></span></div>
-        <div class="cg"><div class="sqs"><i></i><i></i><i></i><i></i></div><span>pcmag.com<b>4</b></span></div>
-        <div class="cg"><div class="sqs"><i></i><i></i><i></i></div><span>techradar.com<b>3</b></span></div>
-        <div class="cg"><div class="sqs"><i></i><i></i></div><span>g2.com<b>2</b></span></div>
-        <div class="cg"><div class="sqs"><i></i></div><span>capterra.it<b>1</b></span></div>
-        <div class="cg own"><div class="sqs"><i></i><i></i></div><span>notion.so<b data-i18n="cites_own">2, company site</b></span></div>
-      </div>
-      <p class="cites-take" data-i18n-html="cites_take"><b>16 of 18 citations go to third-party websites.</b> Comparison guides and review sites carry the consensus, so they are where the next month of work goes.</p>
-    </div>
-
-      </div>
-      <figure class="shot">
-        <button type="button" data-full="assets/ui-landing.png" aria-label="Open the full app screenshot"><img src="assets/app-result-card.png" alt="Result card in the AI Visibility Audit app: 53% AI share of voice, visibility by engine and competitor ranking" width="538" height="720" loading="lazy"></button>
-        <figcaption data-i18n="shot1_cap">The same result inside the app (real example on Notion). Click to open full screen.</figcaption>
-      </figure>
-    </div>
-
-    <div class="gaps">
-      <div>
-        <h3 class="cites-h" data-i18n="gaps_h">Where the company is missing</h3>
-        <div class="gap-list">
-          <div class="gap-item"><span class="pri" data-i18n="g1_pri">high priority: a competitor wins</span><p class="gq">come centralizzare le informazioni del team</p><p data-i18n="g1_p">Only a competitor (ClickUp) is named. Action: publish an Italian, answer-first guide with real templates and a comparison table.</p></div>
-          <div class="gap-item"><span class="pri" data-i18n="g2_pri">high priority: nobody owns it</span><p class="gq">automazione task ripetitivi per team</p><p data-i18n="g2_p">None of the four companies is named. Action: create a workflow-automation guide and become the first trusted source on the topic.</p></div>
-          <div class="gap-item"><span class="pri" data-i18n="g3_pri">medium priority: no price in the snippets</span><p class="gq">quanto costa un software di knowledge management</p><p data-i18n-html="g3_p">Pricing terms are missing from what the engines retrieve. Action: publish a clear Italian pricing page with <code>FAQPage</code> markup.</p></div>
-        </div>
-      </div>
-      <figure class="shot">
-        <button type="button" data-full="assets/ui-report-top.png" aria-label="Open the full report screenshot"><img src="assets/app-query-outcomes.png" alt="Per-question outcomes in the app report" width="532" height="222" loading="lazy"></button>
-        <figcaption data-i18n="shot2_cap">Per-question outcomes in the report, showing the branded query excluded from share of voice and the flagged provider error.</figcaption>
-      </figure>
-    </div>
-
+  <section class="wrap band" id="toolkit">
+    <p class="eyebrow" data-i18n="audit_eyebrow">reproducible python scripts · zero dependencies</p>
+    <h2 data-i18n="audit_h2">Three auditable scripts instead of black-box screenshots</h2>
+    <p class="sub2" data-i18n="audit_sub">An earlier single-run 5-query prototype readout was retired after a self-audit flagged sample-size and aggregation inconsistencies. Every layer below now runs from open, CI-tested Python scripts with raw JSON outputs.</p>
     <div class="weeks">
-      <div class="wk"><small data-i18n="w1_s">week 1, SEO and content</small><b data-i18n="w1_b">Answer-first FAQs and core guide</b><p data-i18n="w1_p">Structured FAQs and schema on the company's key pages.</p></div>
-      <div class="wk"><small data-i18n="w2_s">week 2, content</small><b data-i18n="w2_b">A clear pricing page</b><p data-i18n="w2_p">Answers buyer budget questions in plain language.</p></div>
-      <div class="wk"><small data-i18n="w3_s">week 3, digital PR</small><b data-i18n="w3_b">Outreach to the cited domains</b><p data-i18n="w3_p">Updated comparisons on top cited directories (e.g. zapier.com, g2.com, capterra.it).</p></div>
-      <div class="wk"><small data-i18n="w4_s">week 4, marketing ops</small><b data-i18n="w4_b">Re-audit, same locked questions</b><p data-i18n="w4_p">Re-run the exact same questions on the same engines for a real before and after.</p></div>
+      <div class="wk"><small>scripts/audit_ai_crawlers.py</small><b data-i18n="w1_b">Live RFC 9309 crawler audit</b><p data-i18n="w1_p">Fetches live robots.txt and /llms.txt over HTTPS, checks explicit AI bot groups vs wildcard fallback, UTM blocks and sitemaps.</p></div>
+      <div class="wk"><small>scripts/parse_ai_crawler_logs.py</small><b data-i18n="w2_b">Server log AI-bot parser</b><p data-i18n="w2_p">Parses Nginx/Apache Combined logs and Cloudflare NDJSON to classify 18 documented AI crawlers invisible to GA4.</p></div>
+      <div class="wk"><small>scripts/run_geo_audit.py</small><b data-i18n="w3_b">Multi-run &amp; paraphrase runner</b><p data-i18n="w3_p">Estimates upper-bound API cost in dry-run, runs Gemini/GPT/Perplexity/Claude live, archives raw JSON, and isolates branded errors from non-branded SoV.</p></div>
+      <div class="wk"><small>tests/test_geo_tools.py</small><b data-i18n="w4_b">Math &amp; RFC invariants in CI</b><p data-i18n="w4_p">Verifies RFC 9309 precedence, log parsing, strict all-engine vs engine-specific gap separation, and exact integer Share of Voice.</p></div>
     </div>
   </section>
 
@@ -417,7 +361,7 @@ footer a:hover { color: var(--accent); }
       </div>
     </div>
 
-    <h3 class="cites-h" style="margin-top:88px" data-i18n="brands_h">What five real SaaS companies chose, checked live on 2026-11-20</h3>
+    <h3 class="cites-h" style="margin-top:88px" data-i18n="brands_h">What five real SaaS companies chose, checked live on 2026-12-07</h3>
     <div class="brands" id="brands"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     <p class="note" data-i18n-html="brands_note"><span class="tag good">named</span> listed by name and allowed on public pages. <span class="tag">via *</span> allowed by the catch-all rule. Read from <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/case-studies/saas-ai-crawler-benchmark.csv"><code>case-studies/saas-ai-crawler-benchmark.csv</code></a>, checked with live HTTP requests to each production domain.</p>
   </section>
@@ -456,12 +400,12 @@ footer a:hover { color: var(--accent); }
   <section class="wrap band" id="files">
     <h2 data-i18n="files_h">The files</h2>
     <div class="files">
-      <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/methodology/geo-measurement-framework.md"><span class="p">methodology/geo-measurement-framework.md</span><span class="go" data-i18n="open">open</span><span class="d" data-i18n="f1_d">Variance controls, the crawler taxonomy, the GA4 and Search Console layer</span></a>
-      <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/methodology/api-unit-economics.md"><span class="p">methodology/api-unit-economics.md</span><span class="go" data-i18n="open">open</span><span class="d" data-i18n="f2_d">Cost per audit at public list prices</span></a>
-      <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/case-studies/notion-live-audit-summary.md"><span class="p">case-studies/notion-live-audit-summary.md</span><span class="go" data-i18n="open">open</span><span class="d" data-i18n="f3_d">Full real-company benchmark readout (Notion) and four-week plan</span></a>
-      <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/case-studies/saas-ai-crawler-benchmark.md"><span class="p">case-studies/saas-ai-crawler-benchmark.md</span><span class="go" data-i18n="open">open</span><span class="d" data-i18n="f4_d">Live 5-company robots.txt and llms.txt audit, with the raw CSV</span></a>
+      <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/scripts/audit_ai_crawlers.py"><span class="p">scripts/audit_ai_crawlers.py</span><span class="go" data-i18n="open">open</span><span class="d" data-i18n="f1_d">Live RFC 9309 robots.txt &amp; /llms.txt auditor generating the CSV and raw JSON</span></a>
+      <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/scripts/parse_ai_crawler_logs.py"><span class="p">scripts/parse_ai_crawler_logs.py</span><span class="go" data-i18n="open">open</span><span class="d" data-i18n="f2_d">Nginx/Apache Combined &amp; Cloudflare NDJSON parser for 18 AI crawlers</span></a>
+      <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/scripts/run_geo_audit.py"><span class="p">scripts/run_geo_audit.py</span><span class="go" data-i18n="open">open</span><span class="d" data-i18n="f3_d">Multi-run + paraphrase GEO audit runner and mathematically tested scorer</span></a>
+      <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/case-studies/saas-ai-crawler-benchmark.md"><span class="p">case-studies/saas-ai-crawler-benchmark.md</span><span class="go" data-i18n="open">open</span><span class="d" data-i18n="f4_d">Live 5-company robots.txt and llms.txt audit, with the raw CSV and JSON</span></a>
     </div>
-    <p class="note" data-i18n="files_note">The app's source code is private. This repository holds the method, the real-brand benchmarks and the screenshots.</p>
+    <p class="note" data-i18n="files_note">All crawler-audit, log-parsing, and multi-run GEO scoring scripts in this repository are open-source, pure Python standard library, and tested in CI.</p>
   </section>
 </main>
 
@@ -491,9 +435,9 @@ const I18N = {
     hero_eyebrow: "AI search visibility (GEO)",
     hero_h1: "Measure your company's AI visibility, not one <em>lucky</em> answer.",
     hero_lede: "Ask the same unbranded buyer questions more than once on Gemini, GPT, Perplexity and Claude to see how often a company is recommended—and which third-party sources drive the answer.",
-    hero_cta1: "See a real company audit", hero_cta2: "Read the method",
-    ins_title: "Is the company named in the answer?", ins_sub: "real example: Notion · live search",
-    ins_foot: "Same company, same generic buyer questions. A team checking only Gemini sees 75%; on Perplexity it drops to 33%.<span>unbranded questions only · live example on Notion, Italian market, June 2026</span>",
+    hero_cta1: "Build a robots.txt & see live benchmark", hero_cta2: "Run the open Python toolkit",
+    ins_title: "Open, reproducible GEO toolkit", ins_sub: "pure Python stdlib · CI-tested",
+    ins_foot: "Live RFC 9309 <code>robots.txt</code> auditor, Nginx/Cloudflare AI-bot log parser, and multi-run GEO runner with auditable raw JSON outputs.<span>verified live on 2026-12-07 · zero external dependencies</span>",
     method_h2: "One answer is not a measurement",
     method_lead: "AI answers change with the engine, the day and the wording. <span>So every audit controls all three.</span>",
     chip_q1: "how much does...", chip_q2: "how to centralise...", chip_q3: "automating tasks...",
@@ -502,9 +446,9 @@ const I18N = {
     m2_h: "Two to three runs per question", m2_p: "Results read \"cited in 2 of 3 runs\", with a stability band on the trend, instead of a single pass or fail.",
     chip_p1: "best team wiki...", chip_p2: "knowledge tool...", chip_p3: "[Company] reviews",
     m3_h: "Paraphrases, and no company names", m3_p: "One to three wordings per intent flag answers that flip with phrasing. Questions containing the company's own name never count in share of voice.",
-    audit_eyebrow: "real benchmark example · works for any brand",
-    audit_h2: "How an audit looks: Target Company vs. 3 competitors",
-    audit_sub: "The same method works for any B2B or e-commerce company. Below is a live example run in the Italian productivity category (using Notion as the target company against ClickUp, Airtable and Coda) with web search enabled.",
+    audit_eyebrow: "reproducible python scripts · zero dependencies",
+    audit_h2: "Three auditable scripts instead of black-box screenshots",
+    audit_sub: "An earlier single-run 5-query prototype readout was retired after a self-audit flagged sample-size and aggregation inconsistencies. Every layer below now runs from open, CI-tested Python scripts with raw JSON outputs.",
     meta_1: "June 2026", meta_2: "15 queries, 14 answered, 1 provider error flagged", meta_3: "5 per engine: a direction, not a precise measure",
     board_h: "Share of voice on unbranded questions",
     board_q: "Each company's share of total brand mentions in unbranded answers, and its average position when named.",
@@ -519,10 +463,10 @@ const I18N = {
     g2_pri: "high priority: nobody owns it", g2_p: "None of the four companies is named. Action: create a workflow-automation guide and become the first trusted source on the topic.",
     g3_pri: "medium priority: no price in the snippets", g3_p: "Pricing terms are missing from what the engines retrieve. Action: publish a clear Italian pricing page with <code>FAQPage</code> markup.",
     shot2_cap: "Per-question outcomes in the report, showing the branded query excluded from share of voice and the flagged provider error.",
-    w1_s: "week 1, SEO and content", w1_b: "Answer-first FAQs and core guide", w1_p: "Structured FAQs and schema on the company's key pages.",
-    w2_s: "week 2, content", w2_b: "A clear pricing page", w2_p: "Answers buyer budget questions in plain language.",
-    w3_s: "week 3, digital PR", w3_b: "Outreach to the cited domains", w3_p: "Updated comparisons on top cited directories (e.g. zapier.com, g2.com, capterra.it).",
-    w4_s: "week 4, marketing ops", w4_b: "Re-audit, same locked questions", w4_p: "Re-run the exact same questions on the same engines for a real before and after.",
+    w1_b: "Live RFC 9309 crawler audit", w1_p: "Fetches live robots.txt and /llms.txt over HTTPS, checks explicit AI bot groups vs wildcard fallback, UTM blocks and sitemaps.",
+    w2_b: "Server log AI-bot parser", w2_p: "Parses Nginx/Apache Combined logs and Cloudflare NDJSON to classify 18 documented AI crawlers invisible to GA4.",
+    w3_b: "Multi-run & paraphrase runner", w3_p: "Estimates upper-bound API cost in dry-run, runs Gemini/GPT/Perplexity/Claude live, archives raw JSON, and isolates branded errors from non-branded SoV.",
+    w4_b: "Math & RFC invariants in CI", w4_p: "Verifies RFC 9309 precedence, log parsing, strict all-engine vs engine-specific gap separation, and exact integer Share of Voice.",
     cr_eyebrow: "layer 1: can AI engines even read the company's website?",
     cr_h2: "Decide which AI crawlers may read your site",
     cr_sub: "Search and user-fetch bots feed live answers; training bots feed future models. Blocking the first kind by accident removes a company from AI answers. Set a policy and read the robots.txt it needs.",
@@ -530,7 +474,7 @@ const I18N = {
     btn_allow: "Allow", btn_block: "Block", btn_copy: "Copy", btn_copied: "Copied", btn_selcopy: "Select and copy", btn_close: "Close",
     opt_gated_h: "Keep gated pages out", opt_gated_s: "thank-you and download pages behind a form",
     opt_utm_h: "Block campaign URLs", opt_utm_s: "utm, gclid and fbclid links that duplicate pages",
-    brands_h: "What five real SaaS companies chose, checked live on 2026-11-20",
+    brands_h: "What five real SaaS companies chose, checked live on 2026-12-07",
     brands_note: '<span class="tag good">named</span> listed by name and allowed on public pages. <span class="tag">via *</span> allowed by the catch-all rule. Read from <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/case-studies/saas-ai-crawler-benchmark.csv"><code>case-studies/saas-ai-crawler-benchmark.csv</code></a>, checked with live HTTP requests to each production domain.',
     ch_h2: "Crawled, cited, visited", ch_sub: "The robots.txt check is the first of three layers. Each answers a different question, and each has a blind spot the reports state openly.",
     l1_s: "server logs and robots.txt", l1_h: "Can AI engines read the page?", l1_p: "AI crawlers run no JavaScript, so GA4 never sees them. Server logs are sorted into search, user-fetch and training bots by their declared user agent.",
@@ -547,11 +491,11 @@ const I18N = {
     r3_h: "Auto-published AI articles", r3_p: "The output is an editorial brief and a four-week plan for people to review—never unreviewed AI spam.",
     r4_h: "API answers equal chat answers", r4_p: "API search reflects real sources, but consumer chats add personalisation and memory. Every report states this clearly.",
     files_h: "The files", open: "open",
-    f1_d: "Variance controls, the crawler taxonomy, the GA4 and Search Console layer",
-    f2_d: "Cost per audit at public list prices",
-    f3_d: "Full real-company benchmark readout (Notion) and four-week plan",
-    f4_d: "Live 5-company robots.txt and llms.txt audit, with the raw CSV",
-    files_note: "The app's source code is private. This repository holds the method, the real-brand benchmarks and the screenshots.",
+    f1_d: "Live RFC 9309 robots.txt & /llms.txt auditor generating the CSV and raw JSON",
+    f2_d: "Nginx/Apache Combined & Cloudflare NDJSON parser for 18 AI crawlers",
+    f3_d: "Multi-run + paraphrase GEO audit runner and mathematically tested scorer",
+    f4_d: "Live 5-company robots.txt and llms.txt audit, with the raw CSV and JSON",
+    files_note: "All crawler-audit, log-parsing, and multi-run GEO scoring scripts in this repository are open-source, pure Python standard library, and tested in CI.",
     lbl_search: "AI search: feeds live answers and their citations",
     lbl_fetch: "Live user fetch: a person asked an assistant to open a page",
     lbl_train: "Model training: feeds future models",
@@ -568,11 +512,11 @@ const I18N = {
     b_yes: "yes", b_no: "no", b_none: "none", b_only: "only", b_blocked: "blocked", b_named: "named", b_via: "via *",
     csv_err: 'The CSV did not load. <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/case-studies/saas-ai-crawler-benchmark.csv">Open it on GitHub</a>.',
     verdict: {
-      Asana: ["Names 17 AI agents one by one", "Training and live search can be allowed or blocked separately; gated pages such as /ebook/ stay out."],
-      Notion: ["Blocks Amazonbot, publishes 11 sitemaps", "One sitemap is in Markdown; SEO scrapers are blocked too."],
-      ClickUp: ["Keeps campaign URLs out", "utm, fbclid, gclid, msclkid and mc_cid links are disallowed, so paid traffic does not split citations."],
-      Airtable: ["Six rules, no AI policy", "Protects /studio/ and /api/; no AI-agent rules and no llms.txt."],
-      Coda: ["Six rules, no AI policy", "Keeps user documents (/docs, /d/) out; no AI-agent rules and no llms.txt."],
+      Asana: ["Names 15 tracked AI agents explicitly", "Training and live search can be governed independently; gated paths stay excluded."],
+      Notion: ["Blocks Amazonbot, publishes 11 sitemaps", "Includes a dedicated Markdown sitemap while allowing search bots via wildcard."],
+      ClickUp: ["Blocks campaign URL parameters", "Disallows utm, fbclid and gclid links across 37 rules and publishes /llms.txt."],
+      Airtable: ["Blocks UTM parameters, no AI-agent groups", "19 rules protecting app/parameter paths; no explicit AI bot blocks and no /llms.txt."],
+      Coda: ["Four rules, minimal policy", "Protects user workspaces; no AI-agent rules, no UTM blocks, and no /llms.txt."],
     },
   },
   it: {
@@ -581,9 +525,9 @@ const I18N = {
     hero_eyebrow: "Visibilità nelle risposte AI (GEO)",
     hero_h1: "Misura la visibilità AI della tua azienda, non una risposta <em>fortunata</em>.",
     hero_lede: "Fai le stesse domande generiche più volte su Gemini, GPT, Perplexity e Claude per scoprire quanto spesso un'azienda viene consigliata—e quali siti esterni influenzano la risposta.",
-    hero_cta1: "Guarda un audit su azienda reale", hero_cta2: "Leggi il metodo",
-    ins_title: "Il nome dell'azienda compare nella risposta?", ins_sub: "esempio reale: Notion · ricerca live",
-    ins_foot: "Stessa azienda, stesse domande generiche dei clienti. Chi guarda solo Gemini vede 75%; su Perplexity scende al 33%.<span>solo domande senza nome azienda · esempio live su Notion, mercato Italia, giugno 2026</span>",
+    hero_cta1: "Genera robots.txt e guarda il benchmark live", hero_cta2: "Apri gli script Python riproducibili",
+    ins_title: "Toolkit GEO aperto e riproducibile", ins_sub: "Python stdlib puro · testato in CI",
+    ins_foot: "Auditor live RFC 9309 per <code>robots.txt</code>, parser log server per 18 bot AI e runner multi-run con JSON grezzi verificabili.<span>verificato live il 07/12/2026 · zero dipendenze esterne</span>",
     method_h2: "Una singola risposta non è una misura",
     method_lead: "Le risposte AI cambiano con il motore, il giorno e come formuli la domanda. <span>Per questo ogni audit controlla tutti e tre.</span>",
     chip_q1: "quanto costa...", chip_q2: "come centralizzare...", chip_q3: "automazione task...",
@@ -592,9 +536,9 @@ const I18N = {
     m2_h: "Due o tre esecuzioni per domanda", m2_p: "I risultati indicano \"citata 2 volte su 3\" con una fascia di stabilità, invece di un singolo sì o no casuale.",
     chip_p1: "migliore wiki aziendale...", chip_p2: "strumento per il team...", chip_p3: "recensioni [Nome azienda]",
     m3_h: "Parafrasi, e zero nomi aziendali", m3_p: "Da 1 a 3 formulazioni per intento segnalano le risposte instabili. Le domande che contengono il nome dell'azienda non entrano mai nella Share of Voice.",
-    audit_eyebrow: "esempio reale · applicabile a qualsiasi azienda",
-    audit_h2: "Come appare un audit: Nome azienda vs. 3 competitor",
-    audit_sub: "Lo stesso metodo vale per qualsiasi azienda B2B o e-commerce. Qui sotto vedi un audit reale nella categoria produttività in Italia (usando Notion come azienda analizzata contro ClickUp, Airtable e Coda) con ricerca web attiva.",
+    audit_eyebrow: "script python riproducibili · zero dipendenze",
+    audit_h2: "Tre script verificabili al posto di screenshot chiusi",
+    audit_sub: "Un primo test locale da 5 query in singola esecuzione è stato ritirato dopo un auto-audit che ne ha rilevato incongruenze di campionamento e aggregazione. Ogni livello ora gira da script Python aperti e testati in CI con output JSON grezzi.",
     meta_1: "Giugno 2026", meta_2: "15 query, 14 risposte, 1 errore provider segnalato", meta_3: "5 per motore: una direzione, non una misura definitiva",
     board_h: "Share of Voice sulle domande senza nome azienda",
     board_q: "Quota di citazioni di ciascuna azienda sul totale delle menzioni, e posizione media quando viene nominata.",
@@ -609,10 +553,10 @@ const I18N = {
     g2_pri: "alta priorità: spazio libero", g2_p: "Nessuna delle quattro aziende viene citata. Azione: creare una guida sull'automazione dei flussi di lavoro per presidiare il tema per primi.",
     g3_pri: "media priorità: prezzi assenti negli snippet", g3_p: "I prezzi non compaiono nei testi letti dai motori. Azione: pagina prezzi trasparente in italiano con markup <code>FAQPage</code>.",
     shot2_cap: "Esito per singola domanda nel report, inclusa la domanda col nome azienda esclusa dalla quota e l'errore provider segnalato.",
-    w1_s: "settimana 1, SEO e contenuti", w1_b: "FAQ dirette e guida principale", w1_p: "FAQ strutturate e schema sulle pagine chiave del sito aziendale.",
-    w2_s: "settimana 2, contenuti", w2_b: "Pagina prezzi chiara", w2_p: "Risponde alle domande di budget dei clienti in italiano semplice.",
-    w3_s: "settimana 3, digital PR", w3_b: "Contatto verso i domini citati", w3_p: "Aggiornamento confronti e recensioni sui siti più citati (es. zapier.com, g2.com, capterra.it).",
-    w4_s: "settimana 4, marketing ops", w4_b: "Nuovo audit, stesse domande", w4_p: "Si rilanciano le stesse identiche domande sugli stessi motori per misurare il prima e dopo.",
+    w1_b: "Audit crawler live (RFC 9309)", w1_p: "Scarica robots.txt e /llms.txt via HTTPS, verifica i gruppi bot AI nominati rispetto a *, blocchi UTM e sitemap.",
+    w2_b: "Parser log server per 18 bot AI", w2_p: "Legge log Nginx/Apache Combined e Cloudflare NDJSON classificando i 18 bot AI invisibili a GA4.",
+    w3_b: "Runner multi-run con parafrasi", w3_p: "Stima il tetto di costo API in dry-run, interroga Gemini/GPT/Perplexity/Claude live, salva i JSON grezzi e separa gli errori branded.",
+    w4_b: "Invarianti matematici in CI", w4_p: "Testa precedenza RFC 9309, parser log, distinzione tra gap totali e per-motore e Share of Voice esatta su conteggi interi.",
     cr_eyebrow: "livello 1: i motori AI riescono a leggere il sito dell'azienda?",
     cr_h2: "Decidi quali bot AI possono leggere il tuo sito",
     cr_sub: "I bot di ricerca e lettura live alimentano le risposte in tempo reale; i bot di addestramento i modelli futuri. Bloccare i primi per errore fa sparire l'azienda dalle risposte AI. Scegli la policy e genera il robots.txt.",
@@ -620,7 +564,7 @@ const I18N = {
     btn_allow: "Consenti", btn_block: "Blocca", btn_copy: "Copia", btn_copied: "Copiato", btn_selcopy: "Seleziona e copia", btn_close: "Chiudi",
     opt_gated_h: "Escludi pagine protette", opt_gated_s: "pagine thank-you e download dietro form",
     opt_utm_h: "Blocca URL di campagna", opt_utm_s: "link utm, gclid e fbclid che duplicano le pagine",
-    brands_h: "Cosa hanno scelto 5 aziende SaaS reali, verificato live il 20/11/2026",
+    brands_h: "Cosa hanno scelto 5 aziende SaaS reali, verificato live il 07/12/2026",
     brands_note: '<span class="tag good">nominati</span> elencati per nome e consentiti sulle pagine pubbliche. <span class="tag">via *</span> consentiti dalla regola generica. Dati letti da <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/case-studies/saas-ai-crawler-benchmark.csv"><code>case-studies/saas-ai-crawler-benchmark.csv</code></a>, verificati via HTTP sui domini reali.',
     ch_h2: "Scansionato, citato, visitato", ch_sub: "Il controllo robots.txt è il primo di tre livelli. Ognuno risponde a una domanda diversa, e ogni report dichiara apertamente i limiti di ciascun dato.",
     l1_s: "log server e robots.txt", l1_h: "I motori AI possono leggere la pagina?", l1_p: "I bot AI non eseguono JavaScript, quindi GA4 non li vede mai. I log del server li separano in bot di ricerca, lettura utente e addestramento.",
@@ -637,11 +581,11 @@ const I18N = {
     r3_h: "Articoli AI autopubblicati", r3_p: "Il risultato è un brief editoriale e un piano di 4 settimane rivisto da persone—mai spam AI pubblicato in automatico.",
     r4_h: "Risposte API uguali alla chat", r4_p: "La ricerca API riflette le fonti reali, ma le chat consumer aggiungono personalizzazione e memoria. Ogni report lo dichiara.",
     files_h: "I file del progetto", open: "apri",
-    f1_d: "Controlli di varianza, tassonomia bot AI, livello GA4 e Search Console",
-    f2_d: "Costo per audit a prezzi di listino pubblici",
-    f3_d: "Report completo sull'azienda di esempio (Notion) e piano di 4 settimane",
-    f4_d: "Audit live robots.txt e llms.txt su 5 aziende, con file CSV",
-    files_note: "Il codice sorgente dell'applicazione è privato. Questo repository contiene il metodo, i benchmark reali e gli screenshot.",
+    f1_d: "Auditor live RFC 9309 per robots.txt e /llms.txt che genera CSV e JSON grezzi",
+    f2_d: "Parser log Nginx/Apache Combined e Cloudflare NDJSON per 18 bot AI",
+    f3_d: "Runner GEO multi-run con parafrasi e scorer verificato da unit test",
+    f4_d: "Audit live robots.txt e llms.txt su 5 aziende, con CSV e JSON grezzi",
+    files_note: "Tutti gli script di audit crawler, parsing log server e scoring GEO multi-run di questo repository sono open-source, in Python stdlib puro e testati in CI.",
     lbl_search: "Ricerca AI: alimenta le risposte live e le fonti citate",
     lbl_fetch: "Lettura live utente: una persona chiede all'assistente di aprire la pagina",
     lbl_train: "Addestramento modelli: alimenta i modelli futuri",
@@ -658,11 +602,11 @@ const I18N = {
     b_yes: "sì", b_no: "no", b_none: "nessuno", b_only: "solo", b_blocked: "bloccato", b_named: "nominato", b_via: "via *",
     csv_err: 'Il file CSV non è stato caricato. <a href="https://github.com/errer441122/ai-visibility-audit-geo/blob/main/case-studies/saas-ai-crawler-benchmark.csv">Aprilo su GitHub</a>.',
     verdict: {
-      Asana: ["Nomina 17 bot AI uno per uno", "Training e ricerca live gestibili separatamente; le pagine protette come /ebook/ restano fuori."],
-      Notion: ["Blocca Amazonbot, pubblica 11 sitemap", "Una sitemap è dedicata al Markdown; bloccati anche gli scraper SEO."],
-      ClickUp: ["Tiene fuori gli URL di campagna", "Parametri utm, fbclid, gclid, msclkid e mc_cid bloccati per non disperdere le citazioni."],
-      Airtable: ["Sei regole, nessuna policy AI", "Protegge /studio/ e /api/; nessuna regola sui bot AI e nessun llms.txt."],
-      Coda: ["Sei regole, nessuna policy AI", "Tiene fuori i documenti utente (/docs, /d/); nessuna regola sui bot AI e nessun llms.txt."],
+      Asana: ["Nomina 15 bot AI tracciati uno per uno", "Training e ricerca live gestibili separatamente; pagine protette escluse."],
+      Notion: ["Blocca Amazonbot, pubblica 11 sitemap", "Include una sitemap Markdown dedicata lasciando aperti i bot ricerca via wildcard."],
+      ClickUp: ["Blocca i parametri URL di campagna", "37 regole con blocco utm, fbclid e gclid; pubblica /llms.txt."],
+      Airtable: ["Blocca parametri UTM, nessun blocco bot AI", "19 regole su app e parametri; nessuna regola dedicata ai bot AI e nessun /llms.txt."],
+      Coda: ["Quattro regole, policy minima", "Protegge i documenti utente; nessuna regola bot AI, nessun blocco UTM e nessun /llms.txt."],
     },
   },
 };
@@ -687,7 +631,7 @@ const T = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
 
 // Count the hero numbers up once, in step with the bars.
 if (!still) {
-  document.querySelectorAll(".eng .big").forEach((el, i) => {
+  document.querySelectorAll(".eng .big[data-v]").forEach((el, i) => {
     const end = Number(el.dataset.v), t0 = performance.now() + i * 120, dur = 1000;
     const tick = (t) => {
       const k = Math.min(Math.max((t - t0) / dur, 0), 1), e = 1 - Math.pow(1 - k, 3);
@@ -752,8 +696,20 @@ $("#copy").addEventListener("click", async () => {
 let BRAND_ROWS = null;
 const access = (v) => v === "disallow" ? `<span class="tag block">${esc(T("b_blocked"))}</span>` : v === "allow_public" ? `<span class="tag good">${esc(T("b_named"))}</span>` : `<span class="tag">${esc(T("b_via"))}</span>`;
 function parseCSV(text) {
-  const [head, ...rows] = text.trim().split(/\r?\n/).map((l) => l.split(","));
-  return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] || ""])));
+  const rows = [[]];
+  let cell = "", quoted = false;
+  const s = text.trim() + "\n";
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (quoted && ch === '"' && s[i + 1] === '"') { cell += '"'; i++; }
+    else if (ch === '"') quoted = !quoted;
+    else if (!quoted && (ch === "," || ch === "\n")) {
+      rows[rows.length - 1].push(cell.replace(/\r$/, "")); cell = "";
+      if (ch === "\n") rows.push([]);
+    } else cell += ch;
+  }
+  const [head, ...body] = rows.filter((r) => r.length > 1 || (r.length === 1 && r[0] !== ""));
+  return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] || ""])));
 }
 function drawBrands(rows) {
   BRAND_ROWS = rows;
@@ -762,9 +718,11 @@ function drawBrands(rows) {
     const [verdict, take] = V[r.brand] || ["", ""];
     const named = r.explicit_ai_agent_rules.startsWith("yes") ? `<span class="tag good">${esc(r.explicit_ai_agent_rules.replace(/^yes \((.*)\)$/, "$1"))}</span>`
       : r.explicit_ai_agent_rules.startsWith("partial") ? `<span class="tag">${esc(T("b_only") + " " + r.explicit_ai_agent_rules.replace(/^partial \((.*)\)$/, "$1"))}</span>` : `<span class="tag none">${esc(T("b_none"))}</span>`;
+    const searchBotStatus = [r.oai_searchbot, r.perplexitybot, r.claude_searchbot].includes("disallow")
+      ? "disallow" : r.oai_searchbot;
     return `<article class="bcard"><h3>${esc(r.brand)}<small>${esc(r.domain)}</small></h3><p class="verdict">${esc(verdict)}</p>
       <dl><dt>${esc(T("b_agents"))}</dt><dd>${named}</dd>
-      <dt>${esc(T("b_search"))}</dt><dd>${access(r.oai_searchbot)}</dd>
+      <dt>${esc(T("b_search"))} (OAI / Perplexity / Claude)</dt><dd>${access(searchBotStatus)}</dd>
       <dt>${esc(T("b_train"))}</dt><dd>${access(r.gptbot)}</dd>
       <dt>${esc(T("b_amz"))}</dt><dd>${access(r.amazonbot)}</dd>
       <dt>${esc(T("b_utm"))}</dt><dd>${r.utm_params_blocked === "yes" ? `<span class="tag good">${esc(T("b_yes"))}</span>` : `<span class="tag none">${esc(T("b_no"))}</span>`}</dd>

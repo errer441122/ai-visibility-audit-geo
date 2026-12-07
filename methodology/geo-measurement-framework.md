@@ -31,8 +31,8 @@ flowchart LR
     L2 --> L3["3. Google Search Console + GA4 (AI Referrals & Organic Baseline)"]
 ```
 
-### Layer 1: AI Crawler Taxonomy (19 Vendor-Documented User-Agents)
-Because AI crawlers do not execute JavaScript, GA4 cannot record them. Server logs (Nginx/Apache Combined Log Format or Cloudflare Logpush JSON) are classified into three vendor-defined purposes:
+### Layer 1: AI Crawler Taxonomy (18 Vendor-Documented User-Agents)
+Because AI crawlers do not execute JavaScript, GA4 cannot record them. Server logs (Nginx/Apache Combined Log Format or Cloudflare Logpush JSON) are parsed by [`scripts/parse_ai_crawler_logs.py`](../scripts/parse_ai_crawler_logs.py) and classified into three vendor-defined purposes:
 
 | Purpose | Example Crawlers Tracked | Business Meaning |
 | --- | --- | --- |
