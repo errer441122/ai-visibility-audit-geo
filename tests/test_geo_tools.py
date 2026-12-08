@@ -119,6 +119,37 @@ class TestServerLogParser(unittest.TestCase):
         self.assertEqual(summary["top_paths"], {"/pricing": 1})
 
 
+class TestOpenAIResponseParsing(unittest.TestCase):
+    def test_counts_real_searches_and_cited_urls(self):
+        data = {
+            "output": [
+                {"type": "web_search_call", "action": {"type": "search", "query": "wiki aziendale"}},
+                {"type": "web_search_call", "action": {"type": "open_page", "url": "https://a.example"}},
+                {"type": "message", "content": [{"type": "output_text", "text": "Notion e Confluence.",
+                    "annotations": [{"type": "url_citation", "url": "https://a.example"},
+                                    {"type": "url_citation", "url": "https://a.example"},
+                                    {"type": "url_citation", "url": "https://b.example"}]}]},
+            ]
+        }
+        text, urls, searches = geo.parse_openai_response(data)
+        self.assertEqual(text, "Notion e Confluence.")
+        self.assertEqual(urls, ["https://a.example", "https://b.example"])
+        self.assertEqual(searches, 1)
+
+    def test_answer_from_memory_has_no_search(self):
+        text, urls, searches = geo.parse_openai_response({"output_text": "Notion.", "output": [
+            {"type": "message", "content": [{"type": "output_text", "text": "Notion.", "annotations": []}]}]})
+        self.assertEqual((text, urls, searches), ("Notion.", [], 0))
+
+
+class TestSecretRedaction(unittest.TestCase):
+    def test_keys_are_hidden_but_ordinary_urls_are_not(self):
+        fake = "sk-proj-" + "a1B2" * 10
+        self.assertEqual(geo.redact_secrets(f"HTTP 401 for {fake}"), "HTTP 401 for [REDACTED]")
+        url = "https://www.techradar.com/best/best-task-management-apps-of-year"
+        self.assertEqual(geo.redact_secrets(url), url)
+
+
 class TestGeoScorerMathInvariants(unittest.TestCase):
     CONFIG = {
         "target_brand": "Notion",

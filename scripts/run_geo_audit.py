@@ -195,15 +195,33 @@ def _http_post(url: str, headers: dict, body: dict, timeout: int = 45) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
-SECRET_RE = re.compile(r"(AIza[0-9A-Za-z_-]{20,}|sk-ant-[0-9A-Za-z_-]{15,}|sk-[0-9A-Za-z_-]{15,}|pat-[a-z0-9-]{15,}|key=[^&\s\"']+)")
+SECRET_RE = re.compile(r"(?<![A-Za-z0-9_-])(AIza[0-9A-Za-z_-]{20,}|sk-ant-[0-9A-Za-z_-]{15,}|sk-[0-9A-Za-z_-]{15,}|pat-[a-z0-9-]{15,})|key=[^&\s\"']+")
 
 
 def redact_secrets(text: str) -> str:
     return SECRET_RE.sub("[REDACTED]", text)
 
 
-def query_engine(engine: str, prompt: str) -> tuple[str, list[str]]:
-    """Query one live web-search-enabled AI engine and return (answer_text, cited_urls)."""
+def parse_openai_response(data: dict) -> tuple[str, list[str], int]:
+    """Answer text, cited URLs and the number of web searches the model actually ran."""
+    text = data.get("output_text", "")
+    urls: list[str] = []
+    searches = 0
+    for item in data.get("output", []):
+        if item.get("type") == "web_search_call" and (item.get("action") or {}).get("type", "search") == "search":
+            searches += 1
+        for content in item.get("content") or []:
+            if content.get("type") == "output_text":
+                if not data.get("output_text"):
+                    text += content.get("text", "")
+                for ann in content.get("annotations", []):
+                    if ann.get("url") and ann["url"] not in urls:
+                        urls.append(ann["url"])
+    return text, urls, searches
+
+
+def query_engine(engine: str, prompt: str) -> tuple[str, list[str], int | None]:
+    """Query one live web-search-enabled AI engine: (answer_text, cited_urls, web_searches or None if not reported)."""
     if engine == "gemini":
         key = os.environ["GEMINI_API_KEY"]
         data = _http_post(
@@ -216,26 +234,18 @@ def query_engine(engine: str, prompt: str) -> tuple[str, list[str]]:
         text = "\n".join(p.get("text", "") for p in parts)
         chunks = cand.get("groundingMetadata", {}).get("groundingChunks", [])
         urls = [c.get("web", {}).get("uri", "") for c in chunks if c.get("web", {}).get("uri")]
-        return text, urls
+        return text, urls, None
 
     if engine == "openai":
         key = os.environ["OPENAI_API_KEY"]
+        # tool_choice "required": the model must search the web before answering, or it would answer from memory
         data = _http_post(
             "https://api.openai.com/v1/responses",
             {"Authorization": f"Bearer {key}"},
-            {"model": "gpt-4o-mini", "tools": [{"type": "web_search_preview"}], "input": prompt},
+            {"model": "gpt-4o-mini", "tools": [{"type": "web_search"}], "tool_choice": "required", "input": prompt},
+            timeout=90,
         )
-        text = data.get("output_text", "")
-        urls = []
-        for item in data.get("output", []):
-            for content in item.get("content", []):
-                if content.get("type") == "output_text":
-                    if not text:
-                        text += content.get("text", "")
-                    for ann in content.get("annotations", []):
-                        if ann.get("url"):
-                            urls.append(ann["url"])
-        return text, urls
+        return parse_openai_response(data)
 
     if engine == "perplexity":
         key = os.environ["PERPLEXITY_API_KEY"]
@@ -245,7 +255,7 @@ def query_engine(engine: str, prompt: str) -> tuple[str, list[str]]:
             {"model": "sonar", "messages": [{"role": "user", "content": prompt}]},
         )
         text = data["choices"][0]["message"]["content"]
-        return text, list(data.get("citations", []))
+        return text, list(data.get("citations", [])), None
 
     if engine == "claude":
         key = os.environ["ANTHROPIC_API_KEY"]
@@ -267,7 +277,7 @@ def query_engine(engine: str, prompt: str) -> tuple[str, list[str]]:
                 for cite in block.get("citations") or []:
                     if cite.get("url"):
                         urls.append(cite["url"])
-        return "\n".join(text_parts), urls
+        return "\n".join(text_parts), urls, None
 
     raise ValueError(f"Unknown engine: {engine}")
 
@@ -337,7 +347,7 @@ def main(argv: list[str] | None = None) -> int:
             for variant in q["variants"]:
                 for run_idx in range(1, args.runs + 1):
                     try:
-                        text, urls = query_engine(engine, variant)
+                        text, urls, searches = query_engine(engine, variant)
                         records.append({
                             "query_id": q["id"],
                             "intent": q["intent"],
@@ -348,6 +358,7 @@ def main(argv: list[str] | None = None) -> int:
                             "status": "ok",
                             "answer_text": text,
                             "cited_urls": urls,
+                            "web_searches": searches,
                         })
                         print(f"  [ok] {engine:<10} {q['id']} run {run_idx}/{args.runs}")
                     except Exception as exc:
@@ -367,6 +378,10 @@ def main(argv: list[str] | None = None) -> int:
                         print(f"  [error] {engine:<10} {q['id']} run {run_idx}/{args.runs}: {safe_err}")
 
     summary = score_audit(config, records)
+    ok = [r for r in records if r["status"] == "ok"]
+    summary["answers_with_web_search"] = sum(1 for r in ok if r.get("web_searches"))
+    summary["answers_with_cited_sources"] = sum(1 for r in ok if r.get("cited_urls"))
+    summary["web_searches_total"] = sum(r.get("web_searches") or 0 for r in ok)
     bundle = {
         "executed_at": datetime.now(timezone.utc).isoformat(),
         "cost_plan": plan,

@@ -29,7 +29,7 @@ jobs:
           assert len(rows) == 5, rows
           raw = json.load(open('data/crawler-audit-raw.json'))
           assert len(raw) == 5 and [r['domain'] for r in raw] == [r['domain'] for r in rows]
-          secret_re = re.compile(r'(AIza[0-9A-Za-z_-]{20,}|sk-ant-[0-9A-Za-z_-]{15,}|sk-[0-9A-Za-z_-]{15,})')
+          secret_re = re.compile(r'(?<![A-Za-z0-9_-])(AIza[0-9A-Za-z_-]{20,}|sk-ant-[0-9A-Za-z_-]{15,}|sk-[0-9A-Za-z_-]{15,})')  # a key starts a token: 'best-task-management' is not one
           for p in Path('data').rglob('*'):
               if p.is_file():
                   assert not secret_re.search(p.read_text(encoding='utf-8', errors='ignore')), f'Secret pattern in {p}'
