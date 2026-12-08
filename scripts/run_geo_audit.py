@@ -305,13 +305,21 @@ def main(argv: list[str] | None = None) -> int:
         help="Locked query set JSON",
     )
     parser.add_argument("--runs", type=int, default=2, help="Repetitions per query variant (default: 2)")
+    parser.add_argument("--engines", default="", help="Optional comma-separated subset of engines (e.g. openai,gemini)")
     parser.add_argument("--live", action="store_true", help="Call live AI search APIs (default: dry-run)")
     parser.add_argument("--out", type=Path, default=Path("data/geo-audit-raw.json"), help="Raw JSON output path")
     args = parser.parse_args(argv)
 
     load_dotenv(Path(".env"))
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    engines = available_engines() if args.live else list(UNIT_COST_EUR.keys())
+    requested = [e.strip().lower() for e in args.engines.split(",") if e.strip()]
+    if requested:
+        unknown = [e for e in requested if e not in UNIT_COST_EUR]
+        if unknown:
+            raise SystemExit(f"Unknown engine(s): {', '.join(unknown)}")
+        engines = requested
+    else:
+        engines = available_engines() if args.live else list(UNIT_COST_EUR.keys())
     plan = estimate_cost(config, engines, args.runs)
 
     if not args.live:

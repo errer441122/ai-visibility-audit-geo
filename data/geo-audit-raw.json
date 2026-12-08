@@ -1,0 +1,283 @@
+{
+  "executed_at": "2026-12-08T11:45:25.775139+00:00",
+  "cost_plan": {
+    "engines": [
+      "openai"
+    ],
+    "query_variants": 8,
+    "runs_per_variant": 2,
+    "total_calls": 16,
+    "upper_bound_eur_by_engine": {
+      "openai": 0.192
+    },
+    "upper_bound_total_eur": 0.192
+  },
+  "summary": {
+    "target_brand": "Notion",
+    "total_calls": 16,
+    "total_errors": 0,
+    "non_branded_answered": 14,
+    "non_branded_pooled_visibility_pct": 100.0,
+    "non_branded_total_mentions": 21,
+    "share_of_voice": [
+      {
+        "brand": "Notion",
+        "non_branded_mentions": 14,
+        "share_of_voice_pct": 66.7,
+        "avg_position": 1.21
+      },
+      {
+        "brand": "ClickUp",
+        "non_branded_mentions": 5,
+        "share_of_voice_pct": 23.8,
+        "avg_position": 1.6
+      },
+      {
+        "brand": "Airtable",
+        "non_branded_mentions": 2,
+        "share_of_voice_pct": 9.5,
+        "avg_position": 2.0
+      },
+      {
+        "brand": "Coda",
+        "non_branded_mentions": 0,
+        "share_of_voice_pct": 0.0,
+        "avg_position": null
+      }
+    ],
+    "engine_breakdown": {
+      "openai": {
+        "non_branded_answered": 14,
+        "non_branded_target_hits": 14,
+        "non_branded_visibility_pct": 100.0,
+        "non_branded_errors": 0,
+        "branded_errors": 0
+      }
+    },
+    "top_cited_domains": {
+      "peoplemanagingpeople.com": 2,
+      "resources.rework.com": 2,
+      "salesforce.com": 1,
+      "brentasoft.com": 1
+    },
+    "all_engine_gaps": [],
+    "engine_specific_gaps": [],
+    "wording_sensitive_intents": []
+  },
+  "records": [
+    {
+      "query_id": "Q01",
+      "intent": "team_wiki",
+      "variant": "migliore wiki aziendale per startup",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 1,
+      "status": "ok",
+      "answer_text": "Creare un wiki aziendale efficace per una startup può migliorare la comunicazione e l'organizzazione interna. Ecco alcune delle migliori piattaforme da considerare:\n\n1. **Notion**: Offre una grande flessibilità per la creazione di documentazione, offre modelli e consente di integrare database.\n\n2. **Confluence**: Di Atlassian, questa piattaforma è ideale per la collaborazione e la gestione della conoscenza, con strumenti per integrare progetti e task.\n\n3. **Google Workspace**: Utilizzando Documenti, Fogli e Drive, puoi creare un wiki semplice e collaborativo, facilmente accessibile a tutti i membri del team.\n\n4. **Slite**: Progettato specificamente per la documentazione e la condivisione della conoscenza, è semplice e intuitivo.\n\n5. **MediaWiki**: La stessa piattaforma usata per Wikipedia, è ottima per progetti più complessi. Richiede però un po' più di configurazione.\n\n6. **GitBook**: Perfetto se stai sviluppando software, offre strumenti specifici per documentazione tecnica.\n\nOgni piattaforma ha le sue specificità, quindi la scelta dovrebbe basarsi sulle esigenze del tuo team e sul tipo di progetto.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q01",
+      "intent": "team_wiki",
+      "variant": "migliore wiki aziendale per startup",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 2,
+      "status": "ok",
+      "answer_text": "Creare un wiki aziendale efficace per una startup può davvero aiutare a migliorare la comunicazione e la condivisione delle informazioni. Ecco alcune delle migliori opzioni:\n\n1. **Confluence**:\n   - Strumento di collaborazione di Atlassian.\n   - Ottimo per documentazione, condivisione di progetti e integrabile con Jira.\n\n2. **Notion**:\n   - Molto versatile e facile da usare.\n   - Permette di creare wiki, gestire progetti e documentazione in modo visuale.\n\n3. **Google Workspace (Docs, Sites)**:\n   - Utilizzando Google Docs e Google Sites, puoi creare un wiki semplice e collaborativo.\n   - Facile da condividere e integrare con altre applicazioni Google.\n\n4. **MediaWiki**:\n   - La piattaforma dietro Wikipedia.\n   - Ottima per wiki più complessi e con molte informazioni, ma richiede un po' più di setup.\n\n5. **Slite**:\n   - Un'alternativa leggera e semplice per creare documentazione e wiki.\n   - Facile da usare e collaborativa.\n\n6. **TiddlyWiki**:\n   - Un wiki personale e flessibile, ottimo per la documentazione, anche se richiede un po' di configurazione.\n\nScegliere il miglior strumento dipende dalle tue esigenze specifiche, come la facilità d'uso, le integrazioni necessarie e il budget.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q01",
+      "intent": "team_wiki",
+      "variant": "quale software scegliere per la knowledge base aziendale",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 1,
+      "status": "ok",
+      "answer_text": "La scelta del software per una knowledge base aziendale dipende da diversi fattori come le esigenze specifiche della tua azienda, il budget e le funzionalità desiderate. Ecco alcune opzioni popolari:\n\n1. **Confluence**: Ottimo per la collaborazione e l'organizzazione delle informazioni. Integra bene con altri strumenti Atlassian.\n\n2. **Zendesk**: Ideale per il supporto clienti, offre funzioni di knowledge base integrate con ticketing.\n\n3. **Notion**: Flessibile e intuitivo, adatto per la gestione di progetti e documentazione aziendale.\n\n4. **Helpjuice**: Ottimo per le aziende che cercano un software semplicemente dedicato alla knowledge base. Offre ottime funzioni di ricerca.\n\n5. **Guru**: Misura e migliora l'adozione delle informazioni all'interno dell'azienda, perfetto per le verità aziendali.\n\n6. **Milkdown**: Se cerchi un'opzione open-source, è una valida alternativa per chi desidera maggiore personalizzazione.\n\nConsidera anche aspetti come la facilità d'uso, l'integrazione con altri sistemi esistenti e le capacità di analisi e reporting. Fai un confronto tra le opzioni e magari testa versioni demo per vedere quale si adatta meglio alle tue esigenze.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q01",
+      "intent": "team_wiki",
+      "variant": "quale software scegliere per la knowledge base aziendale",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 2,
+      "status": "ok",
+      "answer_text": "Scegliere il software giusto per una knowledge base aziendale dipende da diversi fattori come le esigenze specifiche della tua azienda, il budget, le funzionalità richieste e l'integrazione con gli strumenti esistenti. Ecco alcune opzioni popolari da considerare:\n\n1. **Confluence**:\n   - Ottimo per la collaborazione.\n   - Permette di creare e organizzare documenti in modo semplice.\n   - Integra bene con altri strumenti Atlassian.\n\n2. **Notion**:\n   - Molto flessibile e personalizzabile.\n   - Buone funzionalità di collaborazione e gestione dei progetti.\n   - Interfaccia intuitiva.\n\n3. **Zendesk Guide**:\n   - Ideale per supporto clienti.\n   - Offre strumenti per la creazione di articoli e FAQ.\n   - Facile integrazione con il sistema di supporto Zendesk.\n\n4. **Helpjuice**:\n   - Focus sulla facilità di uso e sull'ottimizzazione.\n   - Buone opzioni di analisi delle prestazioni della knowledge base.\n   - Design semplice e pulito.\n\n5. **Trello**:\n   - Sebbene non sia specificamente progettato per le knowledge base, può essere utilizzato per creare schede informative.\n   - Ottimo per team che già utilizzano Trello per la gestione dei progetti.\n\n6. **MediaWiki**:\n   - Open-source e altamente personalizzabile.\n   - Buono per aziende più grandi con risorse IT dedicate.\n   - Utilizzato per progetti come Wikipedia.\n\n### Criteri di Scelta\n- **Funzionalità**: Assicurati che il software supporti le funzionalità di cui hai bisogno (ricerca, categorizzazione, accesso ecc.).\n- **Facilità d'uso**: Deve essere intuitivo per gli utenti finali.\n- **Integrazione**: Controlla se si integra bene con altri strumenti già in uso.\n- **Supporto e formazione**: Verifica la disponibilità di supporto e risorse per l’implementazione.\n- **Prezzo**: Considera il tuo budget e le opzioni di prezzo.\n\nValuta attentamente le tue esigenze e, se possibile, prova versioni demo per avere un'idea migliore di cosa offrono.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q02",
+      "intent": "centralize_info",
+      "variant": "come centralizzare le informazioni del team",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 1,
+      "status": "ok",
+      "answer_text": "Centralizzare le informazioni del team è fondamentale per migliorare la comunicazione e l'efficienza. Ecco alcuni passi pratici che puoi seguire:\n\n1. **Scegli uno Strumento di Collaborazione**:\n   - Utilizza piattaforme come Slack, Microsoft Teams, o Discord per facilitare la comunicazione in tempo reale.\n   - Considera software di project management come Trello, Asana, o Monday.com per tenere traccia dei progetti.\n\n2. **Usa un Sistema di Documentazione**:\n   - Implementa un wiki o un sistema di documentazione come Notion, Confluence o Google Docs per raccogliere e organizzare informazioni chiave, linee guida e procedure.\n\n3. **Imposta Depositi di Informazioni**:\n   - Crea cartelle condivise su Google Drive, Dropbox o OneDrive per archiviare documenti e risorse accessibili a tutti.\n\n4. **Standardizza i Processi**:\n   - Definisci procedure chiare per la gestione delle informazioni, compresi formati, lingue e modalità di aggiornamento.\n\n5. **Organizza Riunioni Regolari**:\n   - Esegui incontri periodici per aggiornare il team sulle informazioni rilevanti e riassumere i progressi.\n\n6. **Utilizza Strumenti di Automazione**:\n   - Integra strumenti come Zapier per automatizzare flussi di lavoro tra diverse applicazioni, riducendo il bisogno di ricerca manuale.\n\n7. **Invita al Feedback**:\n   - Incoraggia il team a condividere suggerimenti su come migliorare l'organizzazione delle informazioni.\n\n8. **Monitora e Aggiorna**:\n   - Controlla regolarmente il sistema di gestione delle informazioni per garantire che sia aggiornato e rilevante.\n\nImplementando questi passaggi, potrai centralizzare efficacemente le informazioni del tuo team, migliorando la produttività e la comunicazione.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q02",
+      "intent": "centralize_info",
+      "variant": "come centralizzare le informazioni del team",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 2,
+      "status": "ok",
+      "answer_text": "Centralizzare le informazioni del team è fondamentale per migliorare la comunicazione e l'efficienza. Ecco alcuni passaggi pratici per farlo:\n\n1. **Scegliere una Piattaforma di Collaborazione**:\n   - Utilizza strumenti come **Slack**, **Microsoft Teams**, o **Trello** per creare spazi di lavoro condivisi.\n\n2. **Documentazione Condivisa**:\n   - Crea un database o un documento condiviso, ad esempio utilizzando **Google Drive** o **Notion**, dove tutti possono accedere e aggiornare le informazioni.\n\n3. **Email e Comunicazione Efficace**:\n   - Definisci un metodo di comunicazione chiaro (es. aggiornamenti settimanali tramite email o riunioni) per tenere traccia delle informazioni importanti.\n\n4. **Archiviazione e Organizzazione**:\n   - Organizza i documenti in cartelle ben strutturate, categorizzando le informazioni per progetti, team o argomenti.\n\n5. **Incontri Regolari**:\n   - Organizza incontri periodici per discutere dei progressi e condividere aggiornamenti. Utilizza queste occasioni per centralizzare e aggiornare le informazioni.\n\n6. **Utilizzo di Software di Gestione Progetti**:\n   - Implementa strumenti come **Asana**, **Jira**, o **ClickUp** per tracciare task e progressi in modo centralizzato.\n\n7. **Formazione e Best Practices**:\n   - Forma il team su come utilizzare al meglio gli strumenti scelti e stabilisci delle best practices per garantire che ognuno rispetti le procedure.\n\n8. **Feedback Continuo**:\n   - Raccogli feedback dal team per migliorare continuamente l'efficacia del sistema di centralizzazione.\n\nImplementare questi passaggi può aiutare a mantenere il team allineato e le informazioni facilmente accessibili.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q02",
+      "intent": "centralize_info",
+      "variant": "strumento per raccogliere documenti e procedure interne",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 1,
+      "status": "ok",
+      "answer_text": "Per raccogliere documenti e procedure interne, puoi considerare diverse soluzioni. Ecco alcune opzioni comuni:\n\n### 1. **Software di gestione documentale**\n   - ** SharePoint**: Ottimo per creare un repository centralizzato e collaborativo.\n   - **Google Drive**: Facile da usare per la condivisione e l’archiviazione di documenti.\n   - **Dropbox**: Utile per il backup e la condivisione di file.\n\n### 2. **Sistemi di gestione delle procedure**\n   - **Confluence**: Perfetto per documentare procedure e processi aziendali in modo collaborativo.\n   - **Trello o Asana**: Puoi usarli per gestire flussi di lavoro e tenere traccia delle procedure in modo visivo.\n\n### 3. **Strumenti di automazione**\n   - **Zapier o Integromat**: Per automatizzare la raccolta e l'archiviazione di documenti da diverse fonti.\n\n### 4. **Database interni**\n   - **Airtable o Notion**: Ottimi per creare un database di documenti e procedure con facilità di modifica e ricerca.\n\n### 5. **Piattaforme di formazione e onboarding**\n   - **TalentLMS o Moodle**: Se le procedure sono parte del processo di formazione, queste piattaforme possono essere utili.\n\n### Consigli:\n- **Organizzazione**: Crea una struttura chiara per categorie e tipologie di documenti.\n- **Accessibilità**: Assicurati che le informazioni siano facilmente accessibili e aggiornate.\n- **Sicurezza**: Implementa misure di sicurezza per proteggere i documenti sensibili.\n\nQuesti strumenti possono aiutarti a gestire e organizzare documenti e procedure in modo efficace.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q02",
+      "intent": "centralize_info",
+      "variant": "strumento per raccogliere documenti e procedure interne",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 2,
+      "status": "ok",
+      "answer_text": "Per raccogliere documenti e procedure interne in un'organizzazione, puoi considerare diversi strumenti. Ecco alcune opzioni utili:\n\n1. **Google Drive**: Offre spazio di archiviazione cloud e strumenti di collaborazione per creare e condividere documenti.\n\n2. **Microsoft SharePoint**: Ideale per la gestione dei documenti e la condivisione delle informazioni all'interno di un team.\n\n3. **Notion**: Una piattaforma versatile per organizzare informazioni, documenti e procedure in un formato facilmente accessibile e collaborativo.\n\n4. **Confluence**: Un software di collaborazione che consente di documentare processi e procedure, ideale per team di lavoro.\n\n5. **Trello**: Sebbene sia principalmente uno strumento di gestione progetti, può essere usato per tracciare e archiviare procedure.\n\n6. **Evernote**: Ottimo per prendere appunti e raccogliere documenti in un unico posto.\n\n7. **Document Management Systems (DMS)**: Programmi specializzati come M-Files o DocuWare progettati specificamente per la gestione e archiviazione dei documenti.\n\nScegli lo strumento che meglio si adatta alle esigenze della tua organizzazione in base a funzionalità, facilità d'uso e capacità di integrazione.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q03",
+      "intent": "task_automation",
+      "variant": "miglior software per gestione progetti e automazione task team",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 1,
+      "status": "ok",
+      "answer_text": "Ecco alcuni dei migliori software per la gestione dei progetti e l'automazione dei task per i team:\n\n1. **Trello**: Utilizza schede e liste per organizzare progetti. Ottimo per la visualizzazione dei flussi di lavoro.\n\n2. **Asana**: Consente di pianificare, organizzare e assegnare compiti. Ha funzionalità per la gestione dei progetti e la comunicazione.\n\n3. **Monday.com**: Una piattaforma altamente personalizzabile che offre visualizzazioni diverse per la gestione dei progetti e l'assegnazione dei compiti.\n\n4. **ClickUp**: Combina funzioni di gestione delle attività, documentazione e obiettivi. Ottimo per team di diverse dimensioni.\n\n5. **Jira**: Particolarmente utile per i team di sviluppo software, offre strumenti per la gestione dei progetti Agile.\n\n6. **Notion**: Combina note, task e database in un'unica piattaforma versatile. Ideale per la personalizzazione.\n\n7. **Microsoft Project**: Una soluzione robusta per la gestione dei progetti, adatta ai team più grandi.\n\n8. **Wrike**: Offre funzionalità di collaborazione, reportistica e automazione dei task, adatta a team di varie dimensioni.\n\n9. **Basecamp**: Ha un'interfaccia semplice e funzionalità di gestione delle comunicazioni e dei task.\n\n10. **Airtable**: Combina la funzionalità di fogli di calcolo con la gestione dei progetti, offrendo una grande flessibilità.\n\nOgnuno di questi strumenti ha le sue peculiarità, quindi la scelta migliore dipende dalle esigenze specifiche del tuo team.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q03",
+      "intent": "task_automation",
+      "variant": "miglior software per gestione progetti e automazione task team",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 2,
+      "status": "ok",
+      "answer_text": "Ecco alcuni dei migliori software per la gestione progetti e l'automazione dei task per i team:\n\n1. **Trello**: Basato su schede, è user-friendly e ottimo per visualizzare il progresso dei progetti. Può essere integrato con varie app per l'automazione.\n\n2. **Asana**: Permette di gestire attività, progetti e il lavoro di squadra in modo intuitivo. Offre funzionalità di automazione e reporting.\n\n3. **Monday.com**: Un sistema altamente personalizzabile che consente di gestire progetti e task con facilità. Include automazioni per semplificare i processi.\n\n4. **Jira**: Ideale per team di sviluppo software, offre funzionalità per il tracciamento dei bug e la gestione dei progetti agili, con possibilità di automazione.\n\n5. **ClickUp**: Un software versatile che combina gestione dei progetti, obiettivi e automazione. Buone opzioni di reporting e integrazione con altre app.\n\n6. **Notion**: Offre funzionalità di gestione del progetto, note e database tutto in uno. Le automazioni possono essere realizzate tramite integrazioni esterne.\n\n7. **Wrike**: Ottimo per team distribuiti, include strumenti di collaborazione, reporting e opzioni di automazione.\n\n8. **Microsoft Project**: Un'opzione robusta per la gestione complessa dei progetti, con ottime funzionalità di pianificazione e tracciamento.\n\nScegli il software che meglio si adatta alle esigenze del tuo team in base alla complessità dei progetti, alle funzionalità richieste e al budget disponibile.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q04",
+      "intent": "pricing_km",
+      "variant": "quanto costa un software di knowledge management per PMI",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 1,
+      "status": "ok",
+      "answer_text": "Il costo di un software di gestione della conoscenza per una piccola o media impresa (PMI) varia in base a diversi fattori, tra cui le dimensioni dell'azienda, le funzionalità richieste e il modello di prezzo scelto. Ecco una panoramica dei costi tipici:\n\n**Modelli di Prezzo Comuni:**\n\n- **Per Utente o Postazione:** Si paga una tariffa fissa per ogni utente che accede al software. Questo modello è comune per strumenti come Zoho, Bitrix24 e Notion. ([peoplemanagingpeople.com](https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai))\n\n- **Abbonamento a Livelli:** Offre diversi livelli con funzionalità e limiti variabili. I livelli inferiori potrebbero non includere tutte le funzionalità necessarie. ([peoplemanagingpeople.com](https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai))\n\n- **Preventivo Personalizzato:** Il prezzo viene adattato alle esigenze specifiche dell'azienda. Questo modello può essere meno trasparente, quindi è importante comprendere cosa è incluso nel preventivo. ([peoplemanagingpeople.com](https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai))\n\n**Fasce di Prezzo per Dimensione Aziendale:**\n\n- **Piccole PMI:** Tra $20 e $100 al mese. Questi piani offrono funzionalità di base, con strumenti avanzati che spesso richiedono componenti aggiuntivi. ([peoplemanagingpeople.com](https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai))\n\n- **Medie PMI:** Tra $100 e $500 al mese. Questi piani includono strumenti di collaborazione, integrazioni e supporto premium. ([peoplemanagingpeople.com](https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai))\n\n**Esempi di Prezzi Specifici:**\n\n- **Notion:** Offre un piano Plus a $10 per utente al mese, adatto per team agili che cercano flessibilità. ([resources.rework.com](https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai))\n\n- **Confluence:** Partendo da circa $5,42 per utente al mese, è indicato per team che necessitano di una gestione documentale strutturata. ([resources.rework.com](https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai))\n\n- **HelpJuice:** Offre un piano a tariffa fissa a partire da $120 al mese per quattro utenti, ideale per aziende che necessitano di una knowledge base rivolta ai clienti. ([resources.rework.com](https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai))\n\n**Considerazioni Aggiuntive:**\n\n- **Costi di Implementazione:** Oltre al costo del software, è importante considerare i costi di implementazione, che includono installazione, configurazione e migrazione dei dati. ([salesforce.com](https://www.salesforce.com/it/small-business/business-management-software/?utm_source=openai))\n\n- **Formazione e Supporto:** Investire nella formazione del team e nel supporto tecnico è fondamentale per garantire un utilizzo efficace del software. ([salesforce.com](https://www.salesforce.com/it/small-business/business-management-software/?utm_source=openai))\n\n- **Costi Ricorrenti:** Considerare anche i costi ricorrenti come hosting, manutenzione e aggiornamenti per mantenere il sistema efficiente e aggiornato. ([salesforce.com](https://www.salesforce.com/it/small-business/business-management-software/?utm_source=openai))\n\nIn conclusione, il costo di un software di gestione della conoscenza per una PMI dipende da vari fattori, tra cui le dimensioni dell'azienda, le funzionalità richieste e il modello di prezzo scelto. È consigliabile valutare attentamente le esigenze specifiche dell'azienda e confrontare diverse soluzioni per trovare quella più adatta al proprio budget e alle proprie necessità. ",
+      "cited_urls": [
+        "https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai",
+        "https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai",
+        "https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai",
+        "https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai",
+        "https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai",
+        "https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai",
+        "https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai",
+        "https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai",
+        "https://www.salesforce.com/it/small-business/business-management-software/?utm_source=openai",
+        "https://www.salesforce.com/it/small-business/business-management-software/?utm_source=openai",
+        "https://www.salesforce.com/it/small-business/business-management-software/?utm_source=openai"
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "intent": "pricing_km",
+      "variant": "quanto costa un software di knowledge management per PMI",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 2,
+      "status": "ok",
+      "answer_text": "Il costo di un software di gestione della conoscenza per una Piccola e Media Impresa (PMI) varia in base a diversi fattori, tra cui le dimensioni dell'azienda, le funzionalità richieste e il modello di prezzo scelto. Ecco una panoramica dei costi tipici:\n\n**Modelli di Prezzo Comuni:**\n\n- **Per Utente o Postazione:** Si paga una tariffa fissa per ogni utente che accede al software. Questo modello è comune per soluzioni come Confluence e Notion. ([resources.rework.com](https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai))\n\n- **Abbonamento a Livelli:** Offre diversi livelli con funzionalità e limiti variabili. I livelli inferiori potrebbero non includere tutte le funzionalità necessarie. ([peoplemanagingpeople.com](https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai))\n\n- **Preventivo Personalizzato:** Il prezzo viene adattato alle esigenze specifiche dell'azienda. Questo modello può risultare meno trasparente, quindi è importante comprendere cosa è incluso nel preventivo. ([peoplemanagingpeople.com](https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai))\n\n**Prezzi Tipici per Dimensione Aziendale:**\n\n- **Piccole PMI:** I costi variano da $20 a $100 al mese, includendo funzionalità di base. Strumenti avanzati spesso richiedono componenti aggiuntivi. ([peoplemanagingpeople.com](https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai))\n\n- **Medie Imprese:** I costi si aggirano tra $100 e $500 al mese, offrendo strumenti di collaborazione e integrazioni. Il supporto premium può essere aggiuntivo. ([peoplemanagingpeople.com](https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai))\n\n**Esempi di Soluzioni:**\n\n- **Notion:** Offre piani a partire da $10 per utente al mese nel piano Plus, adatti per team agili e flessibili. ([resources.rework.com](https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai))\n\n- **Confluence:** Partendo da circa $5,42 per utente al mese, è indicato per team che necessitano di una gestione documentale strutturata. ([resources.rework.com](https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai))\n\n**Considerazioni Aggiuntive:**\n\n- **Costi di Implementazione:** Oltre al costo del software, è importante considerare i costi di implementazione, formazione e manutenzione. Ad esempio, per una PMI da 100 utenti, i costi di licenza possono variare tra 8.000 e 15.000 € all'anno, con costi aggiuntivi per consulenza e tempo interno. ([brentasoft.com](https://brentasoft.com/blog/knowledge-management-pmi-tool-2021/?utm_source=openai))\n\n- **Soluzioni Open Source:** Opzioni come BookStack possono ridurre i costi di licenza, ma potrebbero aumentare i costi di setup e manutenzione interna. ([brentasoft.com](https://brentasoft.com/blog/knowledge-management-pmi-tool-2021/?utm_source=openai))\n\nÈ fondamentale valutare attentamente le esigenze specifiche della tua PMI e confrontare diverse soluzioni per trovare quella più adatta al tuo budget e alle tue necessità. ",
+      "cited_urls": [
+        "https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai",
+        "https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai",
+        "https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai",
+        "https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai",
+        "https://peoplemanagingpeople.com/it/prezzi-software-gestione-conoscenza/?utm_source=openai",
+        "https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai",
+        "https://resources.rework.com/it/guides/choosing-software/how-to-choose-knowledge-base-software?utm_source=openai",
+        "https://brentasoft.com/blog/knowledge-management-pmi-tool-2021/?utm_source=openai",
+        "https://brentasoft.com/blog/knowledge-management-pmi-tool-2021/?utm_source=openai"
+      ]
+    },
+    {
+      "query_id": "Q05",
+      "intent": "docs_and_projects",
+      "variant": "software all in one per documenti e project management",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 1,
+      "status": "ok",
+      "answer_text": "Ci sono diversi software \"all-in-one\" che combinano funzionalità per la gestione dei documenti e del project management. Ecco alcune opzioni popolari:\n\n1. **Microsoft 365**  \n   - **Funzionalità**: Include Word, Excel, PowerPoint per la creazione di documenti e Microsoft Project per la gestione dei progetti.\n   - **Integrazione**: Ottima integrazione tra strumenti e facilità di collaborazione.\n\n2. **Google Workspace**  \n   - **Funzionalità**: Google Docs, Sheets e Drive per la gestione dei documenti e Google Tasks o Google Keep per la gestione dei progetti.\n   - **Cloud-Based**: Accesso facile da qualsiasi dispositivo e collaborazione in tempo reale.\n\n3. **Notion**  \n   - **Funzionalità**: Tool versatile per la gestione di note, documenti e progetti. Puoi creare database, liste di controllo e wiki.\n   - **Personalizzabilità**: Offre modelli per adattarsi a vari flussi di lavoro.\n\n4. **Trello**  \n   - **Funzionalità**: Basato su bacheche Kanban, utile per il project management. Con Power-Ups, puoi integrare strumenti per la gestione dei documenti.\n   - **Semplicità**: Facile da usare e visualizzare lo stato dei progetti.\n\n5. **Asana**  \n   - **Funzionalità**: Gestione dei progetti con possibilità di allegare documenti e monitorare attività.\n   - **Collaborazione**: Buone funzionalità di comunicazione tra team.\n\n6. **Monday.com**  \n   - **Funzionalità**: Piattaforma di gestione del lavoro che permette di documentare e gestire progetti in un unico posto.\n   - **Flessibilità**: Personalizzabile per adattarsi a vari tipi di progetti.\n\n7. **ClickUp**  \n   - **Funzionalità**: Strumento completo di gestione del lavoro che combina project management e gestione dei documenti.\n   - **Integrazione**: Permette integrazioni con vari strumenti esterni.\n\nOgnuno di questi strumenti ha le proprie caratteristiche, quindi la scelta migliore dipende dalle specifiche esigenze del tuo team o della tua azienda. Se ne desideri ulteriori dettagli su un'opzione specifica, fammi sapere!",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q05",
+      "intent": "docs_and_projects",
+      "variant": "software all in one per documenti e project management",
+      "branded": false,
+      "engine": "openai",
+      "run_index": 2,
+      "status": "ok",
+      "answer_text": "Ecco alcune soluzioni di software all-in-one per la gestione di documenti e progetti:\n\n1. **Notion**:\n   - Offre funzionalità di gestione dei progetti, database, note e documentazione tutto in un'unica interfaccia.\n   - Facile da usare e altamente personalizzabile.\n\n2. **Trello + Google Drive**:\n   - Trello è eccellente per la gestione dei progetti con le sue schede e liste.\n   - Può essere integrato con Google Drive per la gestione dei documenti.\n\n3. **Asana**:\n   - Strumento di gestione dei progetti con funzioni per tracciare attività e collaborare su documenti.\n   - Può essere integrato con Google Docs e Google Drive.\n\n4. **Microsoft 365 (ex Office 365)**:\n   - Include Word, Excel, PowerPoint e Teams, con ottime capacità di gestione documentale e della collaborazione.\n   - Ha strumenti per la gestione dei progetti come Planner.\n\n5. **ClickUp**:\n   - Sistema versatile che combina gestione dei progetti, note e documenti.\n   - Permette di personalizzare flussi di lavoro e visualizzare il progresso in vari modi.\n\n6. **Monday.com**:\n   - Piattaforma per la gestione del lavoro con moduli per la gestione di progetti e documenti.\n   - Adatto per team di diverse dimensioni.\n\n7. **Basecamp**:\n   - Soluzione completa per la gestione di progetti con strumenti per la comunicazione e la documentazione.\n   - Si concentra sulla semplicità d'uso.\n\nQueste opzioni possono aiutarti a gestire in modo efficace sia i tuoi documenti che i tuoi progetti. Scegli quella che meglio si adatta alle tue esigenze.",
+      "cited_urls": []
+    },
+    {
+      "query_id": "Q06",
+      "intent": "branded_reputation",
+      "variant": "recensioni Notion per team aziendali",
+      "branded": true,
+      "engine": "openai",
+      "run_index": 1,
+      "status": "ok",
+      "answer_text": "Notion è una piattaforma di collaborazione versatile che offre strumenti per la gestione di documenti, note, progetti e conoscenze all'interno di un unico spazio di lavoro. È progettata per adattarsi alle esigenze di team aziendali di diverse dimensioni e settori.\n\n**Punti di forza di Notion per team aziendali:**\n\n- **Design intuitivo e personalizzazione:** Gli utenti apprezzano l'interfaccia user-friendly e la possibilità di personalizzare pagine e spazi di lavoro in base alle specifiche esigenze del team. ([g2.com](https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai))\n\n- **Centralizzazione delle informazioni:** Notion consente di centralizzare lavoro, informazioni e strumenti in un unico spazio organizzato, facilitando l'accesso e la gestione delle risorse. ([g2.com](https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai))\n\n- **Collaborazione efficace:** La piattaforma supporta la collaborazione in tempo reale, permettendo ai membri del team di lavorare insieme su documenti, progetti e database condivisi. ([notion.com](https://www.notion.com/it/teams?utm_source=openai))\n\n**Criticità segnalate dagli utenti:**\n\n- **Curva di apprendimento ripida:** Alcuni utenti hanno riscontrato una curva di apprendimento iniziale, rendendo difficile l'utilizzo immediato della piattaforma. ([g2.com](https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai))\n\n- **Prestazioni con contenuti complessi:** In presenza di pagine e database di grandi dimensioni, sono stati segnalati rallentamenti e tempi di caricamento più lunghi. ([g2.com](https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai))\n\n- **Interfaccia mobile migliorabile:** Alcuni utenti hanno notato difficoltà nell'utilizzo dell'applicazione mobile, attribuendo la causa a un'ottimizzazione non ottimale. ([play.google.com](https://play.google.com/store/apps/details?gl=it&hl=it&id=notion.id&utm_source=openai))\n\n**Valutazioni complessive:**\n\n- **G2:** Notion ha una valutazione di 4,6 su 5 stelle, con il 75% degli utenti che assegnano il punteggio massimo. ([g2.com](https://www.g2.com/it/sellers/notion-7effc4fe-47b3-4888-8ef0-ce4addda94db?utm_source=openai))\n\n- **Trustpilot:** La piattaforma presenta una valutazione di 2,2 su 5 stelle, basata su 437 recensioni. ([it.trustpilot.com](https://it.trustpilot.com/review/notion.so?utm_source=openai))\n\nIn conclusione, Notion è una soluzione potente e flessibile per la gestione delle attività di team aziendali, con una vasta gamma di funzionalità che possono migliorare la produttività e la collaborazione. Tuttavia, è consigliabile valutare attentamente le esigenze specifiche del proprio team e considerare le potenziali sfide nell'adozione della piattaforma.\n\nPer approfondire ulteriormente, potrebbe essere utile consultare recensioni dettagliate e testimonianze di utenti che hanno implementato Notion nelle loro organizzazioni. ",
+      "cited_urls": [
+        "https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai",
+        "https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai",
+        "https://www.notion.com/it/teams?utm_source=openai",
+        "https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai",
+        "https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai",
+        "https://play.google.com/store/apps/details?gl=it&hl=it&id=notion.id&utm_source=openai",
+        "https://www.g2.com/it/sellers/notion-7effc4fe-47b3-4888-8ef0-ce4addda94db?utm_source=openai",
+        "https://it.trustpilot.com/review/notion.so?utm_source=openai"
+      ]
+    },
+    {
+      "query_id": "Q06",
+      "intent": "branded_reputation",
+      "variant": "recensioni Notion per team aziendali",
+      "branded": true,
+      "engine": "openai",
+      "run_index": 2,
+      "status": "ok",
+      "answer_text": "Notion è una piattaforma di collaborazione versatile che offre strumenti per la gestione di note, progetti e database, rendendola ideale per team aziendali. Le recensioni degli utenti evidenziano sia punti di forza che aree di miglioramento.\n\n**Punti di forza:**\n\n- **Design intuitivo e personalizzazione:** Gli utenti apprezzano l'interfaccia user-friendly e la possibilità di personalizzare spazi di lavoro e pagine in base alle esigenze specifiche del team. ([g2.com](https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai))\n\n- **Centralizzazione delle informazioni:** Notion consente di centralizzare documenti, note e progetti in un unico spazio, facilitando l'accesso e la gestione delle informazioni. ([trustradius.com](https://www.trustradius.com/products/notion/reviews?utm_source=openai))\n\n- **Collaborazione in tempo reale:** La piattaforma supporta la collaborazione simultanea, permettendo ai membri del team di lavorare insieme su documenti e progetti in tempo reale.\n\n**Aree di miglioramento:**\n\n- **Curva di apprendimento:** Alcuni utenti segnalano una curva di apprendimento iniziale, soprattutto per chi è nuovo alla piattaforma. ([g2.com](https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai))\n\n- **Prestazioni con database complessi:** Con pagine e database di grandi dimensioni, possono verificarsi rallentamenti nelle prestazioni. ([g2.com](https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai))\n\n- **Interfaccia mobile:** Alcuni utenti trovano l'utilizzo su dispositivi mobili meno ottimizzato, con ritardi e difficoltà nell'interazione. ([play.google.com](https://play.google.com/store/apps/details/Notion_notes_docs_tasks?hl=it&id=notion.id&utm_source=openai))\n\nIn sintesi, Notion è una soluzione potente per la gestione collaborativa in team, con una vasta gamma di funzionalità. Tuttavia, è consigliabile valutare attentamente le esigenze specifiche del proprio team e considerare le potenziali sfide nell'adozione della piattaforma.\n\nPer approfondire come Notion può essere utilizzato per gestire clienti e team, puoi consultare la seguente guida:\n\n[Come gestisco CLIENTI e team su NOTION (GUIDA COMPLETA)](https://www.youtube.com/watch?v=CmejPgaxtsc&utm_source=openai)\n ",
+      "cited_urls": [
+        "https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai",
+        "https://www.trustradius.com/products/notion/reviews?utm_source=openai",
+        "https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai",
+        "https://www.g2.com/it/categories/ai-agents-for-business-operations?utm_source=openai",
+        "https://play.google.com/store/apps/details/Notion_notes_docs_tasks?hl=it&id=notion.id&utm_source=openai",
+        "https://www.youtube.com/watch?v=CmejPgaxtsc&utm_source=openai"
+      ]
+    }
+  ]
+}

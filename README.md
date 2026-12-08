@@ -2,7 +2,7 @@
 
 🇮🇹 **In italiano:** toolkit Python riproducibile per Generative Engine Optimization (GEO / AEO): audit live `robots.txt` e `/llms.txt`, parser dei log server per 18 crawler AI e runner multi-run con JSON grezzi verificabili per Gemini, GPT, Perplexity e Claude. [Apri la pagina in italiano](https://errer441122.github.io/ai-visibility-audit-geo/?lang=it)
 
-> **What is real and runnable here:** this repository contains **open, zero-dependency Python tooling** (`scripts/`), CI-verified unit tests (`tests/`), a **live-fetched 5-brand SaaS `robots.txt` & `/llms.txt` benchmark** (`case-studies/saas-ai-crawler-benchmark.csv` + raw timestamped JSON in `data/crawler-audit-raw.json`), an interactive RFC 9309 `robots.txt` builder on GitHub Pages, and the GEO measurement framework.
+> **What is real and runnable here:** this repository contains **open, zero-dependency Python tooling** (`scripts/`), CI-verified unit tests (`tests/`), a **live-fetched 5-brand SaaS `robots.txt` & `/llms.txt` benchmark** (`case-studies/saas-ai-crawler-benchmark.csv` + raw timestamped JSON in `data/crawler-audit-raw.json`), an interactive RFC 9309 `robots.txt` builder on GitHub Pages, the GEO measurement framework, and the **first archived multi-run audit** (OpenAI only, 16 answers, `data/geo-audit-raw.json`).
 >
 > **Scope note on the earlier local prototype:** an earlier June 2026 local-only prototype UI (`assets/ui-landing.png`, `assets/ui-report-top.png`) ran a small 5-query single-run Notion check without archiving raw responses. Those single-run figures have been **retired** after a self-audit caught small-sample and aggregation inconsistencies (see [`case-studies/notion-live-audit-summary.md`](case-studies/notion-live-audit-summary.md)) and replaced by the open, auditable multi-run runner in [`scripts/run_geo_audit.py`](scripts/run_geo_audit.py).
 
@@ -54,6 +54,21 @@ Generated live by [`scripts/audit_ai_crawlers.py`](scripts/audit_ai_crawlers.py)
 
 ---
 
+## First Archived Multi-Run Audit (`2026-12-08`, OpenAI only)
+
+`python scripts/run_geo_audit.py --live --engines openai --runs 2` on the locked Italian productivity query set ([`data/query-set-productivity-it.json`](data/query-set-productivity-it.json)): 8 variants × 2 runs = 16 answers from `gpt-4o-mini` with the web-search tool, 0 errors. Every answer and cited URL is in [`data/geo-audit-raw.json`](data/geo-audit-raw.json).
+
+| Brand | Named in the 14 non-branded answers | Share of voice | Average position |
+| --- | ---: | ---: | ---: |
+| **Notion** | 14 | 66.7% | 1.21 |
+| ClickUp | 5 | 23.8% | 1.6 |
+| Airtable | 2 | 9.5% | 2.0 |
+| Coda | 0 | 0% | – |
+
+**Read it with its limits.** One engine and 16 answers. Only 4 of the 16 answers actually used web search and cited sources; the other 12 came from the model's own knowledge, so this measures what `gpt-4o-mini` says through the API more than what a person sees in ChatGPT search. Gemini, Perplexity and Claude were not run. Next step: require the search tool on every call and add a second engine.
+
+---
+
 ## What I Deliberately Left Out (Anti-Roadmap)
 
 1. **No fake "Prompt Volume" estimates:** AI platforms do not publish prompt search volumes.
@@ -72,6 +87,7 @@ Generated live by [`scripts/audit_ai_crawlers.py`](scripts/audit_ai_crawlers.py)
 | `scripts/run_geo_audit.py` | Multi-run + paraphrase GEO audit runner & mathematically verified scorer |
 | `tests/test_geo_tools.py` | Unit tests covering RFC 9309 parsing, log classification, and SoV/gap math invariants |
 | `data/query-set-productivity-it.json` | Locked Italian productivity query set with paraphrase variants (ready for `--live`) |
+| `data/geo-audit-raw.json` | Answers, cited URLs and summary of the `2026-12-08` OpenAI run (16 answers) |
 | `data/crawler-audit-raw.json` | Raw timestamped evidence from the `2026-12-08` live 5-brand crawl check (includes `ai.robots.txt` community bot detection) |
 | `data/sample-access.log` | Synthetic Nginx access log sample for testing `parse_ai_crawler_logs.py` |
 | `methodology/geo-measurement-framework.md` | Complete GEO measurement protocol, 18-bot taxonomy & anti-roadmap |
