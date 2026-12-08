@@ -1,6 +1,6 @@
 # Live 5-Brand SaaS AI Crawler Benchmark (`robots.txt` & `/llms.txt`)
 
-**Verification date:** `2026-12-07` (live HTTPS checks run via [`scripts/audit_ai_crawlers.py`](../scripts/audit_ai_crawlers.py))  
+**Verification date:** `2026-12-08` (live HTTPS checks run via [`scripts/audit_ai_crawlers.py`](../scripts/audit_ai_crawlers.py))  
 **Brands benchmarked:** `asana.com`, `notion.so`, `clickup.com`, `airtable.com`, `coda.io`  
 **Raw outputs:** [`saas-ai-crawler-benchmark.csv`](saas-ai-crawler-benchmark.csv) · [`data/crawler-audit-raw.json`](../data/crawler-audit-raw.json)
 
@@ -20,7 +20,7 @@ Crucially, **training bots** (`GPTBot`, `ClaudeBot`, `Google-Extended`) are sepa
 
 ---
 
-## Live Benchmark Results (`2026-12-07`)
+## Live Benchmark Results (`2026-12-08`)
 
 | Brand | Allow/Disallow Directives | Explicit AI Agent Rules | Search Bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`) | `GPTBot` | `Amazonbot` | UTM Params Blocked | `/llms.txt` | Sitemaps |
 | --- | ---: | --- | --- | --- | --- | --- | --- | ---: |

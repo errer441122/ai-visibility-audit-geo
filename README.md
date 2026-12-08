@@ -16,7 +16,7 @@ Every core layer of the GEO methodology is runnable from the command line with z
 
 | Tool | Command | What it does |
 | --- | --- | --- |
-| **1. Live AI-Crawler Governance Audit** | `python scripts/audit_ai_crawlers.py --csv case-studies/saas-ai-crawler-benchmark.csv --json data/crawler-audit-raw.json` | Fetches live HTTPS `robots.txt` and `/llms.txt`, parses RFC 9309 named `User-agent` groups vs `*` fallback, detects UTM crawl-budget blocks and sitemap counts, and saves raw timestamped evidence. |
+| **1. Live AI-Crawler Governance Audit** | `python scripts/audit_ai_crawlers.py --csv case-studies/saas-ai-crawler-benchmark.csv --json data/crawler-audit-raw.json` | Fetches live HTTPS `robots.txt` and `/llms.txt`, runs a full RFC 9309 §2.2.2 path matcher (`*` wildcards, `$` end-of-URL anchor, longest-match + `Allow` tie-break verified against `google/robotstxt` edge cases), tracks 18 primary vendor AI bots plus extended [`ai.robots.txt`](https://github.com/ai-robots-txt/ai.robots.txt) community bots, detects UTM crawl-budget blocks and sitemap counts, and saves raw timestamped evidence. |
 | **2. Server Log AI-Crawler Parser** | `python scripts/parse_ai_crawler_logs.py data/sample-access.log` | Parses Nginx/Apache Combined Log Format and Cloudflare Logpush NDJSON to classify **18 vendor-documented AI crawlers** (`ai_search`, `live_user_fetch`, `model_training`), status classes, top paths, and `403`/`404` blocks invisible to GA4. |
 | **3. Multi-Run & Paraphrase GEO Runner** | `python scripts/run_geo_audit.py` *(dry-run)* · `python scripts/run_geo_audit.py --live --runs 2` | Computes upfront API cost ceiling before execution; in `--live` mode queries Gemini, OpenAI GPT, Perplexity and/or Claude across locked non-branded query variants, archives raw responses, and enforces strict mathematical invariants (branded errors never alter non-branded denominators; Share of Voice sums from integer mentions; all-engine gaps separated from engine-specific gaps). |
 
@@ -40,7 +40,7 @@ Buyers increasingly ask **ChatGPT, Google Gemini, Perplexity, and Claude** for c
 
 ---
 
-## Live-Verified 5-Brand SaaS AI Crawler Benchmark (`2026-12-07`)
+## Live-Verified 5-Brand SaaS AI Crawler Benchmark (`2026-12-08`)
 
 Generated live by [`scripts/audit_ai_crawlers.py`](scripts/audit_ai_crawlers.py) · Raw data: [`case-studies/saas-ai-crawler-benchmark.csv`](case-studies/saas-ai-crawler-benchmark.csv) · Timestamped JSON: [`data/crawler-audit-raw.json`](data/crawler-audit-raw.json) · Write-up: [`case-studies/saas-ai-crawler-benchmark.md`](case-studies/saas-ai-crawler-benchmark.md)
 
@@ -72,7 +72,7 @@ Generated live by [`scripts/audit_ai_crawlers.py`](scripts/audit_ai_crawlers.py)
 | `scripts/run_geo_audit.py` | Multi-run + paraphrase GEO audit runner & mathematically verified scorer |
 | `tests/test_geo_tools.py` | Unit tests covering RFC 9309 parsing, log classification, and SoV/gap math invariants |
 | `data/query-set-productivity-it.json` | Locked Italian productivity query set with paraphrase variants (ready for `--live`) |
-| `data/crawler-audit-raw.json` | Raw timestamped evidence from the `2026-12-07` live 5-brand crawl check |
+| `data/crawler-audit-raw.json` | Raw timestamped evidence from the `2026-12-08` live 5-brand crawl check (includes `ai.robots.txt` community bot detection) |
 | `data/sample-access.log` | Synthetic Nginx access log sample for testing `parse_ai_crawler_logs.py` |
 | `methodology/geo-measurement-framework.md` | Complete GEO measurement protocol, 18-bot taxonomy & anti-roadmap |
 | `methodology/api-unit-economics.md` | Upfront public API cost model per audit (`engines × variants × runs`) |

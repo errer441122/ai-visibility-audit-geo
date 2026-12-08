@@ -53,6 +53,23 @@ AI_BOTS = {
 ALL_AI_BOTS = tuple(bot for group in AI_BOTS.values() for bot in group)
 ALL_AI_BOTS_LOWER = {bot.lower(): bot for bot in ALL_AI_BOTS}
 
+# Extended community-tracked AI crawlers cross-referenced against
+# https://github.com/ai-robots-txt/ai.robots.txt (kept separate from the
+# 18 primary vendor-documented bots above so benchmark counts stay stable).
+COMMUNITY_AI_BOTS = (
+    "AI2Bot",
+    "cohere-ai",
+    "Diffbot",
+    "FacebookBot",
+    "iaskspider/2.0",
+    "Omgilibot",
+    "PetalBot",
+    "Timpibot",
+    "Webzio-Extended",
+    "YouBot",
+)
+COMMUNITY_AI_BOTS_LOWER = {bot.lower(): bot for bot in COMMUNITY_AI_BOTS}
+
 DEFAULT_BRANDS = [
     ("Asana", "asana.com"),
     ("Notion", "notion.so"),
@@ -97,6 +114,9 @@ def parse_robots_txt(text: str) -> dict:
     named_ai_bots = sorted(
         {ALL_AI_BOTS_LOWER[a] for a in groups if a in ALL_AI_BOTS_LOWER}
     )
+    community_ai_bots = sorted(
+        {COMMUNITY_AI_BOTS_LOWER[a] for a in groups if a in COMMUNITY_AI_BOTS_LOWER}
+    )
     utm_blocked = any(
         directive == "disallow" and re.search(r"utm_|gclid|fbclid", path, re.I)
         for rules in groups.values()
@@ -107,32 +127,60 @@ def parse_robots_txt(text: str) -> dict:
         "rule_count": rule_count,
         "sitemaps": sorted(set(sitemaps)),
         "named_ai_bots": named_ai_bots,
+        "community_ai_bots": community_ai_bots,
         "utm_params_blocked": utm_blocked,
     }
 
 
-def evaluate_bot_root_access(parsed: dict, bot_name: str) -> str:
-    """Return 'disallow', 'allow_public' (named group), or 'allow_wildcard' (* fallback)."""
+def match_robots_pattern(pattern: str, path: str) -> int | None:
+    """RFC 9309 §2.2.2 path matcher (* wildcards and trailing $ anchor).
+
+    Returns match priority (UTF-8 octet length of pattern, matching google/robotstxt)
+    or None if the rule does not match path. Empty patterns are ignored per RFC 9309.
+    """
+    if not pattern:
+        return None
+    end_anchored = pattern.endswith("$")
+    body = pattern[:-1] if end_anchored else pattern
+    regex_parts = [re.escape(part) for part in body.split("*")]
+    regex = "^" + ".*".join(regex_parts) + ("$" if end_anchored else "")
+    if re.match(regex, path):
+        return len(pattern.encode("utf-8"))
+    return None
+
+
+def evaluate_bot_access(parsed: dict, bot_name: str, path: str = "/") -> str:
+    """Evaluate RFC 9309 access for bot_name on any URL path.
+
+    Per RFC 9309 §2.2.1-2.2.2:
+      - Named User-agent group overrides '*' completely (no rule merging with '*').
+      - Longest matching pattern wins; Allow wins ties of equal length.
+      - Empty Disallow allows all paths.
+    Returns 'disallow', 'allow_public' (named group), or 'allow_wildcard' ('*' fallback).
+    """
     groups = parsed["groups"]
     key = bot_name.lower()
     is_named = key in groups
     rules = groups.get(key) if is_named else groups.get("*", [])
 
-    # RFC 9309 longest-match precedence for root path "/"
     best_len = -1
     best_directive = "allow"
     for directive, pattern in rules:
-        if not pattern:
-            continue  # empty Disallow allows everything
-        if pattern in ("/", "/*"):
-            match_len = len(pattern)
-            if match_len > best_len or (match_len == best_len and directive == "allow"):
-                best_len = match_len
-                best_directive = directive
+        match_len = match_robots_pattern(pattern, path)
+        if match_len is None:
+            continue
+        if match_len > best_len or (match_len == best_len and directive == "allow"):
+            best_len = match_len
+            best_directive = directive
 
     if best_directive == "disallow":
         return "disallow"
     return "allow_public" if is_named else "allow_wildcard"
+
+
+def evaluate_bot_root_access(parsed: dict, bot_name: str) -> str:
+    """Return 'disallow', 'allow_public' (named group), or 'allow_wildcard' (* fallback) for '/'."""
+    return evaluate_bot_access(parsed, bot_name, path="/")
 
 
 def fetch_url(url: str, timeout: int = 12) -> tuple[int, str, int]:
@@ -190,6 +238,7 @@ def audit_domain(brand: str, domain: str, verified_date: str | None = None) -> t
         "llms_txt_status": llms_status,
         "llms_txt_bytes": llms_bytes if llms_status == 200 else 0,
         "named_ai_bots": named,
+        "community_ai_bots": parsed["community_ai_bots"],
         "sitemaps": parsed["sitemaps"],
         "verdict": row,
     }

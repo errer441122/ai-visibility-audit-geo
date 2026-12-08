@@ -44,6 +44,50 @@ class TestRobotsCrawlerAudit(unittest.TestCase):
     def test_exact_18_documented_ai_bots(self):
         self.assertEqual(len(crawlers.ALL_AI_BOTS), 18)
 
+    def test_rfc9309_dollar_anchor_wildcards_longest_match_and_allow_tiebreak(self):
+        # Edge cases aligned with RFC 9309 §2.2.1-2.2.2 / google/robotstxt test vectors
+        robots = """
+        User-agent: GPTBot
+        Disallow: /
+        Allow: /$
+        Allow: /docs/public/
+
+        User-agent: ClaudeBot
+        Disallow: /$
+        Disallow: /*.pdf$
+        Disallow: /blog
+        Allow: /blog
+
+        User-agent: OAI-SearchBot
+        Disallow:
+
+        User-agent: Diffbot
+        Disallow: /
+
+        User-agent: *
+        Disallow: /private/
+        Disallow: /*utm_
+        """
+        parsed = crawlers.parse_robots_txt(robots)
+        # Allow: /$ (len 2) beats Disallow: / (len 1) on root, but /pricing is blocked
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "GPTBot", "/"), "allow_public")
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "GPTBot", "/pricing"), "disallow")
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "GPTBot", "/docs/public/guide"), "allow_public")
+        # Disallow: /$ blocks root only; /about stays allowed; /*.pdf$ blocks PDFs only
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "ClaudeBot", "/"), "disallow")
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "ClaudeBot", "/about"), "allow_public")
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "ClaudeBot", "/files/deck.pdf"), "disallow")
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "ClaudeBot", "/files/deck.pdf?v=2"), "allow_public")
+        # Equal-length tie: Allow: /blog beats Disallow: /blog
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "ClaudeBot", "/blog/post"), "allow_public")
+        # Named group MUST NOT inherit '*' rules (empty Disallow allows /private/)
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "OAI-SearchBot", "/private/"), "allow_public")
+        # Unlisted bot falls back to '*' and hits wildcard query block
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "PerplexityBot", "/pricing?utm_source=x"), "disallow")
+        self.assertEqual(crawlers.evaluate_bot_access(parsed, "PerplexityBot", "/pricing"), "allow_wildcard")
+        # Community ai.robots.txt bot detected separately from the 18 primary vendor bots
+        self.assertEqual(parsed["community_ai_bots"], ["Diffbot"])
+
 
 class TestServerLogParser(unittest.TestCase):
     def test_sample_nginx_log_classifies_bots_and_ignores_browsers(self):

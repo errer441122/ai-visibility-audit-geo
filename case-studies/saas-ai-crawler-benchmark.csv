@@ -1,6 +1,6 @@
 brand,domain,verified_date,robots_status,robots_rule_count,explicit_ai_agent_rules,oai_searchbot,perplexitybot,claude_searchbot,gptbot,amazonbot,utm_params_blocked,llms_txt_status,llms_txt_bytes,sitemap_count
-Asana,asana.com,2026-12-07,200,32,yes (15 bots),allow_public,allow_public,allow_public,allow_public,allow_public,no,200,24717,1
-Notion,notion.so,2026-12-07,200,17,partial (Amazonbot),allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,disallow,no,200,6780,11
-ClickUp,clickup.com,2026-12-07,200,37,no,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,yes,200,8843,2
-Airtable,airtable.com,2026-12-07,200,19,no,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,yes,404,0,1
-Coda,coda.io,2026-12-07,200,4,no,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,no,404,0,1
+Asana,asana.com,2026-12-08,200,32,yes (15 bots),allow_public,allow_public,allow_public,allow_public,allow_public,no,200,24717,1
+Notion,notion.so,2026-12-08,200,17,partial (Amazonbot),allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,disallow,no,200,6780,11
+ClickUp,clickup.com,2026-12-08,200,37,no,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,yes,200,8843,2
+Airtable,airtable.com,2026-12-08,200,19,no,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,yes,404,0,1
+Coda,coda.io,2026-12-08,200,4,no,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,allow_wildcard,no,404,0,1

@@ -2,7 +2,7 @@
   {
     "brand": "Asana",
     "domain": "asana.com",
-    "checked_at": "2026-12-07T16:34:16.491788+00:00",
+    "checked_at": "2026-12-08T11:03:36.324353+00:00",
     "robots_status": 200,
     "robots_bytes": 1746,
     "llms_txt_status": 200,
@@ -24,13 +24,16 @@
       "Perplexity-User",
       "PerplexityBot"
     ],
+    "community_ai_bots": [
+      "YouBot"
+    ],
     "sitemaps": [
       "https://asana.com/sitemap-index.xml"
     ],
     "verdict": {
       "brand": "Asana",
       "domain": "asana.com",
-      "verified_date": "2026-12-07",
+      "verified_date": "2026-12-08",
       "robots_status": 200,
       "robots_rule_count": 32,
       "explicit_ai_agent_rules": "yes (15 bots)",
@@ -48,7 +51,7 @@
   {
     "brand": "Notion",
     "domain": "notion.so",
-    "checked_at": "2026-12-07T16:34:17.502430+00:00",
+    "checked_at": "2026-12-08T11:03:37.301593+00:00",
     "robots_status": 200,
     "robots_bytes": 1136,
     "llms_txt_status": 200,
@@ -56,6 +59,7 @@
     "named_ai_bots": [
       "Amazonbot"
     ],
+    "community_ai_bots": [],
     "sitemaps": [
       "https://sitemaps.notion.com/sitemap-categories.xml",
       "https://sitemaps.notion.com/sitemap-collections.xml",
@@ -72,7 +76,7 @@
     "verdict": {
       "brand": "Notion",
       "domain": "notion.so",
-      "verified_date": "2026-12-07",
+      "verified_date": "2026-12-08",
       "robots_status": 200,
       "robots_rule_count": 17,
       "explicit_ai_agent_rules": "partial (Amazonbot)",
@@ -90,12 +94,13 @@
   {
     "brand": "ClickUp",
     "domain": "clickup.com",
-    "checked_at": "2026-12-07T16:34:18.309562+00:00",
+    "checked_at": "2026-12-08T11:03:37.967353+00:00",
     "robots_status": 200,
     "robots_bytes": 1336,
     "llms_txt_status": 200,
     "llms_txt_bytes": 8843,
     "named_ai_bots": [],
+    "community_ai_bots": [],
     "sitemaps": [
       "https://clickup.com/news-sitemap.xml",
       "https://clickup.com/sitemap.xml"
@@ -103,7 +108,7 @@
     "verdict": {
       "brand": "ClickUp",
       "domain": "clickup.com",
-      "verified_date": "2026-12-07",
+      "verified_date": "2026-12-08",
       "robots_status": 200,
       "robots_rule_count": 37,
       "explicit_ai_agent_rules": "no",
@@ -121,19 +126,20 @@
   {
     "brand": "Airtable",
     "domain": "airtable.com",
-    "checked_at": "2026-12-07T16:34:19.277018+00:00",
+    "checked_at": "2026-12-08T11:03:38.901250+00:00",
     "robots_status": 200,
     "robots_bytes": 506,
     "llms_txt_status": 404,
     "llms_txt_bytes": 0,
     "named_ai_bots": [],
+    "community_ai_bots": [],
     "sitemaps": [
       "https://airtable.com/sitemap.xml"
     ],
     "verdict": {
       "brand": "Airtable",
       "domain": "airtable.com",
-      "verified_date": "2026-12-07",
+      "verified_date": "2026-12-08",
       "robots_status": 200,
       "robots_rule_count": 19,
       "explicit_ai_agent_rules": "no",
@@ -151,19 +157,20 @@
   {
     "brand": "Coda",
     "domain": "coda.io",
-    "checked_at": "2026-12-07T16:34:20.346064+00:00",
+    "checked_at": "2026-12-08T11:03:39.896590+00:00",
     "robots_status": 200,
     "robots_bytes": 122,
     "llms_txt_status": 404,
     "llms_txt_bytes": 0,
     "named_ai_bots": [],
+    "community_ai_bots": [],
     "sitemaps": [
       "https://coda.io/sitemap-index.xml"
     ],
     "verdict": {
       "brand": "Coda",
       "domain": "coda.io",
-      "verified_date": "2026-12-07",
+      "verified_date": "2026-12-08",
       "robots_status": 200,
       "robots_rule_count": 4,
       "explicit_ai_agent_rules": "no",
