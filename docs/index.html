@@ -248,7 +248,8 @@ footer a:hover { color: var(--accent); }
     <form class="ask" id="ask" novalidate>
       <div class="fields">
         <div><label><span data-i18n="f_site">Your company's website</span><input name="site" type="text" required inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="60" aria-describedby="e-site" data-i18n-ph="p_site" placeholder="yourcompany.com"></label><p class="err" id="e-site" role="alert"></p></div>
-        <div><label><span data-i18n="f_sell">What do you sell?</span><small data-i18n="h_sell">In the words a customer would use.</small><input name="sell" type="text" required maxlength="60" aria-describedby="e-sell" data-i18n-ph="p_sell" placeholder="pumps for the food industry"></label><p class="err" id="e-sell" role="alert"></p></div>
+        <div><label><span data-i18n="f_sell">What do you sell?</span><small data-i18n="h_sell">In the words a customer would use.</small><input name="sell" type="text" required maxlength="60" aria-describedby="e-sell"></label><p class="err" id="e-sell" role="alert"></p></div>
+        <div><label><span data-i18n="f_email">Your email</span><small data-i18n="h_email">Only to send you the audit.</small><input name="email" type="email" required autocomplete="email" spellcheck="false" maxlength="60" aria-describedby="e-email" data-i18n-ph="p_email" placeholder="name@yourcompany.com"></label><p class="err" id="e-email" role="alert"></p></div>
         <div class="ctas"><button class="btn" type="submit" data-i18n="open"></button></div>
         <div class="done" id="done" role="status"></div>
       </div>
@@ -276,7 +277,7 @@ footer a:hover { color: var(--accent); }
   <span class="who">Riccardo Capanna</span>
   <a href="https://github.com/errer441122/ai-visibility-audit-geo" data-i18n="tech">The project on GitHub</a>
   <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>
-  <details class="privacy"><summary>Privacy</summary><div data-i18n-html="privacy"><p>No cookies, no analytics, no ads. The form sends nothing: it prepares a message, which leaves only if you send it on LinkedIn.</p><p>If you write to me, I see your LinkedIn profile and what you wrote. I use them only to prepare the audit and answer you, that is, to act on your request (GDPR Art. 6(1)(b)). AI only gets the questions, never your name. I keep them only as long as I need them for this, and I delete them sooner if you ask. LinkedIn handles your data under <a href="https://www.linkedin.com/legal/privacy-policy">its own policy</a>.</p><p>The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>. If you choose a language, the choice is saved only in your browser; clearing this site's data deletes it.</p><p>Data controller: Riccardo Capanna, reachable on <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. There you can ask for access, rectification, erasure, restriction, portability or objection (GDPR Arts. 15-21). If you have not written to me I have no data about you: for GitHub's logs ask them directly. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 23 December 2026.</p></div></details>
+  <details class="privacy"><summary>Privacy</summary><div data-i18n-html="privacy"><p>No cookies, no analytics, no ads. The form sends nothing: it prepares a message, which leaves only if you send it on LinkedIn.</p><p>If you write to me, I see your LinkedIn profile and what you wrote. I use them only to prepare the audit and answer you, that is, to act on your request (GDPR Art. 6(1)(b)). AI only gets the questions, never your name or your email. I keep them only as long as I need them for this, and I delete them sooner if you ask. LinkedIn handles your data under <a href="https://www.linkedin.com/legal/privacy-policy">its own policy</a>.</p><p>The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>. If you choose a language, the choice is saved only in your browser; clearing this site's data deletes it.</p><p>Data controller: Riccardo Capanna, reachable on <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. There you can ask for access, rectification, erasure, restriction, portability or objection (GDPR Arts. 15-21). If you have not written to me I have no data about you: for GitHub's logs ask them directly. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 23 December 2026.</p></div></details>
 </div></footer>
 
 <script>
@@ -308,10 +309,11 @@ const TEXT = {
     t2_h: "Improve one page", t2_p: 'Its guide closest to “how to centralise team information” was last changed in May 2023 and gives no prices. The lists AI read do.',
     t3_h: "Check the prices others print", t3_p: "Nine pages say what Notion costs. Each has at least one current price: nothing to correct.",
     so_note: "Behind these 14 answers there were 63 pages: 12 name only competitors. All public data: this was not made for Notion, or with Notion.",
-    get: "Two lines and you send me the request on LinkedIn. It costs nothing and commits you to nothing. I prepare the audit myself: I am Riccardo Capanna, a Digital Marketing student.",
-    f_site: "Your company's website", p_site: "yourcompany.com", f_sell: "What do you sell?", h_sell: "In the words a customer would use.", p_sell: "pumps for the food industry",
+    get: "Three lines and you send me the request on LinkedIn. It costs nothing and commits you to nothing. I prepare the audit myself: I am Riccardo Capanna, a Digital Marketing student.",
+    f_site: "Your company's website", p_site: "yourcompany.com", f_sell: "What do you sell?", h_sell: "In the words a customer would use.",
     e_site: "Write the address of your site, for example yourcompany.com.", e_sell: "Write what you sell, even in three words.",
-    open: "Copy and open LinkedIn", mail_h: "Your message", letter: "Hello, I would like the free trial audit. Website: {site}. We sell: {sell}.",
+    f_email: "Your email", h_email: "Only to send you the audit.", p_email: "name@yourcompany.com", e_email: "Write your email, for example name@yourcompany.com.",
+    open: "Copy and open LinkedIn", mail_h: "Your message", letter: "Hello, I would like the free audit. Website: {site}. Email: {email}. We sell: {sell}",
     done: "Message copied. On my profile choose <b>Connect</b>, then <b>Add a note</b>, and paste it. No note available? Connect anyway: I will write to you.",
     select: "Your browser did not let me copy: the message is selected, copy it and paste it on my profile.", again: "Open my LinkedIn profile",
     get_h: "What you receive", get1: "Whom AI names on five of your customers' questions: you or your competitors.", get2: "Which pages it takes the answer from.", get3: "At most three things to fix, in order of importance.",
@@ -321,7 +323,7 @@ const TEXT = {
     w3_h: '“Everybody gets this answer”', w3_p: "AI also looks at who is asking and at their past chats. The trend counts, not a single answer.",
     w4_h: '“Leave it to us, we publish for you”', w4_p: "You get things to do and texts to check. I publish nothing in your name and write to nobody.",
     tech: `The project on GitHub`,
-    privacy: `<p>No cookies, no analytics, no ads. The form sends nothing: it prepares a message, which leaves only if you send it on LinkedIn.</p><p>If you write to me, I see your LinkedIn profile and what you wrote. I use them only to prepare the audit and answer you, that is, to act on your request (GDPR Art. 6(1)(b)). AI only gets the questions, never your name. I keep them only as long as I need them for this, and I delete them sooner if you ask. LinkedIn handles your data under <a href="https://www.linkedin.com/legal/privacy-policy">its own policy</a>.</p><p>The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>. If you choose a language, the choice is saved only in your browser; clearing this site's data deletes it.</p><p>Data controller: Riccardo Capanna, reachable on <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. There you can ask for access, rectification, erasure, restriction, portability or objection (GDPR Arts. 15-21). If you have not written to me I have no data about you: for GitHub's logs ask them directly. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 23 December 2026.</p>`,
+    privacy: `<p>No cookies, no analytics, no ads. The form sends nothing: it prepares a message, which leaves only if you send it on LinkedIn.</p><p>If you write to me, I see your LinkedIn profile and what you wrote. I use them only to prepare the audit and answer you, that is, to act on your request (GDPR Art. 6(1)(b)). AI only gets the questions, never your name or your email. I keep them only as long as I need them for this, and I delete them sooner if you ask. LinkedIn handles your data under <a href="https://www.linkedin.com/legal/privacy-policy">its own policy</a>.</p><p>The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>. If you choose a language, the choice is saved only in your browser; clearing this site's data deletes it.</p><p>Data controller: Riccardo Capanna, reachable on <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. There you can ask for access, rectification, erasure, restriction, portability or objection (GDPR Arts. 15-21). If you have not written to me I have no data about you: for GitHub's logs ask them directly. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 23 December 2026.</p>`,
   },
   it: {
     title: "AI Visibility Audit: l'AI consiglia te o un concorrente?",
@@ -345,10 +347,11 @@ const TEXT = {
     t2_h: "Migliorare una pagina", t2_p: "La sua guida più vicina a «come centralizzare le informazioni del team» è ferma a maggio 2023 e non dice i prezzi. Le classifiche lette dall'AI sì.",
     t3_h: "Controllare i prezzi scritti dagli altri", t3_p: "Nove pagine dicono quanto costa Notion. Ognuna ha almeno un prezzo attuale: niente da correggere.",
     so_note: "Dietro queste 14 risposte c'erano 63 pagine: 12 nominano solo i concorrenti. Sono tutti dati pubblici: l'esempio non è stato fatto per Notion, né con Notion.",
-    get: "Due righe e mi mandi la richiesta su LinkedIn. Non costa niente e non ti impegna a niente. L'audit lo preparo di persona: sono Riccardo Capanna, studente di Digital Marketing.",
-    f_site: "Il sito della tua azienda", p_site: "tuaazienda.it", f_sell: "Che cosa vendete?", h_sell: "Con le parole che userebbe un cliente.", p_sell: "pompe per l'industria alimentare",
+    get: "Tre righe e mi mandi la richiesta su LinkedIn. Non costa niente e non ti impegna a niente. L'audit lo preparo di persona: sono Riccardo Capanna, studente di Digital Marketing.",
+    f_site: "Il sito della tua azienda", p_site: "tuaazienda.it", f_sell: "Che cosa vendete?", h_sell: "Con le parole che userebbe un cliente.",
     e_site: "Scrivi l'indirizzo del sito, per esempio tuaazienda.it.", e_sell: "Scrivi che cosa vendete, bastano tre parole.",
-    open: "Copia e apri LinkedIn", mail_h: "Il tuo messaggio", letter: "Buongiorno, vorrei l'audit di prova gratuito. Sito: {site}. Vendiamo: {sell}.",
+    f_email: "La tua email", h_email: "Solo per mandarti l'audit.", p_email: "nome@tuaazienda.it", e_email: "Scrivi la tua email, per esempio nome@tuaazienda.it.",
+    open: "Copia e apri LinkedIn", mail_h: "Il tuo messaggio", letter: "Buongiorno, vorrei l'audit gratuito. Sito: {site}. Email: {email}. Vendiamo: {sell}",
     done: "Messaggio copiato. Sul mio profilo scegli <b>Collegati</b>, poi <b>Aggiungi una nota</b>, e incollalo. Non puoi aggiungere una nota? Collegati lo stesso: ti scrivo io.",
     select: "Il browser non mi ha lasciato copiare: il messaggio è selezionato, copialo e incollalo sul mio profilo.", again: "Apri il mio profilo LinkedIn",
     get_h: "Che cosa ricevi", get1: "Chi viene nominato dall'AI in cinque domande dei tuoi clienti: tu o i concorrenti.", get2: "Da quali pagine prende la risposta.", get3: "Al massimo tre cose da sistemare, in ordine di importanza.",
@@ -358,7 +361,7 @@ const TEXT = {
     w3_h: "«Questa risposta la vedono tutti»", w3_p: "L'AI tiene conto anche di chi chiede e delle sue conversazioni passate. Conta la tendenza, non la singola risposta.",
     w4_h: "«Pensiamo a tutto noi, anche a pubblicare»", w4_p: "Ricevi cose da fare e testi da controllare. Non pubblico niente a nome tuo e non scrivo a nessuno.",
     tech: `Il progetto su GitHub`,
-    privacy: `<p>Niente cookie, statistiche o pubblicità. Il modulo non invia niente: prepara un messaggio, che parte solo se lo mandi tu su LinkedIn.</p><p>Se mi scrivi, vedo il tuo profilo LinkedIn e quello che hai scritto. Li uso solo per preparare l'audit e risponderti, cioè per dare seguito alla tua richiesta (art. 6, par. 1, lett. b GDPR). All'AI arrivano solo le domande, mai il tuo nome. Li tengo solo per il tempo che serve a questo, e li cancello prima se me lo chiedi. LinkedIn tratta i tuoi dati secondo <a href="https://www.linkedin.com/legal/privacy-policy">la sua informativa</a>.</p><p>La pagina è ospitata su GitHub Pages, quindi quando la apri GitHub (GitHub, Inc.) riceve il tuo indirizzo IP e lo conserva per sicurezza, come <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">spiega GitHub</a>. Se scegli una lingua, la scelta resta salvata solo nel tuo browser; la cancelli eliminando i dati di questo sito.</p><p>Titolare del trattamento: Riccardo Capanna, raggiungibile su <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. Lì puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità od opposizione (artt. 15-21 GDPR). Se non mi hai scritto non ho dati su di te: per i registri di GitHub rivolgiti direttamente a loro. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it/">Garante</a>. Aggiornata il 23 dicembre 2026.</p>`,
+    privacy: `<p>Niente cookie, statistiche o pubblicità. Il modulo non invia niente: prepara un messaggio, che parte solo se lo mandi tu su LinkedIn.</p><p>Se mi scrivi, vedo il tuo profilo LinkedIn e quello che hai scritto. Li uso solo per preparare l'audit e risponderti, cioè per dare seguito alla tua richiesta (art. 6, par. 1, lett. b GDPR). All'AI arrivano solo le domande, mai il tuo nome o la tua email. Li tengo solo per il tempo che serve a questo, e li cancello prima se me lo chiedi. LinkedIn tratta i tuoi dati secondo <a href="https://www.linkedin.com/legal/privacy-policy">la sua informativa</a>.</p><p>La pagina è ospitata su GitHub Pages, quindi quando la apri GitHub (GitHub, Inc.) riceve il tuo indirizzo IP e lo conserva per sicurezza, come <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">spiega GitHub</a>. Se scegli una lingua, la scelta resta salvata solo nel tuo browser; la cancelli eliminando i dati di questo sito.</p><p>Titolare del trattamento: Riccardo Capanna, raggiungibile su <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. Lì puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità od opposizione (artt. 15-21 GDPR). Se non mi hai scritto non ho dati su di te: per i registri di GitHub rivolgiti direttamente a loro. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it/">Garante</a>. Aggiornata il 23 dicembre 2026.</p>`,
   },
 };
 
@@ -375,27 +378,29 @@ let LANG = startLang();
 const T = (k) => TEXT[LANG][k];
 
 // The request: a message the visitor pastes on LinkedIn. Nothing leaves from this page.
-const form = $("#ask");
+const form = $("#ask"), FIELDS = ["site", "sell", "email"];
 const typed = (name) => form.elements[name].value.trim().replace(/\s+/g, " ");
 function isSite(v) {
   try { return /^[^\s.@]+(\.[^\s.@]+)+$/.test(v.replace(/^https?:\/\//i, "").split(/[/?#]/)[0]) && !!new URL(/^https?:/i.test(v) ? v : "https://" + v); } catch { return false; }
 }
 const message = (show = (value) => value) => T("letter").replace(/\{(\w+)\}/g, (_, k) => show(typed(k), k));
-function preview() { $("#letter").innerHTML = message((value, k) => (value ? `<mark>${esc(value)}</mark>` : `<i>${esc(T("p_" + k))}</i>`)); }
-function check(name, ok) {
+function preview() { $("#letter").innerHTML = message((value, k) => (value ? `<mark>${esc(value)}</mark>` : `<i>${esc(T("p_" + k) || "...")}</i>`)); }
+const valid = (name) => (name === "site" ? isSite(typed("site")) : name === "email" ? form.elements.email.validity.valid && isSite(typed("email").split("@")[1] || "") : !!typed(name));
+function check(name) {
+  const ok = valid(name);
   form.elements[name].setAttribute("aria-invalid", String(!ok));
   $("#e-" + name).textContent = ok ? "" : T("e_" + name);
   return ok;
 }
 function ready() {
-  const site = check("site", isSite(typed("site"))), sell = check("sell", !!typed("sell"));
-  if (!site || !sell) form.elements[site ? "sell" : "site"].focus();
-  return site && sell;
+  const wrong = FIELDS.filter((name) => !check(name));
+  if (wrong.length) form.elements[wrong[0]].focus();
+  return !wrong.length;
 }
 form.addEventListener("input", (e) => {
   preview();
   $("#done").textContent = "";
-  if (e.target.getAttribute("aria-invalid") === "true") check(e.target.name, e.target.name === "site" ? isSite(typed("site")) : !!typed("sell"));
+  if (e.target.getAttribute("aria-invalid") === "true") check(e.target.name);
 });
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -414,7 +419,7 @@ function applyLang(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = T(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = T(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = T(el.dataset.i18nPh); });
-  for (const name of ["site", "sell"]) if (form.elements[name].getAttribute("aria-invalid") === "true") check(name, false);
+  for (const name of FIELDS) if (form.elements[name].getAttribute("aria-invalid") === "true") check(name);
   $("#done").textContent = "";
   preview();
 }
