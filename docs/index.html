@@ -43,7 +43,7 @@ a:hover { color: var(--accent); }
 h1, h2, h3, p { margin: 0; }
 h2 { font-stretch: 112%; font-weight: 700; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.035em; max-width: 22em; text-wrap: balance; }
 h3 { font-stretch: 108%; font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; }
-.sub { color: var(--ink-2); font-size: 18px; max-width: 66ch; margin-top: 16px; }
+.sub { color: var(--ink-2); font-size: 18px; max-width: 66ch; margin-top: 16px; text-wrap: pretty; }
 section.band { padding-top: 120px; }
 
 /* nav */
@@ -95,19 +95,30 @@ h1 em { font-style: italic; font-weight: 680; color: var(--accent); padding-righ
 .glyph b { width: 100%; font-weight: 500; color: var(--muted); }
 
 /* example */
-.split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; margin-top: 44px; align-items: start; }
-.board { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 30px 16px; }
-.asks { list-style: none; margin: 14px 0 0; padding: 0; }
-.asks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; padding: 15px 0; align-items: baseline; }
-.asks li + li { border-top: 1px solid var(--line-soft); }
-.asks span { font-weight: 550; line-height: 1.35; }
-.asks b { font-weight: 700; white-space: nowrap; color: var(--muted); }
-.asks b.yes { color: var(--accent); }
-.asks small { grid-column: 1; font-size: 15px; color: var(--muted); }
-.todo { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 26px; }
-.todo b { font-weight: 700; color: var(--accent); }
-.todo p { color: var(--ink-2); font-size: 16.5px; }
-.note { font-size: 15px; color: var(--muted); margin-top: 22px; max-width: 74ch; }
+.cases { margin-top: 44px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.cases ol { list-style: none; margin: 0; padding: 0; }
+.cases li, .heads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cases li { border-top: 1px solid var(--line); }
+.cases li > div { padding: 28px 30px 30px; }
+.heads span { padding: 16px 30px; font-size: 15px; color: var(--muted); }
+.cases li > :last-child, .heads > :last-child { background: var(--accent-soft); color: var(--ink-2); }
+.lab { display: none; font-size: 15px; color: var(--ink-2); }
+.cases p, .ready p { text-wrap: pretty; }
+.cases p { color: var(--ink-2); font-size: 16.5px; }
+.cases h3 { color: var(--accent); }
+.cases h3 + p, .fact + p { margin-top: 8px; }
+.cases .q { color: var(--ink); font-weight: 650; font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; }
+.cases .small { color: var(--muted); font-size: 15px; margin-top: 10px; }
+.cases .fact { color: var(--ink); font-stretch: 108%; font-weight: 720; font-size: 25px; line-height: 1.15; letter-spacing: -0.025em; }
+.ready { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; margin-top: 56px; align-items: start; }
+.ready h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; }
+.ready h3 + p { color: var(--ink-2); margin-top: 12px; }
+.ready .sum { margin-top: 32px; font-stretch: 106%; font-weight: 600; font-size: clamp(21px, 2vw, 26px); line-height: 1.3; letter-spacing: -0.02em; }
+.sum span { color: var(--accent); display: block; }
+.ready .letter { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 32px 24px; display: grid; gap: 14px; }
+.ready .subj { font-weight: 700; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+.ready figcaption { padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.note { font-size: 15px; color: var(--muted); margin-top: 40px; max-width: 74ch; }
 
 /* request */
 .ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 40px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
@@ -119,7 +130,7 @@ h1 em { font-style: italic; font-weight: 680; color: var(--accent); padding-righ
 .fields input[aria-invalid="true"] { border: 2px solid var(--bad); padding: 12px 14px; }
 .err { font-size: 15px; font-weight: 600; color: var(--bad); margin-top: 7px; }
 .mail { background: var(--sunk); padding: 34px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.letter { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16.5px; line-height: 1.55; background: var(--panel); border-radius: 12px; padding: 18px 20px; }
+.mail .letter { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16.5px; line-height: 1.55; background: var(--panel); border-radius: 12px; padding: 18px 20px; }
 .mail mark { background: none; color: var(--accent); font-weight: 650; }
 .letter i { font-style: normal; color: var(--muted); }
 .mail .next { margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--quiet); }
@@ -145,15 +156,21 @@ footer a:hover { color: var(--accent); }
 .privacy a { text-decoration: underline; }
 
 @media (max-width: 1020px) {
-  .hero, .method, .split, .ask { grid-template-columns: minmax(0, 1fr); }
-  .hero, .method, .split { gap: 40px; }
+  .hero, .method, .ready, .ask { grid-template-columns: minmax(0, 1fr); }
+  .hero, .method, .ready { gap: 40px; }
 }
 @media (max-width: 860px) { .nav-links { display: none; } .lang-switch { margin-left: auto; } }
 @media (max-width: 720px) {
   .wrap { padding-left: 18px; padding-right: 18px; }
   .hero { padding-top: 32px; }
   .hero .btn { width: 100%; }
-  .answer, .board, .fields, .mail { padding: 24px 20px; }
+  .answer, .fields, .mail, .ready .letter { padding: 24px 20px; }
+  .heads { display: none; }
+  .cases li { grid-template-columns: minmax(0, 1fr); }
+  .cases ol li:first-child { border-top: 0; }
+  .cases li > div { padding: 20px 20px 0; }
+  .cases li > :last-child { margin-top: 22px; padding-bottom: 22px; }
+  .lab { display: block; margin-bottom: 4px; }
   .passes li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .wont { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   section.band, footer { padding-top: 0; margin-top: 88px; }
@@ -217,29 +234,43 @@ footer a:hover { color: var(--accent); }
   </section>
 
   <section class="wrap band" id="sources">
-    <h2 data-i18n="so_h2">A real example: Notion</h2>
-    <p class="sub" data-i18n="so_sub">Notion is a program for documents and projects, used all over the world. I tried five customer questions: in three of them AI never names it.</p>
-    <div class="split">
-      <div class="board">
-        <h3 data-i18n="so_board">Does AI name it?</h3>
-        <ul class="asks">
-          <li data-q="Q02"><span data-i18n="q2">how to centralise team information and documents</span><b data-i18n="n2">0 of 4</b><small><span data-i18n="instead">Named instead:</span> SharePoint, Confluence, Asana</small></li>
-          <li data-q="Q03"><span data-i18n="q3">best software for projects and team tasks</span><b data-i18n="n3">0 of 2</b><small><span data-i18n="instead">Named instead:</span> monday.com, ClickUp, Wrike, Smartsheet, Asana</small></li>
-          <li data-q="Q05"><span data-i18n="q5">all-in-one software for documents and projects</span><b data-i18n="n5">0 of 2</b><small><span data-i18n="instead">Named instead:</span> ClickUp</small></li>
-          <li data-q="Q01"><span data-i18n="q1">best wiki for a company</span><b class="yes" data-i18n="n1">4 of 4</b></li>
-          <li data-q="Q04"><span data-i18n="q4">what software to manage company knowledge costs a small firm</span><b class="yes" data-i18n="n4">2 of 2</b></li>
-        </ul>
-      </div>
-      <div>
-        <h3 data-i18n="so_todo">What I would do this week</h3>
-        <ul class="todo">
-          <li><b data-i18n="t1_h">Ask one list to add it</b><p data-i18n="t1_p">The magazine TechRadar ranks the best task apps. The competitors are there, Notion is not: the email to the author is ready to check.</p></li>
-          <li><b data-i18n="t2_h">Improve one page</b><p data-i18n="t2_p">Its guide closest to “how to centralise team information” was last changed in May 2023 and gives no prices. The lists AI read do.</p></li>
-          <li><b data-i18n="t3_h">Check the prices others print</b><p data-i18n="t3_p">Nine pages say what Notion costs. Each has at least one current price: nothing to correct.</p></li>
-        </ul>
-      </div>
+    <h2 data-i18n="so_h2">Notion loses three questions out of five. Here is why, and what to do.</h2>
+    <p class="sub" data-i18n="so_sub">Notion is a program for documents and projects, used all over the world. People who ask AI these questions get other names, and Notion's website statistics do not show it.</p>
+    <div class="cases">
+      <div class="heads" aria-hidden="true"><span data-i18n="c_ask">A customer asks</span><span data-i18n="c_why">The most likely reason</span><span data-i18n="c_fix">The fix</span></div>
+      <ol>
+        <li>
+          <div><span class="lab" data-i18n="c_ask">A customer asks</span><p class="q" data-i18n="q1">Best software for projects and team tasks</p><p class="small"><span data-i18n="instead">Among those AI names:</span> <span>monday.com, ClickUp, Wrike, Smartsheet, Asana</span></p></div>
+          <div><span class="lab" data-i18n="c_why">The most likely reason</span><p class="fact" data-i18n="f1">Missing</p><p data-i18n-html="y1">AI cites <a href="https://www.techradar.com/best/best-task-management-apps-of-year">TechRadar's ranking</a> and recommends three of the eight programs in it. Notion is not there.</p></div>
+          <div><span class="lab" data-i18n="c_fix">The fix</span><h3 data-i18n="x1_h">An email to the author</h3><p data-i18n="x1_p">Already written, with facts and sources. You can read it below.</p></div>
+        </li>
+        <li>
+          <div><span class="lab" data-i18n="c_ask">A customer asks</span><p class="q" data-i18n="q2">All-in-one software for documents and projects</p><p class="small"><span data-i18n="instead">Among those AI names:</span> <span>ClickUp, Business in a Box, ONLYOFFICE</span></p></div>
+          <div><span class="lab" data-i18n="c_why">The most likely reason</span><p class="fact" data-i18n="f2">Ninth out of eleven</p><p data-i18n-html="y2">AI cites <a href="https://clickup.com/it/blog/551052/software-per-aree-di-lavoro-unificate">a ranking written by ClickUp</a>, a competitor, which puts itself first.</p></div>
+          <div><span class="lab" data-i18n="c_fix">The fix</span><h3 data-i18n="x2_h">An answer on its own site</h3><p data-i18n="x2_p">A clear page on that question, with prices and limits. Asking a competitor for a better place would be useless.</p></div>
+        </li>
+        <li>
+          <div><span class="lab" data-i18n="c_ask">A customer asks</span><p class="q" data-i18n="q3">How to centralise team information and documents</p><p class="small"><span data-i18n="instead">Among those AI names:</span> <span>SharePoint, Confluence, Asana</span></p></div>
+          <div><span class="lab" data-i18n="c_why">The most likely reason</span><p class="fact" data-i18n="f3">Stuck in 2023</p><p data-i18n-html="y3">AI even cites <a href="https://www.eesel.ai/blog/notion-alternatives">ten alternatives to Notion</a>. <a href="https://www.notion.com/blog/process-documentation-template">The Notion guide</a> closest to the question dates from May 2023 and gives no prices.</p></div>
+          <div><span class="lab" data-i18n="c_fix">The fix</span><h3 data-i18n="x3_h">Three additions to that guide</h3><p data-i18n="x3_p">Prices, a table and this year's date: both rankings AI cites have all three.</p></div>
+        </li>
+      </ol>
     </div>
-    <p class="note" data-i18n="so_note">Behind these 14 answers there were 63 pages: 12 name only competitors. All public data: this was not made for Notion, or with Notion.</p>
+    <div class="ready">
+      <div>
+        <h3 data-i18n="r_h">The first fix, ready to send</h3>
+        <p data-i18n="r_p">You do not get generic advice, you get texts like this one. You check it, add a line of your own and send it yourself.</p>
+        <p class="sum" data-i18n-html="r_sum">55 pages checked. <span>Three things to do.</span></p>
+      </div>
+      <figure class="letter">
+        <p class="subj" data-i18n="l_s">Notion, for your list “Best task management app of 2026”</p>
+        <p data-i18n="l_1">Notion is a workspace where a team keeps documents, wiki and projects together. There is a free plan.</p>
+        <p data-i18n-html="l_2">Ramp cut the cost of its productivity tools by about 70% after moving its work into Notion (<a href="https://www.notion.com/customers/ramp">source: Notion</a>).</p>
+        <p data-i18n="l_3">We can open a test account for you. If it does not fit, no problem. Thank you.</p>
+        <figcaption class="small" data-i18n="l_c">Extract from the email prepared for this example. It was not sent to anyone.</figcaption>
+      </figure>
+    </div>
+    <p class="note" data-i18n="so_note">Questions shortened. In the other two AI names Notion every time. Answers from OpenAI, 8 December 2026; 63 pages behind them, 8 of which could not be opened. All public data: this was not made for Notion, or with Notion.</p>
   </section>
 
   <section class="wrap band" id="request">
@@ -299,16 +330,21 @@ const TEXT = {
     m1_h: "I ask what your customers ask", m1_p: `These are the questions of people who are still choosing whom to buy from.`,
     m2_h: "I count who gets named", m2_p: 'You and your competitors, question by question. In <a href="https://x.com/boringmarketer/status/2124924162825138598">a study of 1,804 answers</a>, the same AI asked again after 12 minutes put a different brand first 28% of the time.',
     m3_h: "I read the pages behind the answer", m3_p: "That is where it can change: a list that adds you, a price put right, a better page on your own site.",
-    so_h2: "A real example: Notion", so_sub: "Notion is a program for documents and projects, used all over the world. I tried five customer questions: in three of them AI never names it.",
-    so_board: "Does AI name it?", instead: "Named instead:",
-    q1: "best wiki for a company", q2: "how to centralise team information and documents", q3: "best software for projects and team tasks",
-    q4: "what software to manage company knowledge costs a small firm", q5: "all-in-one software for documents and projects",
-    n1: "4 of 4", n2: "0 of 4", n3: "0 of 2", n4: "2 of 2", n5: "0 of 2",
-    so_todo: "What I would do this week",
-    t1_h: "Ask one list to add it", t1_p: "The magazine TechRadar ranks the best task apps. The competitors are there, Notion is not: the email to the author is ready to check.",
-    t2_h: "Improve one page", t2_p: 'Its guide closest to “how to centralise team information” was last changed in May 2023 and gives no prices. The lists AI read do.',
-    t3_h: "Check the prices others print", t3_p: "Nine pages say what Notion costs. Each has at least one current price: nothing to correct.",
-    so_note: "Behind these 14 answers there were 63 pages: 12 name only competitors. All public data: this was not made for Notion, or with Notion.",
+    so_h2: "Notion loses three questions out of five. Here is why, and what to do.",
+    so_sub: "Notion is a program for documents and projects, used all over the world. People who ask AI these questions get other names, and Notion's website statistics do not show it.",
+    c_ask: "A customer asks", c_why: "The most likely reason", c_fix: "The fix", instead: "Among those AI names:",
+    q1: "Best software for projects and team tasks", f1: "Missing", y1: `AI cites <a href="https://www.techradar.com/best/best-task-management-apps-of-year">TechRadar's ranking</a> and recommends three of the eight programs in it. Notion is not there.`,
+    x1_h: "An email to the author", x1_p: "Already written, with facts and sources. You can read it below.",
+    q2: "All-in-one software for documents and projects", f2: "Ninth out of eleven", y2: 'AI cites <a href="https://clickup.com/it/blog/551052/software-per-aree-di-lavoro-unificate">a ranking written by ClickUp</a>, a competitor, which puts itself first.',
+    x2_h: "An answer on its own site", x2_p: "A clear page on that question, with prices and limits. Asking a competitor for a better place would be useless.",
+    q3: "How to centralise team information and documents", f3: "Stuck in 2023", y3: 'AI even cites <a href="https://www.eesel.ai/blog/notion-alternatives">ten alternatives to Notion</a>. <a href="https://www.notion.com/blog/process-documentation-template">The Notion guide</a> closest to the question dates from May 2023 and gives no prices.',
+    x3_h: "Three additions to that guide", x3_p: "Prices, a table and this year's date: both rankings AI cites have all three.",
+    r_h: "The first fix, ready to send", r_p: "You do not get generic advice, you get texts like this one. You check it, add a line of your own and send it yourself.",
+    r_sum: "55 pages checked. <span>Three things to do.</span>",
+    l_s: "Notion, for your list “Best task management app of 2026”", l_1: "Notion is a workspace where a team keeps documents, wiki and projects together. There is a free plan.",
+    l_2: 'Ramp cut the cost of its productivity tools by about 70% after moving its work into Notion (<a href="https://www.notion.com/customers/ramp">source: Notion</a>).',
+    l_3: "We can open a test account for you. If it does not fit, no problem. Thank you.", l_c: "Extract from the email prepared for this example. It was not sent to anyone.",
+    so_note: "Questions shortened. In the other two AI names Notion every time. Answers from OpenAI, 8 December 2026; 63 pages behind them, 8 of which could not be opened. All public data: this was not made for Notion, or with Notion.",
     get: "Three lines and you send me the request on LinkedIn. It costs nothing and commits you to nothing. I prepare the audit myself: I am Riccardo Capanna, a Digital Marketing student.",
     f_site: "Your company's website", p_site: "yourcompany.com", f_sell: "What do you sell?", h_sell: "In the words a customer would use.",
     e_site: "Write the address of your site, for example yourcompany.com.", e_sell: "Write what you sell, even in three words.",
@@ -337,16 +373,21 @@ const TEXT = {
     m1_h: "Chiedo quello che chiedono i tuoi clienti", m1_p: `Sono le domande di chi sta ancora scegliendo da chi comprare.`,
     m2_h: "Conto chi viene nominato", m2_p: 'Tu e i tuoi concorrenti, domanda per domanda. In <a href="https://x.com/boringmarketer/status/2124924162825138598">uno studio su 1.804 risposte</a>, la stessa AI interrogata di nuovo dopo 12 minuti metteva al primo posto un altro marchio nel 28% dei casi.',
     m3_h: "Leggo le pagine da cui arriva la risposta", m3_p: "È lì che può cambiare: una classifica che ti aggiunge, un prezzo corretto, una pagina migliore sul tuo sito.",
-    so_h2: "Un esempio vero: Notion", so_sub: "Notion è un programma per documenti e progetti, usato in tutto il mondo. Ho provato con cinque domande di un cliente: in tre l'AI non lo nomina mai.",
-    so_board: "L'AI lo nomina?", instead: "Al suo posto:",
-    q1: "migliore wiki per un'azienda", q2: "come centralizzare informazioni e documenti del team", q3: "miglior software per progetti e attività del team",
-    q4: "quanto costa a una PMI un software per gestire le conoscenze", q5: "software tutto in uno per documenti e progetti",
-    n1: "4 su 4", n2: "0 su 4", n3: "0 su 2", n4: "2 su 2", n5: "0 su 2",
-    so_todo: "Che cosa farei questa settimana",
-    t1_h: "Chiedere a una classifica di aggiungerlo", t1_p: "La rivista TechRadar elenca le migliori app per le attività. I concorrenti ci sono, Notion no: l'email per l'autore è già pronta da controllare.",
-    t2_h: "Migliorare una pagina", t2_p: "La sua guida più vicina a «come centralizzare le informazioni del team» è ferma a maggio 2023 e non dice i prezzi. Le classifiche lette dall'AI sì.",
-    t3_h: "Controllare i prezzi scritti dagli altri", t3_p: "Nove pagine dicono quanto costa Notion. Ognuna ha almeno un prezzo attuale: niente da correggere.",
-    so_note: "Dietro queste 14 risposte c'erano 63 pagine: 12 nominano solo i concorrenti. Sono tutti dati pubblici: l'esempio non è stato fatto per Notion, né con Notion.",
+    so_h2: "Notion perde tre domande su cinque. Ecco perché, e come rimediare.",
+    so_sub: "Notion è un programma per documenti e progetti, usato in tutto il mondo. Chi fa queste domande all'AI riceve altri nomi, e le statistiche del sito di Notion non lo mostrano.",
+    c_ask: "Un cliente chiede", c_why: "Il motivo più probabile", c_fix: "Il rimedio", instead: "L'AI nomina, tra gli altri:",
+    q1: "Miglior software per progetti e attività del team", f1: "Assente", y1: `L'AI cita <a href="https://www.techradar.com/best/best-task-management-apps-of-year">la classifica di TechRadar</a> e consiglia tre degli otto programmi che contiene. Notion non c'è.`,
+    x1_h: "Un'email all'autore", x1_p: "Già scritta, con i fatti e le fonti. La leggi qui sotto.",
+    q2: "Software tutto in uno per documenti e progetti", f2: "Nono su undici", y2: `L'AI cita <a href="https://clickup.com/it/blog/551052/software-per-aree-di-lavoro-unificate">una classifica scritta da ClickUp</a>, un concorrente, che al primo posto mette sé stesso.`,
+    x2_h: "Una risposta sul proprio sito", x2_p: "Una pagina chiara su quella domanda, con prezzi e limiti. Chiedere un posto migliore a un concorrente sarebbe inutile.",
+    q3: "Come centralizzare informazioni e documenti del team", f3: "Ferma al 2023", y3: `L'AI cita perfino <a href="https://www.eesel.ai/blog/notion-alternatives">dieci alternative a Notion</a>. <a href="https://www.notion.com/blog/process-documentation-template">La guida di Notion</a> più vicina alla domanda è di maggio 2023 e non dice i prezzi.`,
+    x3_h: "Tre aggiunte a quella guida", x3_p: "I prezzi, una tabella e la data di quest'anno: le due classifiche citate dall'AI li hanno tutti e tre.",
+    r_h: "Il primo rimedio, pronto da mandare", r_p: "Non ricevi consigli generici, ricevi testi come questo. Lo controlli, aggiungi una riga tua e lo mandi tu.",
+    r_sum: "55 pagine controllate. <span>Tre cose da fare.</span>",
+    l_s: "Notion, per la vostra classifica «Best task management app of 2026»", l_1: "Notion è uno spazio dove un team tiene insieme documenti, wiki e progetti. C'è un piano gratuito.",
+    l_2: `L'azienda Ramp ha tagliato di circa il 70% i costi dei suoi strumenti di lavoro passando a Notion (<a href="https://www.notion.com/customers/ramp">fonte: Notion</a>).`,
+    l_3: "Possiamo aprirvi un account di prova. Se non è adatto, nessun problema. Grazie.", l_c: "Estratto, tradotto, dell'email preparata per questo esempio. Non è stata mandata a nessuno.",
+    so_note: "Domande abbreviate. Nelle altre due l'AI nomina Notion ogni volta. Risposte di OpenAI dell'8 dicembre 2026; dietro c'erano 63 pagine, di cui 8 non si sono aperte. Sono tutti dati pubblici: l'esempio non è stato fatto per Notion, né con Notion.",
     get: "Tre righe e mi mandi la richiesta su LinkedIn. Non costa niente e non ti impegna a niente. L'audit lo preparo di persona: sono Riccardo Capanna, studente di Digital Marketing.",
     f_site: "Il sito della tua azienda", p_site: "tuaazienda.it", f_sell: "Che cosa vendete?", h_sell: "Con le parole che userebbe un cliente.",
     e_site: "Scrivi l'indirizzo del sito, per esempio tuaazienda.it.", e_sell: "Scrivi che cosa vendete, bastano tre parole.",

@@ -20,7 +20,15 @@
 
 ## Un esempio vero
 
-Dati pubblici, dicembre 2026: cinque domande di un cliente su Notion, 14 risposte dell'AI. In tre domande su cinque non viene mai nominato. Dietro le risposte c'erano 63 pagine, e 12 nominano solo i concorrenti. L'esempio non è stato fatto per Notion, né con Notion.
+Dati pubblici, dicembre 2026. In tre domande su cinque l'AI non consiglia mai Notion. Ogni volta il motivo è diverso, e quindi anche il rimedio:
+
+| Il motivo più probabile | Il rimedio |
+| --- | --- |
+| Non è nella classifica di TechRadar che l'AI cita | Un'email all'autore, già scritta |
+| È nono su undici nella classifica di un concorrente | Una risposta sul proprio sito |
+| La sua guida sull'argomento è ferma al 2023 | Tre aggiunte a quella guida |
+
+L'esempio non è stato fatto per Notion, né con Notion.
 
 ## Che cosa non promette
 
