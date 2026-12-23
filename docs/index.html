@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI Visibility Audit: does AI recommend you or a competitor?</title>
+<meta name="description" content="I ask AI the questions your customers ask, see whom it names and tell you what to fix. Ask for a free trial audit.">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin-wdth-italic.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --page: #f2f4f1; --panel: #fbfcfa; --sunk: #e6ebe6;
+  --ink: #0d1715; --ink-2: #2e3c39; --muted: #55625e;
+  --line: #d2d9d4; --line-soft: #e2e7e3; --field: #7d8c87;
+  --accent: #0a7363; --accent-ink: #f1faf7; --accent-soft: #d8ebe5; --accent-line: #93c8bc;
+  --quiet: #a3b0ac; --bad: #a5321d;
+  --shadow: 0 1px 2px rgb(13 23 21 / .05), 0 22px 48px -26px rgb(13 23 21 / .32);
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0a1110; --panel: #101a18; --sunk: #16221f;
+    --ink: #e6efec; --ink-2: #bfccc8; --muted: #8a9b97;
+    --line: #22302d; --line-soft: #1a2724; --field: #63766f;
+    --accent: #52d1b8; --accent-ink: #04221c; --accent-soft: rgb(82 209 184 / .14); --accent-line: rgb(82 209 184 / .4);
+    --quiet: #4d5f5b; --bad: #ffa08c;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 22px 48px -26px rgb(0 0 0 / .9);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 var(--sans); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+h1, h2, h3, p { margin: 0; }
+h2 { font-stretch: 112%; font-weight: 700; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.035em; max-width: 22em; text-wrap: balance; }
+h3 { font-stretch: 108%; font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; }
+.sub { color: var(--ink-2); font-size: 18px; max-width: 66ch; margin-top: 16px; }
+section.band { padding-top: 120px; }
+
+/* nav */
+.nav .wrap { display: flex; align-items: center; gap: 22px; height: 68px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-stretch: 108%; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.brand i { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font: 700 11px/28px var(--sans); text-align: center; }
+.nav-links { display: flex; gap: 26px; margin-left: auto; font-size: 15.5px; white-space: nowrap; }
+.nav-links a { text-decoration: none; color: var(--ink-2); }
+.nav-links a:hover { color: var(--accent); }
+.lang-switch { display: inline-flex; background: var(--sunk); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0; }
+.lang-switch button { font: 650 12.5px var(--sans); color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 5px 11px; cursor: pointer; transition: background-color .18s, color .18s; }
+.lang-switch button:hover { color: var(--ink); }
+.lang-switch button[aria-pressed="true"] { background: var(--panel); color: var(--accent); box-shadow: 0 1px 2px rgb(13 23 21 / .16); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 56px; padding-bottom: 24px; }
+h1 { font-stretch: 104%; font-weight: 760; font-size: clamp(40px, 4.7vw, 62px); line-height: 1.06; letter-spacing: -0.045em; text-wrap: balance; }
+h1 em { font-style: italic; font-weight: 680; color: var(--accent); padding-right: .05em; }
+.lede { font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 40ch; margin: 24px 0 34px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 12px; font: 650 16.5px var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); transition: background-color .2s, border-color .2s, color .2s, transform .2s; }
+.btn:hover { background: var(--ink); color: var(--page); border-color: var(--ink); }
+.btn:active { transform: scale(.98); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--field); }
+.btn.ghost:hover { color: var(--accent); border-color: var(--accent); background: transparent; }
+
+.answer { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 32px 26px; }
+.small { font-size: 15px; color: var(--muted); }
+.gq { font-stretch: 104%; font-weight: 650; font-size: clamp(21px, 2vw, 26px); line-height: 1.25; letter-spacing: -0.02em; margin: 6px 0 24px; }
+.gq::before { content: "\201C"; color: var(--accent); }
+.gq::after { content: "\201D"; color: var(--accent); }
+.names { list-style: none; margin: 8px 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.names li { font-weight: 650; font-size: 17px; line-height: 1.2; padding: 9px 16px; border-radius: 999px; background: var(--accent-soft); }
+.names.no li { background: none; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--quiet); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.answer figcaption { padding-top: 16px; border-top: 1px solid var(--line-soft); }
+
+/* how it works */
+.method { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.method .lead { font-stretch: 106%; font-weight: 600; font-size: clamp(21px, 2vw, 26px); line-height: 1.3; letter-spacing: -0.02em; margin-top: 20px; }
+.method .lead span { color: var(--accent); }
+.passes { list-style: none; margin: 0; padding: 0; display: grid; gap: 44px; }
+.passes li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 30px; align-items: start; }
+.passes p { color: var(--ink-2); margin-top: 6px; }
+.glyph { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 3px; font-size: 14px; line-height: 1.2; }
+.glyph span { padding: 6px 11px; border-radius: 999px; background: var(--sunk); white-space: nowrap; }
+.glyph span.no { background: none; color: var(--muted); text-decoration: line-through; box-shadow: inset 0 0 0 1px var(--quiet); }
+.glyph i { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); }
+.glyph i.miss { background: transparent; box-shadow: inset 0 0 0 2px var(--quiet); }
+.glyph b { width: 100%; font-weight: 500; color: var(--muted); }
+
+/* example */
+.split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; margin-top: 44px; align-items: start; }
+.board { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 30px 16px; }
+.asks { list-style: none; margin: 14px 0 0; padding: 0; }
+.asks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; padding: 15px 0; align-items: baseline; }
+.asks li + li { border-top: 1px solid var(--line-soft); }
+.asks span { font-weight: 550; line-height: 1.35; }
+.asks b { font-weight: 700; white-space: nowrap; color: var(--muted); }
+.asks b.yes { color: var(--accent); }
+.asks small { grid-column: 1; font-size: 15px; color: var(--muted); }
+.todo { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 26px; }
+.todo b { font-weight: 700; color: var(--accent); }
+.todo p { color: var(--ink-2); font-size: 16.5px; }
+.note { font-size: 15px; color: var(--muted); margin-top: 22px; max-width: 74ch; }
+
+/* request */
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 40px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
+.fields { padding: 34px; display: grid; gap: 24px; align-content: start; }
+.fields label { display: block; font-weight: 650; font-size: 17px; line-height: 1.35; }
+.fields small { display: block; font-weight: 400; font-size: 15px; color: var(--muted); }
+.fields input { display: block; width: 100%; margin-top: 9px; font: 17px var(--sans); color: var(--ink); background: var(--page); border: 1px solid var(--field); border-radius: 12px; padding: 13px 15px; }
+.fields input::placeholder { color: var(--muted); opacity: 1; }
+.fields input[aria-invalid="true"] { border: 2px solid var(--bad); padding: 12px 14px; }
+.err { font-size: 15px; font-weight: 600; color: var(--bad); margin-top: 7px; }
+.mail { background: var(--sunk); padding: 34px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.letter { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16.5px; line-height: 1.55; background: var(--panel); border-radius: 12px; padding: 18px 20px; }
+.mail mark { background: none; color: var(--accent); font-weight: 650; }
+.letter i { font-style: normal; color: var(--muted); }
+.mail .next { margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--quiet); }
+.gets { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--ink-2); font-size: 16.5px; }
+.gets li::marker { color: var(--accent); }
+.done { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.done:empty { display: none; }
+.done a { color: var(--accent); font-weight: 650; }
+
+/* limits */
+.wont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; margin-top: 40px; }
+.wont s { text-decoration-thickness: 2px; text-decoration-color: var(--accent); color: var(--muted); }
+.wont p { margin-top: 6px; color: var(--ink-2); }
+
+footer { margin-top: 120px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding-top: 28px; padding-bottom: 44px; font-size: 15.5px; color: var(--muted); }
+footer .who { color: var(--ink); font-stretch: 108%; font-weight: 700; margin-right: auto; }
+footer a { color: var(--ink-2); text-decoration: none; }
+footer a:hover { color: var(--accent); }
+.privacy { flex-basis: 100%; font-size: 14.5px; }
+.privacy summary { cursor: pointer; width: max-content; }
+.privacy p { margin: 8px 0 0; max-width: 80ch; }
+.privacy a { text-decoration: underline; }
+
+@media (max-width: 1020px) {
+  .hero, .method, .split, .ask { grid-template-columns: minmax(0, 1fr); }
+  .hero, .method, .split { gap: 40px; }
+}
+@media (max-width: 860px) { .nav-links { display: none; } .lang-switch { margin-left: auto; } }
+@media (max-width: 720px) {
+  .wrap { padding-left: 18px; padding-right: 18px; }
+  .hero { padding-top: 32px; }
+  .hero .btn { width: 100%; }
+  .answer, .board, .fields, .mail { padding: 24px 20px; }
+  .passes li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .wont { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  section.band, footer { padding-top: 0; margin-top: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><i aria-hidden="true">AI</i>Visibility Audit</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#method" data-i18n="nav_how">How it works</a>
+    <a href="#sources" data-i18n="see">See a real example</a>
+    <a href="#request" data-i18n="cta">Ask for a free trial audit</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language / Lingua">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="it" aria-pressed="false">IT</button>
+  </div>
+</div></header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1 data-i18n-html="hero_h1">Does AI recommend <em>you</em> or a competitor?</h1>
+      <p class="lede" data-i18n="hero_lede">I ask AI the questions your customers ask and see whom it names. Then I tell you what to fix.</p>
+      <div class="ctas">
+        <a class="btn" href="#request" data-i18n="cta">Ask for a free trial audit</a>
+        <a class="btn ghost" href="#sources" data-i18n="see">See a real example</a>
+      </div>
+    </div>
+    <figure class="answer">
+      <p class="small" data-i18n="a_label">A real question, asked twice</p>
+      <p class="gq" data-i18n="a_q">best software for project management and team task automation</p>
+      <p class="small" data-i18n="a_yes">Both times AI names</p>
+      <ul class="names" id="named"><li>monday.com</li><li>ClickUp</li><li>Wrike</li><li>Smartsheet</li><li>Asana</li></ul>
+      <p class="small" data-i18n="a_no">It never names</p>
+      <ul class="names no"><li>Notion</li></ul>
+      <figcaption class="small" data-i18n="a_foot">Answers from OpenAI, the company behind ChatGPT, 8 December 2026. Asked in Italian.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap band" id="method">
+    <div class="method">
+      <div>
+        <h2 data-i18n="m_h2">One answer can be luck</h2>
+        <p class="lead" data-i18n-html="m_lead">AI can answer the same question in different ways. <span>So I ask it more than once.</span></p>
+      </div>
+      <ol class="passes">
+        <li><div class="glyph" aria-hidden="true"><span data-i18n="g1">best supplier of...</span><span data-i18n="g2">how much does... cost</span><span data-i18n="g3">who makes... near me</span></div>
+          <div><h3 data-i18n="m1_h">I ask what your customers ask</h3><p data-i18n="m1_p">These are the questions of people who are still choosing whom to buy from.</p></div></li>
+        <li><div class="glyph" aria-hidden="true"><i></i><i></i><i class="miss"></i><b data-i18n="g4">named 2 times out of 3</b></div>
+          <div><h3 data-i18n="m2_h">I count who gets named</h3><p data-i18n-html="m2_p">You and your competitors, question by question. In <a href="https://x.com/boringmarketer/status/2124924162825138598">a study of 1,804 answers</a>, the same AI asked again after 12 minutes put a different brand first 28% of the time.</p></div></li>
+        <li><div class="glyph" aria-hidden="true"><span data-i18n="g5">rankings</span><span data-i18n="g6">guides</span><span data-i18n="g7">competitors' sites</span></div>
+          <div><h3 data-i18n="m3_h">I read the pages behind the answer</h3><p data-i18n="m3_p">That is where it can change: a list that adds you, a price put right, a better page on your own site.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap band" id="sources">
+    <h2 data-i18n="so_h2">A real example: Notion</h2>
+    <p class="sub" data-i18n="so_sub">Notion is a program for documents and projects, used all over the world. I tried five customer questions: in three of them AI never names it.</p>
+    <div class="split">
+      <div class="board">
+        <h3 data-i18n="so_board">Does AI name it?</h3>
+        <ul class="asks">
+          <li data-q="Q02"><span data-i18n="q2">how to centralise team information and documents</span><b data-i18n="n2">0 of 4</b><small><span data-i18n="instead">Named instead:</span> SharePoint, Confluence, Asana</small></li>
+          <li data-q="Q03"><span data-i18n="q3">best software for projects and team tasks</span><b data-i18n="n3">0 of 2</b><small><span data-i18n="instead">Named instead:</span> monday.com, ClickUp, Wrike, Smartsheet, Asana</small></li>
+          <li data-q="Q05"><span data-i18n="q5">all-in-one software for documents and projects</span><b data-i18n="n5">0 of 2</b><small><span data-i18n="instead">Named instead:</span> ClickUp</small></li>
+          <li data-q="Q01"><span data-i18n="q1">best wiki for a company</span><b class="yes" data-i18n="n1">4 of 4</b></li>
+          <li data-q="Q04"><span data-i18n="q4">what software to manage company knowledge costs a small firm</span><b class="yes" data-i18n="n4">2 of 2</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="so_todo">What I would do this week</h3>
+        <ul class="todo">
+          <li><b data-i18n="t1_h">Ask one list to add it</b><p data-i18n="t1_p">The magazine TechRadar ranks the best task apps. The competitors are there, Notion is not: the email to the author is ready to check.</p></li>
+          <li><b data-i18n="t2_h">Improve one page</b><p data-i18n="t2_p">Its guide closest to “how to centralise team information” was last changed in May 2023 and gives no prices. The lists AI read do.</p></li>
+          <li><b data-i18n="t3_h">Check the prices others print</b><p data-i18n="t3_p">Nine pages say what Notion costs. Each has at least one current price: nothing to correct.</p></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" data-i18n="so_note">Behind these 14 answers there were 63 pages: 12 name only competitors. All public data: this was not made for Notion, or with Notion.</p>
+  </section>
+
+  <section class="wrap band" id="request">
+    <h2 data-i18n="cta">Ask for a free trial audit</h2>
+    <p class="sub" data-i18n="get"></p>
+    <form class="ask" id="ask" novalidate>
+      <div class="fields">
+        <div><label><span data-i18n="f_site">Your company's website</span><input name="site" type="text" required inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="60" aria-describedby="e-site" data-i18n-ph="p_site" placeholder="yourcompany.com"></label><p class="err" id="e-site" role="alert"></p></div>
+        <div><label><span data-i18n="f_sell">What do you sell?</span><small data-i18n="h_sell">In the words a customer would use.</small><input name="sell" type="text" required maxlength="60" aria-describedby="e-sell" data-i18n-ph="p_sell" placeholder="pumps for the food industry"></label><p class="err" id="e-sell" role="alert"></p></div>
+        <div class="ctas"><button class="btn" type="submit" data-i18n="open"></button></div>
+        <div class="done" id="done" role="status"></div>
+      </div>
+      <div class="mail">
+        <h3 data-i18n="mail_h"></h3>
+        <p class="letter" id="letter"></p>
+        <h3 class="next" data-i18n="get_h"></h3>
+        <ul class="gets"><li data-i18n="get1"></li><li data-i18n="get2"></li><li data-i18n="get3"></li></ul>
+      </div>
+    </form>
+  </section>
+
+  <section class="wrap band" id="limits">
+    <h2 data-i18n="w_h2">What I do not promise</h2>
+    <div class="wont">
+      <div><h3><s data-i18n="w1_h">“AI will name you”</s></h3><p data-i18n="w1_p">Nobody can guarantee it. You fix the pages AI reads, ask the same questions again and see if anything has changed.</p></div>
+      <div><h3><s data-i18n="w2_h">“A thousand people a month ask this”</s></h3><p data-i18n="w2_p">No AI publishes how often a question is asked. Whoever sells you an exact number is guessing.</p></div>
+      <div><h3><s data-i18n="w3_h">“Everybody gets this answer”</s></h3><p data-i18n="w3_p">AI also looks at who is asking and at their past chats. The trend counts, not a single answer.</p></div>
+      <div><h3><s data-i18n="w4_h">“Leave it to us, we publish for you”</s></h3><p data-i18n="w4_p">You get things to do and texts to check. I publish nothing in your name and write to nobody.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span class="who">Riccardo Capanna</span>
+  <a href="https://github.com/errer441122/ai-visibility-audit-geo" data-i18n="tech">The project on GitHub</a>
+  <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>
+  <details class="privacy"><summary>Privacy</summary><div data-i18n-html="privacy"><p>No cookies, no analytics, no ads. The form sends nothing: it prepares a message, which leaves only if you send it on LinkedIn.</p><p>If you write to me, I see your LinkedIn profile and what you wrote. I use them only to prepare the audit and answer you, that is, to act on your request (GDPR Art. 6(1)(b)). AI only gets the questions, never your name. I keep them only as long as I need them for this, and I delete them sooner if you ask. LinkedIn handles your data under <a href="https://www.linkedin.com/legal/privacy-policy">its own policy</a>.</p><p>The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>. If you choose a language, the choice is saved only in your browser; clearing this site's data deletes it.</p><p>Data controller: Riccardo Capanna, reachable on <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. There you can ask for access, rectification, erasure, restriction, portability or objection (GDPR Arts. 15-21). If you have not written to me I have no data about you: for GitHub's logs ask them directly. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 23 December 2026.</p></div></details>
+</div></footer>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const PROFILE = "https://www.linkedin.com/in/riccardo-capanna-039a43415/";
+
+const TEXT = {
+  en: {
+    title: "AI Visibility Audit: does AI recommend you or a competitor?",
+    nav_how: "How it works", see: "See a real example", cta: "Ask for a free trial audit",
+    hero_h1: "Does AI recommend <em>you</em> or a competitor?",
+    hero_lede: "I ask AI the questions your customers ask and see whom it names. Then I tell you what to fix.",
+    a_label: "A real question, asked twice", a_q: "best software for project management and team task automation",
+    a_yes: "Both times AI names", a_no: "It never names", a_foot: "Answers from OpenAI, the company behind ChatGPT, 8 December 2026. Asked in Italian.",
+    m_h2: "One answer can be luck", m_lead: "AI can answer the same question in different ways. <span>So I ask it more than once.</span>",
+    g1: "best supplier of...", g2: "how much does... cost", g3: `who makes... near me`, g4: "named 2 times out of 3", g5: "rankings", g6: "guides", g7: "competitors' sites",
+    m1_h: "I ask what your customers ask", m1_p: `These are the questions of people who are still choosing whom to buy from.`,
+    m2_h: "I count who gets named", m2_p: 'You and your competitors, question by question. In <a href="https://x.com/boringmarketer/status/2124924162825138598">a study of 1,804 answers</a>, the same AI asked again after 12 minutes put a different brand first 28% of the time.',
+    m3_h: "I read the pages behind the answer", m3_p: "That is where it can change: a list that adds you, a price put right, a better page on your own site.",
+    so_h2: "A real example: Notion", so_sub: "Notion is a program for documents and projects, used all over the world. I tried five customer questions: in three of them AI never names it.",
+    so_board: "Does AI name it?", instead: "Named instead:",
+    q1: "best wiki for a company", q2: "how to centralise team information and documents", q3: "best software for projects and team tasks",
+    q4: "what software to manage company knowledge costs a small firm", q5: "all-in-one software for documents and projects",
+    n1: "4 of 4", n2: "0 of 4", n3: "0 of 2", n4: "2 of 2", n5: "0 of 2",
+    so_todo: "What I would do this week",
+    t1_h: "Ask one list to add it", t1_p: "The magazine TechRadar ranks the best task apps. The competitors are there, Notion is not: the email to the author is ready to check.",
+    t2_h: "Improve one page", t2_p: 'Its guide closest to “how to centralise team information” was last changed in May 2023 and gives no prices. The lists AI read do.',
+    t3_h: "Check the prices others print", t3_p: "Nine pages say what Notion costs. Each has at least one current price: nothing to correct.",
+    so_note: "Behind these 14 answers there were 63 pages: 12 name only competitors. All public data: this was not made for Notion, or with Notion.",
+    get: "Two lines and you send me the request on LinkedIn. It costs nothing and commits you to nothing. I prepare the audit myself: I am Riccardo Capanna, a Digital Marketing student.",
+    f_site: "Your company's website", p_site: "yourcompany.com", f_sell: "What do you sell?", h_sell: "In the words a customer would use.", p_sell: "pumps for the food industry",
+    e_site: "Write the address of your site, for example yourcompany.com.", e_sell: "Write what you sell, even in three words.",
+    open: "Copy and open LinkedIn", mail_h: "Your message", letter: "Hello, I would like the free trial audit. Website: {site}. We sell: {sell}.",
+    done: "Message copied. On my profile choose <b>Connect</b>, then <b>Add a note</b>, and paste it. No note available? Connect anyway: I will write to you.",
+    select: "Your browser did not let me copy: the message is selected, copy it and paste it on my profile.", again: "Open my LinkedIn profile",
+    get_h: "What you receive", get1: "Whom AI names on five of your customers' questions: you or your competitors.", get2: "Which pages it takes the answer from.", get3: "At most three things to fix, in order of importance.",
+    w_h2: "What I do not promise",
+    w1_h: '“AI will name you”', w1_p: "Nobody can guarantee it. You fix the pages AI reads, ask the same questions again and see if anything has changed.",
+    w2_h: '“A thousand people a month ask this”', w2_p: "No AI publishes how often a question is asked. Whoever sells you an exact number is guessing.",
+    w3_h: '“Everybody gets this answer”', w3_p: "AI also looks at who is asking and at their past chats. The trend counts, not a single answer.",
+    w4_h: '“Leave it to us, we publish for you”', w4_p: "You get things to do and texts to check. I publish nothing in your name and write to nobody.",
+    tech: `The project on GitHub`,
+    privacy: `<p>No cookies, no analytics, no ads. The form sends nothing: it prepares a message, which leaves only if you send it on LinkedIn.</p><p>If you write to me, I see your LinkedIn profile and what you wrote. I use them only to prepare the audit and answer you, that is, to act on your request (GDPR Art. 6(1)(b)). AI only gets the questions, never your name. I keep them only as long as I need them for this, and I delete them sooner if you ask. LinkedIn handles your data under <a href="https://www.linkedin.com/legal/privacy-policy">its own policy</a>.</p><p>The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>. If you choose a language, the choice is saved only in your browser; clearing this site's data deletes it.</p><p>Data controller: Riccardo Capanna, reachable on <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. There you can ask for access, rectification, erasure, restriction, portability or objection (GDPR Arts. 15-21). If you have not written to me I have no data about you: for GitHub's logs ask them directly. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 23 December 2026.</p>`,
+  },
+  it: {
+    title: "AI Visibility Audit: l'AI consiglia te o un concorrente?",
+    nav_how: "Come funziona", see: "Guarda un esempio vero", cta: "Chiedi un audit di prova gratuito",
+    hero_h1: "L'AI consiglia <em>te</em> o un concorrente?",
+    hero_lede: "Faccio all'AI le domande dei tuoi clienti e guardo chi nomina. Poi ti dico che cosa sistemare.",
+    a_label: "Una domanda vera, fatta due volte", a_q: "miglior software per gestione progetti e automazione task team",
+    a_yes: "Tutte e due le volte l'AI nomina", a_no: "Non nomina mai", a_foot: "Risposte di OpenAI, l'azienda di ChatGPT, 8 dicembre 2026.",
+    m_h2: "Una risposta sola può essere un caso", m_lead: "Alla stessa domanda l'AI può rispondere in modi diversi. <span>Per questo la faccio più volte.</span>",
+    g1: "miglior fornitore di...", g2: "quanto costa...", g3: `chi fa... vicino a me`, g4: "nominata 2 volte su 3", g5: "classifiche", g6: "guide", g7: "siti dei concorrenti",
+    m1_h: "Chiedo quello che chiedono i tuoi clienti", m1_p: `Sono le domande di chi sta ancora scegliendo da chi comprare.`,
+    m2_h: "Conto chi viene nominato", m2_p: 'Tu e i tuoi concorrenti, domanda per domanda. In <a href="https://x.com/boringmarketer/status/2124924162825138598">uno studio su 1.804 risposte</a>, la stessa AI interrogata di nuovo dopo 12 minuti metteva al primo posto un altro marchio nel 28% dei casi.',
+    m3_h: "Leggo le pagine da cui arriva la risposta", m3_p: "È lì che può cambiare: una classifica che ti aggiunge, un prezzo corretto, una pagina migliore sul tuo sito.",
+    so_h2: "Un esempio vero: Notion", so_sub: "Notion è un programma per documenti e progetti, usato in tutto il mondo. Ho provato con cinque domande di un cliente: in tre l'AI non lo nomina mai.",
+    so_board: "L'AI lo nomina?", instead: "Al suo posto:",
+    q1: "migliore wiki per un'azienda", q2: "come centralizzare informazioni e documenti del team", q3: "miglior software per progetti e attività del team",
+    q4: "quanto costa a una PMI un software per gestire le conoscenze", q5: "software tutto in uno per documenti e progetti",
+    n1: "4 su 4", n2: "0 su 4", n3: "0 su 2", n4: "2 su 2", n5: "0 su 2",
+    so_todo: "Che cosa farei questa settimana",
+    t1_h: "Chiedere a una classifica di aggiungerlo", t1_p: "La rivista TechRadar elenca le migliori app per le attività. I concorrenti ci sono, Notion no: l'email per l'autore è già pronta da controllare.",
+    t2_h: "Migliorare una pagina", t2_p: "La sua guida più vicina a «come centralizzare le informazioni del team» è ferma a maggio 2023 e non dice i prezzi. Le classifiche lette dall'AI sì.",
+    t3_h: "Controllare i prezzi scritti dagli altri", t3_p: "Nove pagine dicono quanto costa Notion. Ognuna ha almeno un prezzo attuale: niente da correggere.",
+    so_note: "Dietro queste 14 risposte c'erano 63 pagine: 12 nominano solo i concorrenti. Sono tutti dati pubblici: l'esempio non è stato fatto per Notion, né con Notion.",
+    get: "Due righe e mi mandi la richiesta su LinkedIn. Non costa niente e non ti impegna a niente. L'audit lo preparo di persona: sono Riccardo Capanna, studente di Digital Marketing.",
+    f_site: "Il sito della tua azienda", p_site: "tuaazienda.it", f_sell: "Che cosa vendete?", h_sell: "Con le parole che userebbe un cliente.", p_sell: "pompe per l'industria alimentare",
+    e_site: "Scrivi l'indirizzo del sito, per esempio tuaazienda.it.", e_sell: "Scrivi che cosa vendete, bastano tre parole.",
+    open: "Copia e apri LinkedIn", mail_h: "Il tuo messaggio", letter: "Buongiorno, vorrei l'audit di prova gratuito. Sito: {site}. Vendiamo: {sell}.",
+    done: "Messaggio copiato. Sul mio profilo scegli <b>Collegati</b>, poi <b>Aggiungi una nota</b>, e incollalo. Non puoi aggiungere una nota? Collegati lo stesso: ti scrivo io.",
+    select: "Il browser non mi ha lasciato copiare: il messaggio è selezionato, copialo e incollalo sul mio profilo.", again: "Apri il mio profilo LinkedIn",
+    get_h: "Che cosa ricevi", get1: "Chi viene nominato dall'AI in cinque domande dei tuoi clienti: tu o i concorrenti.", get2: "Da quali pagine prende la risposta.", get3: "Al massimo tre cose da sistemare, in ordine di importanza.",
+    w_h2: "Che cosa non prometto",
+    w1_h: "«L'AI farà il tuo nome»", w1_p: "Nessuno può garantirlo. Si sistemano le pagine che l'AI legge, si rifanno le stesse domande e si guarda se è cambiato qualcosa.",
+    w2_h: "«Lo chiedono mille persone al mese»", w2_p: "Nessuna AI pubblica quante volte viene fatta una domanda. Chi ti vende un numero esatto tira a indovinare.",
+    w3_h: "«Questa risposta la vedono tutti»", w3_p: "L'AI tiene conto anche di chi chiede e delle sue conversazioni passate. Conta la tendenza, non la singola risposta.",
+    w4_h: "«Pensiamo a tutto noi, anche a pubblicare»", w4_p: "Ricevi cose da fare e testi da controllare. Non pubblico niente a nome tuo e non scrivo a nessuno.",
+    tech: `Il progetto su GitHub`,
+    privacy: `<p>Niente cookie, statistiche o pubblicità. Il modulo non invia niente: prepara un messaggio, che parte solo se lo mandi tu su LinkedIn.</p><p>Se mi scrivi, vedo il tuo profilo LinkedIn e quello che hai scritto. Li uso solo per preparare l'audit e risponderti, cioè per dare seguito alla tua richiesta (art. 6, par. 1, lett. b GDPR). All'AI arrivano solo le domande, mai il tuo nome. Li tengo solo per il tempo che serve a questo, e li cancello prima se me lo chiedi. LinkedIn tratta i tuoi dati secondo <a href="https://www.linkedin.com/legal/privacy-policy">la sua informativa</a>.</p><p>La pagina è ospitata su GitHub Pages, quindi quando la apri GitHub (GitHub, Inc.) riceve il tuo indirizzo IP e lo conserva per sicurezza, come <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">spiega GitHub</a>. Se scegli una lingua, la scelta resta salvata solo nel tuo browser; la cancelli eliminando i dati di questo sito.</p><p>Titolare del trattamento: Riccardo Capanna, raggiungibile su <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>. Lì puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità od opposizione (artt. 15-21 GDPR). Se non mi hai scritto non ho dati su di te: per i registri di GitHub rivolgiti direttamente a loro. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it/">Garante</a>. Aggiornata il 23 dicembre 2026.</p>`,
+  },
+};
+
+// Language: ?lang= in the link, then the choice saved on any of my pages, then the browser's language.
+function saveLang(lang) { try { localStorage.setItem("portfolio_lang", lang); } catch {} }
+function startLang() {
+  const asked = new URLSearchParams(location.search).get("lang");
+  if (asked === "en" || asked === "it") { saveLang(asked); return asked; }
+  try { const saved = localStorage.getItem("portfolio_lang"); if (saved === "en" || saved === "it") return saved; } catch {}
+  for (const l of navigator.languages || [navigator.language || ""]) { const x = String(l).slice(0, 2).toLowerCase(); if (x === "en" || x === "it") return x; }
+  return "en";
+}
+let LANG = startLang();
+const T = (k) => TEXT[LANG][k];
+
+// The request: a message the visitor pastes on LinkedIn. Nothing leaves from this page.
+const form = $("#ask");
+const typed = (name) => form.elements[name].value.trim().replace(/\s+/g, " ");
+function isSite(v) {
+  try { return /^[^\s.@]+(\.[^\s.@]+)+$/.test(v.replace(/^https?:\/\//i, "").split(/[/?#]/)[0]) && !!new URL(/^https?:/i.test(v) ? v : "https://" + v); } catch { return false; }
+}
+const message = (show = (value) => value) => T("letter").replace(/\{(\w+)\}/g, (_, k) => show(typed(k), k));
+function preview() { $("#letter").innerHTML = message((value, k) => (value ? `<mark>${esc(value)}</mark>` : `<i>${esc(T("p_" + k))}</i>`)); }
+function check(name, ok) {
+  form.elements[name].setAttribute("aria-invalid", String(!ok));
+  $("#e-" + name).textContent = ok ? "" : T("e_" + name);
+  return ok;
+}
+function ready() {
+  const site = check("site", isSite(typed("site"))), sell = check("sell", !!typed("sell"));
+  if (!site || !sell) form.elements[site ? "sell" : "site"].focus();
+  return site && sell;
+}
+form.addEventListener("input", (e) => {
+  preview();
+  $("#done").textContent = "";
+  if (e.target.getAttribute("aria-invalid") === "true") check(e.target.name, e.target.name === "site" ? isSite(typed("site")) : !!typed("sell"));
+});
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!ready()) return;
+  let result = "done";
+  try { await navigator.clipboard.writeText(message()); } catch { getSelection().selectAllChildren($("#letter")); result = "select"; }
+  $("#done").innerHTML = `${T(result)} <a href="${PROFILE}" target="_blank" rel="noopener">${T("again")}</a>`;
+  if (result === "done") window.open(PROFILE, "_blank", "noopener");
+});
+
+function applyLang(lang) {
+  LANG = lang;
+  document.documentElement.lang = lang;
+  document.title = T("title");
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = T(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = T(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = T(el.dataset.i18nPh); });
+  for (const name of ["site", "sell"]) if (form.elements[name].getAttribute("aria-invalid") === "true") check(name, false);
+  $("#done").textContent = "";
+  preview();
+}
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+  saveLang(b.dataset.lang);
+  const u = new URL(location.href);
+  if (u.searchParams.has("lang")) { u.searchParams.set("lang", b.dataset.lang); history.replaceState(null, "", u); }
+  applyLang(b.dataset.lang);
+}));
+applyLang(LANG);
+</script>
+</body>
+</html>
