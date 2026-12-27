@@ -1,7 +1,8 @@
 """python caso-notion/prova.py: i numeri scritti sulla pagina escono davvero dalle risposte salvate."""
 import json
+import os
 
-from chiedi import leggi
+from chiedi import chiedi, in_breve, leggi
 from conta import QUI, conta, nominati
 
 d = json.loads((QUI / "domande.json").read_text(encoding="utf-8"))
@@ -18,4 +19,10 @@ errore = {"status": "error", "branded": False, "query_id": "Q09", "answer_text":
 assert conta([errore], "Notion", [])["perse"] == []
 assert leggi({"output": [{"type": "web_search_call", "action": {"type": "search"}}, {"type": "message", "content": [
     {"type": "output_text", "text": "ciao", "annotations": [{"url": "https://a.it"}]}]}]}) == ("ciao", ["https://a.it"], 1)
+os.environ["OPENAI_API_KEY"] = "chiave\nspezzata"  # si ferma prima di collegarsi a Internet
+try:
+    chiedi("prova")
+    raise SystemExit("doveva fermarsi")
+except ValueError as e:
+    assert "spezzata" in str(e) and in_breve(e) == "ValueError"
 print("Tutto torna.")

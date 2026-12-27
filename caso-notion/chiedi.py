@@ -29,12 +29,17 @@ def leggi(dati: dict) -> tuple[str, list[str], int]:
     return testo, list(dict.fromkeys(link)), ricerche
 
 
+def in_breve(errore: Exception) -> str:
+    """Tipo e codice, mai il messaggio: con una chiave incollata male il messaggio la contiene, e finirebbe nel file."""
+    return f"{type(errore).__name__} {getattr(errore, 'code', '')}".strip()
+
+
 def chiedi(domanda: str) -> tuple[str, list[str], int]:
     # tool_choice "required": deve cercare sul web, altrimenti risponde a memoria
     corpo = {"model": "gpt-4o-mini", "tools": [{"type": "web_search"}], "tool_choice": "required", "input": domanda}
     richiesta = urllib.request.Request(
         "https://api.openai.com/v1/responses", json.dumps(corpo).encode(),
-        {"Content-Type": "application/json", "Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"})
+        {"Content-Type": "application/json", "Authorization": f"Bearer {os.environ['OPENAI_API_KEY'].strip()}"})
     with urllib.request.urlopen(richiesta, timeout=90) as risposta:
         return leggi(json.load(risposta))
 
@@ -45,7 +50,7 @@ def main() -> None:
     if sys.argv[1:2] != ["--invia"] or len(sys.argv) != 3:
         print(f"{len(da_fare)} richieste a OpenAI. Per farle davvero: --invia nuove.json")
         return
-    if not os.environ.get("OPENAI_API_KEY"):
+    if not os.environ.get("OPENAI_API_KEY", "").strip():
         sys.exit("Manca OPENAI_API_KEY.")
     uscita = Path(sys.argv[2])
     if uscita.exists():
@@ -57,7 +62,7 @@ def main() -> None:
             risposta, link, ricerche = chiedi(testo)
             riga |= {"status": "ok", "answer_text": risposta, "cited_urls": link, "web_searches": ricerche}
         except (OSError, ValueError) as errore:  # una domanda fallita non conta come "non nominato"
-            riga |= {"status": "error", "error": str(errore), "answer_text": "", "cited_urls": []}
+            riga |= {"status": "error", "error": in_breve(errore), "answer_text": "", "cited_urls": []}
         righe.append(riga)
         print(d["id"], volta, riga["status"])
     uscita.write_text(json.dumps({"executed_at": datetime.now(timezone.utc).isoformat(), "records": righe},
