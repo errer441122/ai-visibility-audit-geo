@@ -1,0 +1,64 @@
+{
+  "nota": "Esempio con soli dati pubblici: non è stato fatto per Notion, né con Notion.",
+  "target_brand": "Notion",
+  "competitors": [
+    "ClickUp",
+    "Airtable",
+    "Coda",
+    "Confluence",
+    "SharePoint",
+    "Asana",
+    "monday.com",
+    "Slite",
+    "Tettra",
+    "Guru",
+    "Wrike",
+    "Smartsheet"
+  ],
+  "queries": [
+    {
+      "id": "Q01",
+      "branded": false,
+      "variants": [
+        "migliore wiki aziendale per startup",
+        "quale software scegliere per la knowledge base aziendale"
+      ]
+    },
+    {
+      "id": "Q02",
+      "branded": false,
+      "variants": [
+        "come centralizzare le informazioni del team",
+        "strumento per raccogliere documenti e procedure interne"
+      ]
+    },
+    {
+      "id": "Q03",
+      "branded": false,
+      "variants": [
+        "miglior software per gestione progetti e automazione task team"
+      ]
+    },
+    {
+      "id": "Q04",
+      "branded": false,
+      "variants": [
+        "quanto costa un software di knowledge management per PMI"
+      ]
+    },
+    {
+      "id": "Q05",
+      "branded": false,
+      "variants": [
+        "software all in one per documenti e project management"
+      ]
+    },
+    {
+      "id": "Q06",
+      "branded": true,
+      "variants": [
+        "recensioni Notion per team aziendali"
+      ]
+    }
+  ]
+}

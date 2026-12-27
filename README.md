@@ -34,8 +34,21 @@ L'esempio non è stato fatto per Notion, né con Notion.
 
 Nessuno può garantire che l'AI faccia il tuo nome, e nessuna AI pubblica quante volte viene fatta una domanda. Si sistemano le pagine, si rifanno le stesse domande e si guarda che cosa è cambiato.
 
-## Il codice
+## Rifai il conto
 
-È scritto in Python e non è pubblico. Lo mostro dal vivo in un colloquio o in una chiamata: [scrivimi su LinkedIn](https://www.linkedin.com/in/riccardo-capanna-039a43415/). *The code is private; I am happy to show it live.*
+Nella cartella [`caso-notion`](caso-notion) ci sono le [16 risposte dell'AI](caso-notion/risposte.json) così come sono arrivate l'8 dicembre 2026, e gli script che fanno le domande e contano i nomi. Basta Python, senza installare niente e senza chiavi:
 
-© 2026 Riccardo Capanna. Tutti i diritti riservati. Il carattere Archivo ha la sua [licenza](docs/fonts/OFL-Archivo.txt).
+```bash
+python caso-notion/conta.py    # chi viene nominato, domanda per domanda
+python caso-notion/prova.py    # controlla che i numeri tornino
+```
+
+Per rifare le domande c'è `chiedi.py`: serve una chiave OpenAI, e le 16 richieste costano circa 20 centesimi.
+
+Due risposte restano fuori dal conto, perché la domanda conteneva già il nome Notion. È una sola AI in un solo giorno: basta per mostrare come si conta, non per fare una classifica di questi programmi.
+
+**Che cosa resta privato:** il prodotto completo, cioè come si trovano il motivo e il rimedio e come si preparano i testi. Lo mostro dal vivo in un colloquio o in una chiamata: [scrivimi su LinkedIn](https://www.linkedin.com/in/riccardo-capanna-039a43415/).
+
+*The [`caso-notion`](caso-notion) folder holds the 16 raw AI answers and the scripts that ask and count. The full product is private; I am happy to show it live.*
+
+© 2026 Riccardo Capanna. Tutti i diritti riservati; script e risposte del caso si possono scaricare ed eseguire per rifare il conto. Il carattere Archivo ha la sua [licenza](docs/fonts/OFL-Archivo.txt).
