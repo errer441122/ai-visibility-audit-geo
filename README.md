@@ -62,7 +62,7 @@ python caso-notion/conta.py caso-notion/risposte.json gennaio.json   # che cosa 
 ```
 
 - **Il modello che ha risposto resta scritto** accanto a ogni risposta, anche se è diverso da quello chiesto.
-- **Si dice «è cambiato» solo se Notion passa da mai a sempre, o il contrario.** Con due risposte per domanda, il resto può essere un caso.
+- **Si dice «è cambiato» solo se Notion passa da mai a sempre, o il contrario.** Con due o quattro risposte per domanda, il resto può essere un caso.
 - **Gemini cerca con il motore di Perplexity, non con Google:** le condizioni di Google vietano di salvare e contare le risposte ottenute con la sua ricerca.
 - **Si interrogano i modelli, non le app:** ChatGPT, Gemini e Perplexity sul telefono possono rispondere in modo diverso.
 

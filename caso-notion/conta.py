@@ -42,7 +42,7 @@ def conta(risposte: list[dict], marchio: str, concorrenti: list[str]) -> dict:
 
 
 def cambio(prima: list[bool], dopo: list[bool]) -> str:
-    """Con due risposte per domanda conta solo il passaggio da sempre a mai, o il contrario: il resto può essere un caso."""
+    """Le risposte per domanda sono due o quattro: conta solo il passaggio da sempre a mai, o il contrario. Il resto può essere un caso."""
     if not prima or not dopo:
         return "manca una delle due misure"
     if all(prima) != all(dopo) and any(prima) != any(dopo):
