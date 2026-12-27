@@ -1,7 +1,8 @@
 """Conta chi viene nominato nelle risposte salvate. Non usa Internet e non serve nessuna chiave.
 
-    python caso-notion/conta.py               # le 16 risposte dell'8 dicembre 2026
-    python caso-notion/conta.py nuove.json    # quelle raccolte con chiedi.py
+    python caso-notion/conta.py                          # le 16 risposte dell'8 dicembre 2026
+    python caso-notion/conta.py nuove.json               # quelle raccolte con chiedi.py, un'AI alla volta
+    python caso-notion/conta.py risposte.json nuove.json # che cosa è cambiato tra le due date, per la stessa AI
 
 È lo script del caso Notion, estratto dal programma completo. Usa solo la libreria standard di Python.
 """
@@ -40,12 +41,30 @@ def conta(risposte: list[dict], marchio: str, concorrenti: list[str]) -> dict:
     return {"per_domanda": per_domanda, "volte": volte, "primo": primo, "perse": perse}
 
 
-def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8")
-    d = json.loads((QUI / "domande.json").read_text(encoding="utf-8"))
-    salvate = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else QUI / "risposte.json").read_text(encoding="utf-8"))
-    marchio = d["target_brand"]
-    c = conta(salvate["records"], marchio, d["competitors"])
+def cambio(prima: list[bool], dopo: list[bool]) -> str:
+    """Con due risposte per domanda conta solo il passaggio da sempre a mai, o il contrario: il resto può essere un caso."""
+    if not prima or not dopo:
+        return "manca una delle due misure"
+    if all(prima) != all(dopo) and any(prima) != any(dopo):
+        return "ORA SÌ" if all(dopo) else "ORA NO"
+    return "uguale" if sum(prima) * len(dopo) == sum(dopo) * len(prima) else "può essere un caso"
+
+
+def apri(nome: str) -> dict:
+    """Le risposte di un file, divise per AI."""
+    f = Path(nome)
+    dati = json.loads((f if f.exists() else QUI / nome).read_text(encoding="utf-8"))
+    per_ai: dict[str, list] = {}
+    for r in dati["records"]:
+        per_ai.setdefault(r["engine"], []).append(r)
+    return {"data": dati["executed_at"][:10], "modello": dati.get("model"), "per_ai": per_ai}
+
+
+def scheda(nome_ai: str, righe: list[dict], file: dict, d: dict) -> None:
+    marchio, c = d["target_brand"], conta(righe, d["target_brand"], d["competitors"])
+    modelli = {r.get("model") or r.get("model_requested") or file["modello"] or "modello non registrato" for r in righe}
+    fallite = sum(r["status"] != "ok" for r in righe)
+    print(f"\n=== {nome_ai}: {', '.join(sorted(modelli))}, {file['data']}{f', {fallite} risposte non arrivate' if fallite else ''} ===")
     testi = {q["id"]: " / ".join(q["variants"]) for q in d["queries"]}
     for qid, liste in c["per_domanda"].items():
         altri = Counter(n for nomi in liste for n in nomi if n != marchio)
@@ -53,10 +72,33 @@ def main() -> None:
         print(f"     {marchio}: {sum(marchio in nomi for nomi in liste)} su {len(liste)}"
               f"   altri: {', '.join(f'{n} {k}' for n, k in altri.most_common()) or 'nessuno in elenco'}")
     totale = sum(map(len, c["per_domanda"].values()))
-    print(f"\nDomande in cui {marchio} non compare mai: {len(c['perse'])} su {len(c['per_domanda'])} ({', '.join(c['perse'])})")
+    print(f"\nDomande in cui {marchio} non compare mai: {len(c['perse'])} su {len(c['per_domanda'])} ({', '.join(c['perse']) or 'nessuna'})")
     print(f"\n{'Marchio':<12} nominato in {totale} risposte / per primo")
     for nome, k in c["volte"].most_common():
         print(f"{nome:<12} {k:>3} / {c['primo'][nome]}")
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    d = json.loads((QUI / "domande.json").read_text(encoding="utf-8"))
+    file = [apri(nome) for nome in sys.argv[1:3] or ["risposte.json"]]
+    if len(file) == 1:
+        for ai, righe in file[0]["per_ai"].items():
+            scheda(ai, righe, file[0], d)
+        return
+    marchio, (prima, dopo) = d["target_brand"], file
+    uguali = [ai for ai in prima["per_ai"] if ai in dopo["per_ai"]]
+    print(f"{marchio}: {prima['data']} e {dopo['data']}" if uguali else "Nessuna AI in comune tra le due misure.")
+    for ai in uguali:
+        a, b = (conta(f["per_ai"][ai], marchio, d["competitors"])["per_domanda"] for f in file)
+        print(f"\n=== {ai} ===")
+        for q in d["queries"]:
+            if q["branded"]:
+                continue
+            x, y = ([marchio in nomi for nomi in m.get(q["id"], [])] for m in (a, b))
+            print(f"{q['id']}  {sum(x)} su {len(x)} -> {sum(y)} su {len(y)}  {cambio(x, y)}")
+    for ai in set(dopo["per_ai"]) - set(uguali):
+        print(f"\n{ai}: prima misura il {dopo['data']}, il confronto parte dalla prossima.")
 
 
 if __name__ == "__main__":

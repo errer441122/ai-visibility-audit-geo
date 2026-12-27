@@ -20,7 +20,7 @@
 
 ## Un esempio vero
 
-Dati pubblici, dicembre 2026. In tre domande su cinque l'AI non consiglia mai Notion. Ogni volta il motivo è diverso, e quindi anche il rimedio:
+Dati pubblici, 8 dicembre 2026, modello `gpt-4o-mini` di OpenAI con ricerca sul web. In tre domande su cinque l'AI non consiglia mai Notion. Ogni volta il motivo è diverso, e quindi anche il rimedio:
 
 | Il motivo più probabile | Il rimedio |
 | --- | --- |
@@ -43,12 +43,31 @@ python caso-notion/conta.py    # chi viene nominato, domanda per domanda
 python caso-notion/prova.py    # controlla che i numeri tornino
 ```
 
-Per rifare le domande c'è `chiedi.py`: serve una chiave OpenAI, e le 16 richieste costano circa 20 centesimi.
-
 Due risposte restano fuori dal conto, perché la domanda conteneva già il nome Notion. È una sola AI in un solo giorno: basta per mostrare come si conta, non per fare una classifica di questi programmi.
+
+## Quale AI risponde, e la prossima misura
+
+| AI | Modello | A che punto è |
+| --- | --- | --- |
+| OpenAI | `gpt-4o-mini` | misurato l'8 dicembre 2026; OpenAI lo spegne il 14 gennaio 2027 |
+| OpenAI | `gpt-6-luna` | pronto: è il modello che OpenAI indica al suo posto |
+| Perplexity | `perplexity/sonar` | pronto, ancora da misurare |
+| Gemini | `google/gemini-3.8-flash` | pronto, ancora da misurare |
+
+Le stesse domande si rifanno dopo un mese, prima che il primo modello sparisca. Quel giorno rispondono tutti e quattro, così il confronto può continuare:
+
+```bash
+python caso-notion/chiedi.py --invia gennaio.json                 # chiede le chiavi e fa 16 domande a testa: in tutto meno di un euro
+python caso-notion/conta.py caso-notion/risposte.json gennaio.json   # che cosa è cambiato
+```
+
+- **Il modello che ha risposto resta scritto** accanto a ogni risposta, anche se è diverso da quello chiesto.
+- **Si dice «è cambiato» solo se Notion passa da mai a sempre, o il contrario.** Con due risposte per domanda, il resto può essere un caso.
+- **Gemini cerca con il motore di Perplexity, non con Google:** le condizioni di Google vietano di salvare e contare le risposte ottenute con la sua ricerca.
+- **Si interrogano i modelli, non le app:** ChatGPT, Gemini e Perplexity sul telefono possono rispondere in modo diverso.
 
 **Che cosa resta privato:** il prodotto completo, cioè come si trovano il motivo e il rimedio e come si preparano i testi. Lo mostro dal vivo in un colloquio o in una chiamata: [scrivimi su LinkedIn](https://www.linkedin.com/in/riccardo-capanna-039a43415/).
 
-*The [`caso-notion`](caso-notion) folder holds the 16 raw AI answers and the scripts that ask and count. The full product is private; I am happy to show it live.*
+*The [`caso-notion`](caso-notion) folder holds the 16 raw answers (OpenAI `gpt-4o-mini`, 8 December 2026) and the scripts that ask OpenAI, Perplexity and Gemini and compare two dates. The full product is private; I am happy to show it live.*
 
 © 2026 Riccardo Capanna. Tutti i diritti riservati; script e risposte del caso si possono scaricare ed eseguire per rifare il conto. Il carattere Archivo ha la sua [licenza](docs/fonts/OFL-Archivo.txt).

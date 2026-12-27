@@ -1,5 +1,7 @@
 {
   "executed_at": "2026-12-08T11:56:36.608720+00:00",
+  "model": "gpt-4o-mini",
+  "model_note": "OpenAI, via API, ricerca web obbligatoria. Aggiunto il 27 dicembre 2026 leggendo lo script usato quel giorno: le risposte qui sotto non sono state toccate.",
   "records": [
     {
       "query_id": "Q01",

@@ -1,9 +1,9 @@
-"""python caso-notion/prova.py: i numeri scritti sulla pagina escono davvero dalle risposte salvate."""
+"""python caso-notion/prova.py: i numeri scritti sulla pagina escono davvero dalle risposte salvate. Non si collega a nessuno."""
 import json
 import os
 
-from chiedi import chiedi, in_breve, leggi
-from conta import QUI, conta, nominati
+from chiedi import AI, chiedi, in_breve, leggi, riga_di
+from conta import QUI, cambio, conta, nominati
 
 d = json.loads((QUI / "domande.json").read_text(encoding="utf-8"))
 risposte = json.loads((QUI / "risposte.json").read_text(encoding="utf-8"))["records"]
@@ -19,9 +19,25 @@ errore = {"status": "error", "branded": False, "query_id": "Q09", "answer_text":
 assert conta([errore], "Notion", [])["perse"] == []
 assert leggi({"output": [{"type": "web_search_call", "action": {"type": "search"}}, {"type": "message", "content": [
     {"type": "output_text", "text": "ciao", "annotations": [{"url": "https://a.it"}]}]}]}) == ("ciao", ["https://a.it"], 1)
+# Perplexity e Gemini: i link citati sono numeri che rimandano alle pagine trovate
+perplexity = {"model": "perplexity/sonar", "output": [
+    {"type": "search_results", "queries": ["a", "b"], "results": [{"id": 1, "url": "https://a.it"}, {"id": 2, "url": "https://b.it"}, {"id": 3, "url": "https://c.it"}]},
+    {"type": "message", "content": [{"type": "output_text", "text": "**Slite**[2] e Notion[web:1][2], nel [2026] e [9]", "annotations": []}]}]}
+assert leggi(perplexity) == ("**Slite**[2] e Notion[web:1][2], nel [2026] e [9]", ["https://b.it", "https://a.it"], 2)
+assert nominati(leggi(perplexity)[0], ["Notion", "Slite"]) == ["Slite", "Notion"]
+r = riga_di("perplexity", perplexity)
+assert (r["status"], r["model_requested"], r["model"]) == ("ok", "perplexity/sonar", "perplexity/sonar")
+# ha risposto un modello diverso da quello chiesto: resta scritto. E una risposta a memoria non si conta
+a_memoria = riga_di("gemini", {"model": "google/altro", "output": perplexity["output"][1:]})
+assert (a_memoria["status"], a_memoria["error"], a_memoria["model_requested"], a_memoria["model"]) == ("error", "nessuna ricerca web", AI["gemini"][0], "google/altro")
+assert riga_di("openai", {"output": []})["error"] == "risposta vuota"
+
+# da una misura all'altra: con due risposte per domanda vale solo da mai a sempre
+assert [cambio([False] * 2, [True] * 2), cambio([True] * 2, [False] * 2), cambio([False] * 2, [False, True]), cambio([True] * 2, [True] * 2), cambio([], [True])] == [
+    "ORA SÌ", "ORA NO", "può essere un caso", "uguale", "manca una delle due misure"]
 os.environ["OPENAI_API_KEY"] = "chiave\nspezzata"  # si ferma prima di collegarsi a Internet
 try:
-    chiedi("prova")
+    chiedi("openai", "prova")
     raise SystemExit("doveva fermarsi")
 except ValueError as e:
     assert "spezzata" in str(e) and in_breve(e) == "ValueError"
