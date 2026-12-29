@@ -47,6 +47,18 @@ def leggi(dati: dict) -> tuple[str, list[str], int]:
     return testo, list(dict.fromkeys(link)), ricerche
 
 
+def cercato(dati: dict) -> tuple[list[str], list[dict]]:
+    """Che cosa ha scritto l'AI nella ricerca, e le pagine trovate, citate o no. Le pagine le elenca solo Perplexity (anche per Gemini)."""
+    ricerche, pagine = [], []
+    for pezzo in dati.get("output", []):
+        azione = pezzo.get("action") or {}
+        ricerche += pezzo.get("queries") or azione.get("queries") or [azione.get("query")]
+        if pezzo.get("type") == "search_results":
+            pagine += [{"url": r["url"], "title": r.get("title") or "", "updated": (r.get("last_updated") or r.get("date") or "")[:10]}
+                       for r in pezzo.get("results") or [] if r.get("url")]
+    return list(dict.fromkeys(r for r in ricerche if r)), pagine
+
+
 def in_breve(errore: Exception) -> str:
     """Tipo e codice, mai il messaggio: con una chiave incollata male il messaggio la contiene, e finirebbe nel file."""
     return f"{type(errore).__name__} {getattr(errore, 'code', '')}".strip()
@@ -66,8 +78,10 @@ def chiedi(ai: str, domanda: str) -> dict:
 def riga_di(ai: str, dati: dict) -> dict:
     """Che cosa si salva. Una risposta data a memoria, senza cercare, non si conta: non è la stessa misura."""
     testo, link, ricerche = leggi(dati)
+    scritte, trovate = cercato(dati)
     esito = {"status": "ok"} if testo and ricerche else {"status": "error", "error": "nessuna ricerca web" if testo else "risposta vuota"}
-    return {"model_requested": AI[ai][0], "model": dati.get("model"), **esito, "answer_text": testo, "cited_urls": link, "web_searches": ricerche}
+    return {"model_requested": AI[ai][0], "model": dati.get("model"), **esito, "answer_text": testo, "cited_urls": link, "web_searches": ricerche,
+            "search_queries": scritte, "found_pages": trovate, "asked_from": None}  # nessun luogo impostato, come a dicembre
 
 
 def main() -> None:

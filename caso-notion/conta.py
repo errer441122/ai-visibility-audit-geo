@@ -11,6 +11,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from statistics import median_low
 
 QUI = Path(__file__).parent
 SCHEDA_FONTE = re.compile(r"^[ \t]*\[[^\]\n]*\]\(https?://[^)\s]*\)[ \t]*$", re.M)
@@ -39,6 +40,19 @@ def conta(risposte: list[dict], marchio: str, concorrenti: list[str]) -> dict:
         primo.update(nomi[:1])
     perse = [d for d, liste in per_domanda.items() if not any(marchio in nomi for nomi in liste)]
     return {"per_domanda": per_domanda, "volte": volte, "primo": primo, "perse": perse}
+
+
+def trovate_e_citate(righe: list[dict]) -> str:
+    """Le pagine citate accanto a quelle trovate e scartate, con la data di mezzo. Senza data vuol dire che non si sa, non che è vecchia."""
+    citate = {u for r in righe for u in r["cited_urls"]}
+    pagine = {p["url"]: p["updated"] for r in righe for p in r.get("found_pages") or []}
+    if not pagine:
+        return ""
+    gruppi = []
+    for nome, date in (("citate", [d for u, d in pagine.items() if u in citate]), ("scartate", [d for u, d in pagine.items() if u not in citate])):
+        note = [d for d in date if d]
+        gruppi.append(f"{len(date)} {nome} ({len(note)} con data" + (f", quella di mezzo {median_low(note)}" if note else "") + ")")
+    return f"pagine trovate: {', '.join(gruppi)}"
 
 
 def cambio(prima: list[bool], dopo: list[bool]) -> str:
@@ -71,6 +85,15 @@ def scheda(nome_ai: str, righe: list[dict], file: dict, d: dict) -> None:
         print(f"{qid}  {testi[qid]}")
         print(f"     {marchio}: {sum(marchio in nomi for nomi in liste)} su {len(liste)}"
               f"   altri: {', '.join(f'{n} {k}' for n, k in altri.most_common()) or 'nessuno in elenco'}")
+        sue = [r for r in righe if r["query_id"] == qid and r["status"] == "ok"]
+        parole = list(dict.fromkeys(r["variant"] for r in sue))
+        for detta in parole if len(parole) > 1 else ():  # due modi di chiedere possono volere due cose diverse: la media lo nasconde
+            nomi = Counter(n for r in sue if r["variant"] == detta for n in nominati(r["answer_text"], [marchio, *d["competitors"]]))
+            print(f"       «{detta}»: {', '.join(f'{n} {k}' for n, k in nomi.most_common()) or 'nessuno in elenco'}")
+        if cercate := dict.fromkeys(s for r in sue for s in r.get("search_queries") or []):
+            print(f"       ha cercato: {'; '.join(cercate)}")
+        if pagine := trovate_e_citate(sue):
+            print(f"       {pagine}")
     totale = sum(map(len, c["per_domanda"].values()))
     print(f"\nDomande in cui {marchio} non compare mai: {len(c['perse'])} su {len(c['per_domanda'])} ({', '.join(c['perse']) or 'nessuna'})")
     print(f"\n{'Marchio':<12} nominato in {totale} risposte / per primo")
