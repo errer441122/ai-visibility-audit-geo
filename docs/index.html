@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <title>AI Visibility Audit: does AI recommend you or a competitor?</title>
 <meta name="description" content="I ask AI the questions your customers ask, see whom it names and tell you what to fix. Ask for a free trial audit.">
 <meta property="og:type" content="website">
@@ -13,188 +13,226 @@
 <meta property="og:image" content="https://errer441122.github.io/ai-visibility-audit-geo/anteprima.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f6cb37' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2315181a' d='M5 6h22v5H5zM5 21h22v5H5zM2 14h28v4H2z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230c0b0a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ff7d33' d='M5 6h22v5H5zM5 21h22v5H5zM2 14h28v4H2z'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Archivo"; src: url("fonts/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
 
+/* one theme, dark. Radii: 20 frame, 12 inside it, 10 buttons and fields. Orange always means "what AI picked"; a dashed outline is always Notion. */
 :root {
-  color-scheme: light;
-  --page: #f3f4f5; --sunk: #e5e7e9; --sheet: #fdfdfd;
-  --ink: #15181a; --ink-2: #3a4045; --muted: #5c646a; --line: #c9ced2; --field: #757d83; --bad: #a3261a;
-  --signal: #f6cb37;
-  --gut: max(28px, calc(50vw - 600px));
+  color-scheme: dark;
+  --page: #070606; --sheet: #0c0b0a; --raise: #171513;
+  --ink: #f8f5f2; --ink-2: #b5afa9; --muted: #958f89; --line: rgb(255 246 238 / .1); --edge: rgb(255 246 238 / .2); --field: #78716b; --bad: #ff9d8a;
+  --ember: #ff7d33;
+  --gut: max(24px, calc(50vw - 560px));
   --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #141618; --sunk: #1f2326; --sheet: #1f2326;
-    --ink: #eef0f1; --ink-2: #c5cbcf; --muted: #969fa5; --line: #363c41; --field: #7b858b; --bad: #ff9d8a;
-    --signal: #efc233;
-  }
-}
-/* on yellow the text is dark in both themes */
-.on { color-scheme: light; --page: #f6cb37; --sheet: #fffdf6; --ink: #15181a; --ink-2: #2b2e2f; --muted: #4b4a3b; --line: #b8962a; --field: #15181a; --bad: #8c1c10; background: var(--signal); color: var(--ink); }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.55 var(--sans); }
-h1, h2, h3, p, ul, ol, figure { margin: 0; }
-ul, ol { padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 450 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
 p { text-wrap: pretty; }
-a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 3px; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: var(--field); transition: text-decoration-color .2s; }
+a:hover { text-decoration-color: var(--ember); }
 main:focus { outline: 0; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 4px; }
 .wrap { padding-left: var(--gut); padding-right: var(--gut); }
-.band { padding-top: 150px; }
-h1, h2, .big { font-stretch: 72%; font-weight: 800; line-height: .94; letter-spacing: -.015em; text-wrap: balance; }
-h1 { font-size: clamp(56px, 6vw, 100px); }
-h2 { font-size: clamp(42px, 5vw, 76px); max-width: 17em; }
-h3 { font-weight: 700; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
-.sub { font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 60ch; margin-top: 22px; }
-.small { font-size: 15.5px; line-height: 1.45; color: var(--muted); }
-.answer figcaption { text-wrap: balance; }
+.band { padding-top: 176px; }
+h1 { font-stretch: 125%; font-weight: 800; font-size: clamp(36px, 5.1vw, 70px); line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-weight: 600; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+h3 { font-weight: 600; font-size: 20px; line-height: 1.3; letter-spacing: -.012em; }
+.sub { font-size: 18px; color: var(--ink-2); max-width: 58ch; margin-top: 22px; }
+.small { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.mid { max-width: 820px; margin: 0 auto; text-align: center; }
+.mid .sub { margin-left: auto; margin-right: auto; }
 
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 12px; top: 12px; z-index: 1; padding: 12px 18px; background: var(--ink); color: var(--page); font-weight: 700; }
+.skip:focus { left: 12px; top: 12px; z-index: 2; padding: 12px 18px; background: var(--ink); color: var(--page); font-weight: 600; border-radius: 10px; }
+
+/* the panel: a lit metal edge around a dark plate */
+.frame { padding: 8px; border-radius: 20px; background: linear-gradient(#211e1c, #100f0e 45%); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--edge); }
+.plate { height: 100%; border-radius: 12px; background: var(--sheet); border: 1px solid var(--line); overflow: hidden; }
+.bar { padding: 15px 28px; border-bottom: 1px solid var(--line); font-weight: 550; font-size: 15.5px; line-height: 1.45; }
 
 /* nav */
-.nav .wrap { display: flex; align-items: center; gap: 30px; height: 72px; font-size: 16px; }
-.brand { font-stretch: 72%; font-weight: 800; font-size: 23px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; margin-right: auto; }
-.nav-links { display: flex; gap: 30px; white-space: nowrap; }
-.nav-links a { text-decoration: none; }
-.nav-links a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-.lang-switch { display: flex; gap: 4px; }
-.lang-switch button { font: 500 16px var(--sans); color: var(--muted); background: none; border: 0; padding: 8px 6px; cursor: pointer; }
+.nav { position: sticky; top: 0; z-index: 1; background: rgb(7 6 6 / .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; font-size: 15px; }
+.brand { font-stretch: 125%; font-weight: 800; font-size: 17px; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; margin-right: auto; }
+.nav-links { display: flex; align-items: center; gap: 28px; white-space: nowrap; }
+.nav-links a:not(.btn) { color: var(--ink-2); text-decoration: none; transition: color .2s; }
+.nav-links a:not(.btn):hover { color: var(--ink); }
+.nav .btn { min-height: 38px; padding: 0 15px; font-size: 14.5px; }
+.lang-switch { display: flex; }
+.lang-switch button { font: 500 14.5px var(--sans); color: var(--muted); background: none; border: 0; padding: 9px 7px; cursor: pointer; }
 .lang-switch button:hover, .lang-switch button[aria-pressed="true"] { color: var(--ink); }
-.lang-switch button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.lang-switch button[aria-pressed="true"] { font-weight: 650; }
 
-/* opening: the names are the picture */
-.hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: min(calc(100dvh - 72px), 800px); padding-left: var(--gut); }
-.hero > div { align-self: center; padding: 48px 48px 72px 0; }
-.lede { font-size: 22px; line-height: 1.45; color: var(--ink-2); max-width: 36ch; margin: 28px 0 38px; }
-.ctas { display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; font: 700 18px var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; background: var(--ink); color: var(--page); border: 2px solid var(--ink); transition: background-color .2s, color .2s, transform .2s; }
-.btn:hover { background: var(--signal); color: #15181a; }
-.on .btn { color: var(--signal); }
-.on .btn:hover { background: var(--sheet); color: var(--ink); }
-.btn:active { transform: translateY(2px); }
-.more { font-weight: 600; }
-.answer { display: flex; flex-direction: column; justify-content: center; padding: 32px var(--gut) 32px 56px; }
-.gq { font-weight: 700; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; max-width: 26ch; margin: 2px 0 20px; }
-.names { list-style: none; font-stretch: 62%; font-weight: 800; font-size: clamp(52px, min(6.6vw, 9.2vh), 104px); line-height: .88; letter-spacing: -.015em; margin: 6px 0 18px -.04em; }
-.names.no li { position: relative; width: max-content; }
-.names.no li::after { content: ""; position: absolute; left: -.06em; right: -.06em; top: .48em; height: .07em; background: var(--ink); transform-origin: left; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 0; border-radius: 10px; font: 600 16px var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; color: #170c05; background: linear-gradient(#fbf8f5, #ddd2c8); box-shadow: inset 0 1px 0 #fff, 0 14px 30px -14px #000; transition: filter .2s, transform .2s; }
+.btn:hover { filter: brightness(1.07); }
+.btn:active { transform: translateY(1px); }
+.btn.alt { color: var(--ink); background: linear-gradient(#1f1c1a, #0f0e0d); box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--edge); }
+.btn.alt:hover { filter: brightness(1.35); }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* opening */
+.hero { position: relative; padding-top: 84px; isolation: isolate; }
+.hero::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 300px; height: 640px; background: radial-gradient(46% 50% at 50% 46%, rgb(214 84 18 / .3), rgb(150 52 10 / .12) 55%, transparent); }
+.hero .mid { max-width: 1000px; }
+.hero .sub { font-size: 19px; max-width: 46ch; }
+.hero .ctas { justify-content: center; margin: 32px 0 60px; }
+.flow { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; padding: 24px 28px 30px; }
+.flow svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; }
+.flow .small { height: 38px; }
+.flow li { display: flex; align-items: center; height: 46px; font-weight: 550; }
+.flow li span { padding: 0 14px 0 0; }
+.pages li { color: var(--ink-2); font-size: 16px; }
+.names li { font-size: 21px; letter-spacing: -.015em; }
+.names li span, .names .small { padding: 0 0 0 16px; }
+.names .no span { margin-left: 12px; padding: 5px 14px; border: 1.5px dashed var(--field); border-radius: 10px; color: var(--ink-2); }
+.node { align-self: center; justify-self: center; display: grid; place-items: center; width: 84px; height: 84px; margin-top: 38px; border-radius: 20px; font-stretch: 125%; font-weight: 800; font-size: 25px; background: linear-gradient(#2b1a10, #160d08); box-shadow: inset 0 0 0 1px rgb(255 125 51 / .55), inset 0 1px 0 rgb(255 190 150 / .5); }
+.wire { stroke: rgb(255 246 238 / .24); stroke-width: 1.25; }
+.wire.out { stroke: rgb(255 125 51 / .62); }
+.pulse { stroke: #fff3ea; stroke-width: 2; stroke-linecap: round; stroke-dasharray: .07 2; stroke-dashoffset: .12; }
+.pulse.out { stroke: #ffc29c; }
+.hero figcaption { margin: 20px auto 0; max-width: 74ch; text-align: center; text-wrap: balance; }
 
 /* why more than once */
-.method { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 72px; align-items: end; }
-.method header { grid-column: 1 / -1; }
-.num { font-stretch: 62%; font-weight: 800; font-size: clamp(170px, 27vw, 400px); line-height: .78; letter-spacing: -.035em; margin: 72px 0 34px -.04em; font-variant-numeric: lining-nums; }
-.luck figcaption { font-size: 20px; line-height: 1.45; max-width: 40ch; }
-.passes { list-style: none; display: grid; gap: 34px; }
-.passes p { color: var(--ink-2); margin-top: 6px; }
+.method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px 88px; align-items: center; }
+.passes { display: grid; gap: 26px; margin-top: 44px; }
+.passes p { color: var(--ink-2); margin-top: 4px; }
+.luck .plate { padding: 34px 36px 36px; }
+.num { font-stretch: 125%; font-weight: 800; font-size: clamp(64px, 8vw, 104px); line-height: 1; letter-spacing: -.045em; }
+.dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 9px; margin: 28px 0 30px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: #35302c; }
+.dots i:nth-child(-n+28) { background: var(--ember); }
+.luck figcaption { color: var(--ink-2); }
 
 /* example */
-.cases { margin-top: 64px; }
-.cases ol { list-style: none; }
-.cases li, .heads { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); column-gap: 48px; }
-.heads { font-size: 15.5px; color: var(--muted); border-bottom: 3px solid var(--ink); }
-.heads span { padding: 16px 0 14px; }
-.cases li > div { padding: 34px 0 44px; }
-.cases li + li > div { border-top: 1px solid var(--line); }
-.cases .fix { margin-right: calc(-1 * var(--gut)); padding-left: 40px; padding-right: var(--gut); }
-.heads .fix { color: var(--ink); font-weight: 700; margin-bottom: -3px; padding-bottom: 17px; }
-.cases .fix h3 { font-size: 24px; }
-.lab { display: none; font-size: 15.5px; color: var(--muted); }
-.cases p { color: var(--ink-2); }
-.cases .q { color: var(--ink); font-weight: 700; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
-.cases .small { color: var(--muted); margin-top: 12px; }
-.cases .fact { color: var(--ink); font-stretch: 72%; font-weight: 800; font-size: clamp(42px, 4.6vw, 68px); line-height: .92; letter-spacing: -.015em; }
-.cases .fact + p { margin-top: 16px; max-width: 42ch; }
-.cases h3 + p { margin-top: 8px; }
-.sum { font-size: clamp(42px, 5vw, 76px); margin: 110px 0 56px; }
-.sum span { display: block; }
-.ready { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 72px; align-items: start; }
-.ready h3 + p { color: var(--ink-2); margin-top: 10px; }
-.ready .letter { background: var(--sheet); padding: 44px 48px 36px; display: grid; gap: 18px; font-size: 20px; line-height: 1.5; }
-.ready .subj { font-weight: 700; }
-.ready figcaption { margin-top: 12px; }
-.note { font-size: 15.5px; color: var(--muted); margin-top: 48px; max-width: 78ch; }
+.cases { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 72px; }
+.cases .plate { display: grid; grid-template-rows: auto auto 1fr auto; }
+.viz { padding: 40px 28px 34px; border-bottom: 1px solid var(--line); background: #090808; }
+.row { display: flex; gap: 7px; }
+.row i { flex: 1 1 0; max-width: 40px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 8px; font: 600 14px var(--sans); color: var(--muted); background: #221f1c; }
+.row .hot { background: var(--ember); color: #170c05; }
+.row .us { background: none; border: 1.5px dashed #a39c95; color: var(--ink); }
+.row .gap { margin-left: 18px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 20px; }
+.key span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 3px; background: var(--ember); vertical-align: -1px; }
+.key .us::before { background: none; border: 1.5px dashed #a39c95; }
+.txt { padding: 28px 28px 30px; }
+.txt h3 { font-size: clamp(27px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -.03em; }
+.txt p { color: var(--ink-2); margin-top: 12px; }
+.txt .small { color: var(--muted); }
+.fix { padding: 22px 28px 26px; border-top: 1px solid var(--line); background: var(--raise); }
+.fix .small { color: var(--ember); font-weight: 600; }
+.fix h4 { font-weight: 600; font-size: 18px; line-height: 1.35; letter-spacing: -.01em; margin-top: 4px; }
+.fix p:last-child { color: var(--ink-2); margin-top: 4px; }
+.cases .wide { grid-column: 1 / -1; }
+.wide .plate { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+.wide .bar, .wide .viz { grid-column: 1 / -1; }
+.wide .fix { border-top: 0; border-left: 1px solid var(--line); padding-top: 28px; }
+.time { position: relative; display: grid; grid-template-columns: repeat(48, 1fr); align-items: end; border-bottom: 1px solid var(--field); padding-bottom: 8px; }
+.time div { grid-row: 1; display: grid; gap: 4px; justify-items: center; }
+.time i { width: 16px; height: 16px; border-radius: 50%; background: var(--ember); }
+.time .us i { background: var(--page); border: 1.5px dashed #c9c2bb; width: 18px; height: 18px; }
+.years { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 8px; }
+.wide .key span::before { border-radius: 50%; }
+
+.ready { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 72px; align-items: center; margin-top: 144px; }
+.ready h2 { font-size: clamp(30px, 3.3vw, 44px); }
+.ready h2 span { display: block; color: var(--muted); }
+.ready h3 { margin-top: 28px; }
+.ready h3 + p { color: var(--ink-2); margin-top: 6px; }
+.letter { display: grid; gap: 14px; padding: 26px 28px 28px; color: #ddd7d1; }
+.ready figcaption { padding: 14px 28px 16px; border-top: 1px solid var(--line); }
+.note { font-size: 14.5px; color: var(--muted); margin: 56px auto 0; max-width: 92ch; text-align: center; }
 
 /* request */
-.request { margin-top: 150px; padding-top: 96px; padding-bottom: 104px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 88px; }
-.fields { grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 26px; align-content: start; }
-.fields label { display: block; font-weight: 700; font-size: 18px; line-height: 1.35; }
-.fields small { display: block; font-weight: 400; font-size: 15.5px; color: var(--muted); }
-.fields input { display: block; width: 100%; margin-top: 10px; font: 19px var(--sans); color: var(--ink); background: var(--sheet); border: 2px solid var(--field); border-radius: 0; padding: 14px 16px; }
-.fields input::placeholder { color: #6a6a60; opacity: 1; }
+.request { position: relative; isolation: isolate; }
+.request::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 180px; bottom: -120px; background: radial-gradient(44% 48% at 50% 52%, rgb(214 84 18 / .24), rgb(150 52 10 / .1) 55%, transparent); }
+.ask { margin-top: 56px; }
+.ask .plate { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.fields { display: grid; gap: 22px; align-content: start; padding: 40px; }
+.fields label { display: block; font-weight: 600; }
+.fields small { display: block; font-weight: 450; font-size: 14.5px; color: var(--muted); }
+.fields input { display: block; width: 100%; margin-top: 8px; font: 450 17px var(--sans); color: var(--ink); background: #131110; border: 1px solid var(--field); border-radius: 10px; padding: 13px 15px; transition: border-color .2s; }
+.fields input:hover { border-color: #a39c95; }
+.fields input:focus-visible { outline-offset: 1px; border-radius: 10px; }
+.fields input::placeholder { color: #8d867f; opacity: 1; }
 .fields input[aria-invalid="true"] { border-color: var(--bad); }
-.err { font-size: 15.5px; font-weight: 600; color: var(--bad); margin-top: 7px; }
-.mail .letter { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px; max-width: 46ch; }
-.mail mark { background: none; color: inherit; font-weight: 700; }
-.letter i { font-style: normal; color: var(--muted); }
+.err { font-size: 14.5px; font-weight: 550; color: var(--bad); margin-top: 6px; }
+.err:empty, .done:empty { display: none; }
+.mail { padding: 40px; border-left: 1px solid var(--line); background: var(--raise); }
+#letter { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 10px; color: var(--ink-2); }
+.mail mark { background: none; color: var(--ink); font-weight: 600; }
+.mail i { font-style: normal; color: var(--muted); }
 .mail .next { margin-top: 34px; }
-.gets { margin-top: 8px; padding-left: 20px; display: grid; gap: 6px; max-width: 46ch; }
-.done:empty { display: none; }
-.done a { font-weight: 700; }
+.gets { list-style: disc; margin-top: 10px; padding-left: 20px; display: grid; gap: 8px; color: var(--ink-2); }
+.gets ::marker { color: var(--ember); }
+.done a { font-weight: 600; }
 
 /* limits */
-.wont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 60px 88px; margin-top: 60px; }
-.wont h3 { font-stretch: 72%; font-weight: 800; font-size: clamp(30px, 2.9vw, 42px); line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
-.wont s { text-decoration-thickness: .06em; }
-.wont p { margin-top: 14px; color: var(--ink-2); max-width: 48ch; }
+.wont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 88px; margin-top: 60px; }
+.wont h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+.wont s { text-decoration-color: rgb(255 125 51 / .75); text-decoration-thickness: 1.5px; }
+.wont p { margin-top: 10px; color: var(--ink-2); max-width: 48ch; }
 
-footer { margin-top: 150px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: baseline; padding-bottom: 56px; font-size: 16px; }
-footer .who { font-stretch: 72%; font-weight: 800; font-size: 23px; margin-right: auto; }
-.privacy { flex-basis: 100%; font-size: 15.5px; color: var(--muted); }
+footer { margin-top: 176px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: baseline; padding-top: 36px; padding-bottom: 48px; font-size: 15px; }
+footer .who { font-weight: 600; font-size: 17px; margin-right: auto; }
+.privacy { flex-basis: 100%; font-size: 14.5px; color: var(--muted); }
 .privacy summary { cursor: pointer; width: max-content; }
-.privacy p { margin: 8px 0 0; max-width: 80ch; }
+.privacy p { margin: 10px 0 0; max-width: 84ch; }
 
-/* the AI names five, then the missing one is struck out */
+/* a light runs from the pages to AI, then from AI to the names; it never reaches Notion */
 @media (prefers-reduced-motion: no-preference) {
-  #named li { animation: in .5s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--i) * 90ms); }
-  .names.no li::after { animation: strike .5s cubic-bezier(.6, 0, .2, 1) .75s both; }
-  @keyframes in { from { opacity: 0; transform: translateY(.25em); } }
-  @keyframes strike { from { transform: scaleX(0); } }
+  .pulse { animation: run 5s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: calc(var(--i) * 70ms); }
+  .pulse.out { animation-delay: calc(1.5s + var(--i) * 70ms); }
+  @keyframes run { 0% { stroke-dashoffset: .12; } 32%, 100% { stroke-dashoffset: -1.05; } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 
-@media (max-width: 1020px) {
-  .hero, .method, .ready, .request { grid-template-columns: minmax(0, 1fr); }
-  .hero { min-height: 0; padding-left: 0; }
-  .hero > div { padding: 40px var(--gut) 56px; }
-  .answer { padding: 44px var(--gut) 40px; }
-  .names { font-size: clamp(60px, 17vw, 120px); }
-  .method, .ready { gap: 48px; }
-  .num { margin-top: 24px; }
-  .fields { grid-column: auto; grid-row: auto; }
-  .cases li, .heads { column-gap: 32px; }
-  .cases .fix { padding-left: 28px; }
-}
-@media (max-width: 920px) {
+@media (max-width: 960px) {
   .nav-links { display: none; }
-  .heads { display: none; }
-  .cases { border-top: 3px solid var(--ink); }
-  .cases li { grid-template-columns: minmax(0, 1fr); }
-  .cases li > div { padding: 28px 0 0; }
-  .cases li + li > div { border-top: 0; }
-  .cases li + li > div:first-child { padding-top: 48px; }
-  .cases .fix { margin: 28px calc(-1 * var(--gut)) 0; padding: 24px var(--gut) 28px; }
-  .lab { display: block; margin-bottom: 4px; }
-  .wont { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .band { padding-top: 120px; }
+  .method, .cases, .ready, .ask .plate, .wide .plate { grid-template-columns: minmax(0, 1fr); }
+  .wide .plate { grid-template-rows: none; }
+  .wide .fix { border-left: 0; border-top: 1px solid var(--line); padding-top: 22px; }
+  .ready { margin-top: 104px; }
+  .mail { border-left: 0; border-top: 1px solid var(--line); }
+  footer { margin-top: 120px; }
 }
-@media (max-width: 720px) {
-  :root { --gut: 20px; }
+@media (max-width: 640px) {
+  :root { --gut: 18px; }
+  h1 { font-stretch: 112%; }
   .band { padding-top: 104px; }
-  .request, footer { margin-top: 104px; }
-  .request { padding-top: 64px; padding-bottom: 72px; }
-  .btn { width: 100%; }
-  .num { font-size: 50vw; }
-  .sum { margin: 72px 0 40px; }
-  .ready .letter { padding: 28px 22px 24px; font-size: 18px; }
+  .hero { padding-top: 52px; }
+  .hero .ctas { margin: 28px 0 44px; }
+  .ctas .btn { width: 100%; }
+  .frame { padding: 6px; border-radius: 17px; }
+  .bar { padding: 14px 18px; }
+  .flow { padding: 18px 14px 20px; }
+  .flow .small { height: 48px; font-size: 13px; line-height: 1.35; max-width: 105px; }
+  .flow li { height: 42px; }
+  .pages .long { display: none; }
+  .flow li span { padding-right: 7px; }
+  .pages li { font-size: 13px; }
+  .names li { font-size: 16px; }
+  .names li span, .names .small { padding: 0 0 0 8px; }
+  .names .no span { margin-left: 4px; padding: 4px 9px; }
+  .node { width: 42px; height: 42px; margin-top: 48px; border-radius: 12px; font-size: 14px; }
+  .luck .plate, .fields, .mail { padding: 24px 20px 26px; }
+  .dots { gap: 5px; }
+  .viz, .txt, .fix, .letter, .ready figcaption { padding-left: 18px; padding-right: 18px; }
+  .row { gap: 4px; }
+  .row i { border-radius: 6px; font-size: 12px; }
+  .row .gap { margin-left: 8px; }
+  .time i { width: 6px; height: 6px; }
+  .time .us i { width: 10px; height: 10px; }
+  .wont { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .note { text-align: left; }
 }
 </style>
 </head>
@@ -205,7 +243,7 @@ footer .who { font-stretch: 72%; font-weight: 800; font-size: 23px; margin-right
   <nav class="nav-links" aria-label="Sections">
     <a href="#method" data-i18n="nav_how">How it works</a>
     <a href="#sources" data-i18n="see">See a real example</a>
-    <a href="#request" data-i18n="cta">Ask for a free trial audit</a>
+    <a class="btn" href="#request" data-i18n="cta">Ask for a free trial audit</a>
   </nav>
   <div class="lang-switch" role="group" aria-label="Language / Lingua">
     <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -214,87 +252,105 @@ footer .who { font-stretch: 72%; font-weight: 800; font-size: 23px; margin-right
 </div></header>
 
 <main id="top" tabindex="-1">
-  <section class="hero">
-    <div>
+  <section class="wrap hero">
+    <div class="mid">
       <h1 data-i18n-html="hero_h1">Does AI recommend you or a competitor?</h1>
-      <p class="lede" data-i18n="hero_lede">I ask AI the questions your customers ask and see whom it names. Then I tell you what to fix.</p>
+      <p class="sub" data-i18n="hero_lede">I ask AI the questions your customers ask and see whom it names. Then I tell you what to fix.</p>
       <div class="ctas">
         <a class="btn" href="#request" data-i18n="cta">Ask for a free trial audit</a>
-        <a class="more" href="#sources" data-i18n="see">See a real example</a>
+        <a class="btn alt" href="#sources" data-i18n="see">See a real example</a>
       </div>
     </div>
-    <figure class="answer on">
-      <p class="small" data-i18n="a_label">A real question, asked twice</p>
-      <p class="gq" data-i18n="a_q">best software for project management and team task automation</p>
-      <p class="small" data-i18n="a_yes">Both times AI names</p>
-      <ul class="names" id="named"><li style="--i:0">monday.com</li><li style="--i:1">ClickUp</li><li style="--i:2">Wrike</li><li style="--i:3">Smartsheet</li><li style="--i:4">Asana</li></ul>
-      <p class="small" data-i18n="a_no">It never names</p>
-      <ul class="names no"><li>Notion</li></ul>
-      <figcaption class="small" data-i18n="a_foot">Answers from gpt-4o-mini, an OpenAI model (the company behind ChatGPT), searching the web on 8 December 2026. Asked in Italian.</figcaption>
+    <figure>
+      <div class="frame"><div class="plate">
+        <p class="bar" data-i18n="a_q">best software for project management and team task automation</p>
+        <div class="flow" id="flow">
+          <svg aria-hidden="true"></svg>
+          <div class="pages"><p class="small" data-i18n="a_pages">Some of the pages it cites</p>
+            <ul><li><span>techradar.com</span></li><li><span>miglior.it</span></li><li><span>g2.com</span></li><li><span>capterra.it</span></li><li class="long"><span>softwaresuggest.com</span></li><li><span>asana.com</span></li></ul></div>
+          <div class="node">AI</div>
+          <div class="names"><p class="small" data-i18n="a_yes">Both times AI names</p>
+            <ul><li><span>monday.com</span></li><li><span>ClickUp</span></li><li><span>Wrike</span></li><li><span>Smartsheet</span></li><li><span>Asana</span></li><li class="no"><span data-i18n="a_no">Never Notion</span></li></ul></div>
+        </div>
+      </div></div>
+      <figcaption class="small" data-i18n="a_foot">A real question, asked twice.</figcaption>
     </figure>
   </section>
 
   <section class="wrap band method" id="method">
-    <header>
+    <div>
       <h2 data-i18n="m_h2">One answer can be luck</h2>
       <p class="sub" data-i18n="m_lead">AI can answer the same question in different ways. So I ask it more than once.</p>
-    </header>
-    <figure class="luck">
+      <ol class="passes">
+        <li><h3 data-i18n="m1_h">I ask what your customers ask</h3><p data-i18n="m1_p">These are the questions of people who are still choosing whom to buy from.</p></li>
+        <li><h3 data-i18n="m2_h">I count who gets named</h3><p data-i18n="m2_p">You and your competitors, question by question.</p></li>
+        <li><h3 data-i18n="m3_h">I read the pages behind the answer</h3><p data-i18n="m3_p">That is where it can change.</p></li>
+      </ol>
+    </div>
+    <figure class="frame luck"><div class="plate">
       <p class="num">28%</p>
-      <figcaption data-i18n-html="m_num">of the time the same AI, asked again after 12 minutes, put a different brand first. From <a href="https://x.com/boringmarketer/status/2124924162825138598">a study of 1,804 answers</a>.</figcaption>
-    </figure>
-    <ol class="passes">
-      <li><h3 data-i18n="m1_h">I ask what your customers ask</h3><p data-i18n="m1_p">These are the questions of people who are still choosing whom to buy from.</p></li>
-      <li><h3 data-i18n="m2_h">I count who gets named</h3><p data-i18n="m2_p">You and your competitors, question by question.</p></li>
-      <li><h3 data-i18n="m3_h">I read the pages behind the answer</h3><p data-i18n="m3_p">That is where it can change: a list that adds you, a price put right, a better page on your own site.</p></li>
-    </ol>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <figcaption data-i18n-html="m_num">of the time the same AI put a different brand first.</figcaption>
+    </div></figure>
   </section>
 
   <section class="wrap band" id="sources">
-    <h2 data-i18n="so_h2">Notion loses three questions out of five. Here is why, and what to do.</h2>
-    <p class="sub" data-i18n="so_sub">Notion is a program for documents and projects, used all over the world. People who ask AI these questions get other names, and Notion's website statistics do not show it.</p>
-    <div class="cases">
-      <div class="heads" aria-hidden="true"><span data-i18n="c_ask">A customer asks</span><span data-i18n="c_why">The most likely reason</span><span class="fix on" data-i18n="c_fix">The fix</span></div>
-      <ol>
-        <li>
-          <div><span class="lab" data-i18n="c_ask">A customer asks</span><p class="q" data-i18n="q1">Best software for projects and team tasks</p><p class="small"><span data-i18n="instead">Among those AI names:</span> <span>monday.com, ClickUp, Wrike, Smartsheet, Asana</span></p></div>
-          <div><span class="lab" data-i18n="c_why">The most likely reason</span><p class="fact" data-i18n="f1">Missing</p><p data-i18n-html="y1">AI cites <a href="https://www.techradar.com/best/best-task-management-apps-of-year">TechRadar's ranking</a> and recommends three of the eight programs in it. Notion is not there.</p></div>
-          <div class="fix on"><span class="lab" data-i18n="c_fix">The fix</span><h3 data-i18n="x1_h">An email to the author</h3><p data-i18n="x1_p">Already written, with facts and sources. You can read it below.</p></div>
-        </li>
-        <li>
-          <div><span class="lab" data-i18n="c_ask">A customer asks</span><p class="q" data-i18n="q2">All-in-one software for documents and projects</p><p class="small"><span data-i18n="instead">Among those AI names:</span> <span>ClickUp, Business in a Box, ONLYOFFICE</span></p></div>
-          <div><span class="lab" data-i18n="c_why">The most likely reason</span><p class="fact" data-i18n="f2">Ninth out of eleven</p><p data-i18n-html="y2">AI cites <a href="https://clickup.com/it/blog/551052/software-per-aree-di-lavoro-unificate">a ranking written by ClickUp</a>, a competitor, which puts itself first.</p></div>
-          <div class="fix on"><span class="lab" data-i18n="c_fix">The fix</span><h3 data-i18n="x2_h">An answer on its own site</h3><p data-i18n="x2_p">A clear page on that question, with prices and limits. Asking a competitor for a better place would be useless.</p></div>
-        </li>
-        <li>
-          <div><span class="lab" data-i18n="c_ask">A customer asks</span><p class="q" data-i18n="q3">How to centralise team information and documents</p><p class="small"><span data-i18n="instead">Among those AI names:</span> <span>SharePoint, Confluence, Asana</span></p></div>
-          <div><span class="lab" data-i18n="c_why">The most likely reason</span><p class="fact" data-i18n="f3">Stuck in 2023</p><p data-i18n-html="y3">AI even cites <a href="https://www.eesel.ai/blog/notion-alternatives">ten alternatives to Notion</a>. <a href="https://www.notion.com/blog/process-documentation-template">The Notion guide</a> closest to the question dates from May 2023 and gives no prices. Of the 9 dated pages AI cites here, 7 were updated from September 2026 on.</p></div>
-          <div class="fix on"><span class="lab" data-i18n="c_fix">The fix</span><h3 data-i18n="x3_h">Three additions to that guide</h3><p data-i18n="x3_p">Prices, a table and this year's date: both rankings AI cites have all three.</p></div>
-        </li>
-      </ol>
+    <div class="mid">
+      <h2 data-i18n="so_h2">Notion loses three questions out of five. Here is why, and what to do.</h2>
+      <p class="sub" data-i18n="so_sub">Notion is a program for documents and projects, used all over the world.</p>
     </div>
-    <p class="sum big" data-i18n-html="r_sum">55 pages checked. <span>Three things to do.</span></p>
+    <ol class="cases">
+      <li class="frame"><div class="plate">
+        <p class="bar" data-i18n="q1">Best software for projects and team tasks</p>
+        <div class="viz">
+          <div class="row" aria-hidden="true"><i class="hot"></i><i class="hot"></i><i class="hot"></i><i></i><i></i><i></i><i></i><i></i><i class="us gap">N</i></div>
+          <p class="key small"><span data-i18n="k1a">Recommended by AI: 3 of 8</span><span class="us" data-i18n="k1b">Notion: not in the list</span></p>
+        </div>
+        <div class="txt"><h3 data-i18n="f1">Missing</h3><p data-i18n-html="y1"></p><p class="small"><span data-i18n="instead">Among those AI names:</span> monday.com, ClickUp, Wrike, Smartsheet, Asana</p></div>
+        <div class="fix"><p class="small" data-i18n="c_fix">The fix</p><h4 data-i18n="x1_h">An email to the author</h4><p data-i18n="x1_p"></p></div>
+      </div></li>
+      <li class="frame"><div class="plate">
+        <p class="bar" data-i18n="q2">All-in-one software for documents and projects</p>
+        <div class="viz">
+          <div class="row" aria-hidden="true"><i class="hot">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i class="us">9</i><i>10</i><i>11</i></div>
+          <p class="key small"><span data-i18n="k2a">First: ClickUp, who wrote the list</span><span class="us" data-i18n="k2b">Ninth: Notion</span></p>
+        </div>
+        <div class="txt"><h3 data-i18n="f2">Ninth out of eleven</h3><p data-i18n-html="y2"></p><p class="small"><span data-i18n="instead">Among those AI names:</span> ClickUp, Business in a Box, ONLYOFFICE</p></div>
+        <div class="fix"><p class="small" data-i18n="c_fix">The fix</p><h4 data-i18n="x2_h">An answer on its own site</h4><p data-i18n="x2_p"></p></div>
+      </div></li>
+      <li class="frame wide"><div class="plate">
+        <p class="bar" data-i18n="q3">How to centralise team information and documents</p>
+        <div class="viz">
+          <!-- one column per month, January 2023 to December 2026; dates read on the cited pages -->
+          <div class="time" aria-hidden="true"><div class="us" style="grid-column:5"><i></i></div><div style="grid-column:22"><i></i></div><div style="grid-column:41"><i></i></div><div style="grid-column:45"><i></i><i></i><i></i><i></i><i></i></div><div style="grid-column:47"><i></i></div><div style="grid-column:48"><i></i></div></div>
+          <div class="years small" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+          <p class="key small"><span data-i18n="k3a">Last update of the pages AI cites</span><span class="us" data-i18n="k3b">Notion's guide</span></p>
+        </div>
+        <div class="txt"><h3 data-i18n="f3">Stuck in 2023</h3><p data-i18n-html="y3"></p><p class="small"><span data-i18n="instead">Among those AI names:</span> SharePoint, Confluence, Asana</p></div>
+        <div class="fix"><p class="small" data-i18n="c_fix">The fix</p><h4 data-i18n="x3_h">Three additions to that guide</h4><p data-i18n="x3_p"></p></div>
+      </div></li>
+    </ol>
     <div class="ready">
       <div>
+        <h2 data-i18n-html="r_sum">55 pages checked. <span>Three things to do.</span></h2>
         <h3 data-i18n="r_h">The first fix, ready to send</h3>
-        <p data-i18n="r_p">You do not get generic advice, you get texts like this one. You check it, add a line of your own and send it yourself.</p>
+        <p data-i18n="r_p">You do not get generic advice, you get texts like this one.</p>
       </div>
-      <figure class="letter">
-        <p class="subj" data-i18n="l_s">Notion, for your list “Best task management app of 2026”</p>
-        <p data-i18n="l_1">Notion is a workspace where a team keeps documents, wiki and projects together. There is a free plan.</p>
-        <p data-i18n-html="l_2">Ramp cut the cost of its productivity tools by about 70% after moving its work into Notion (<a href="https://www.notion.com/customers/ramp">source: Notion</a>).</p>
-        <p data-i18n="l_3">We can open a test account for you. If it does not fit, no problem. Thank you.</p>
+      <figure class="frame"><div class="plate">
+        <p class="bar" data-i18n="l_s">Notion, for your list “Best task management app of 2026”</p>
+        <div class="letter"><p data-i18n="l_1"></p><p data-i18n-html="l_2"></p><p data-i18n="l_3"></p></div>
         <figcaption class="small" data-i18n="l_c">Extract from the email prepared for this example. It was not sent to anyone.</figcaption>
-      </figure>
+      </div></figure>
     </div>
-    <p class="note" data-i18n="so_note">Questions shortened. In the other two AI names Notion every time. One model on one day: gpt-4o-mini by OpenAI, 8 December 2026. The ChatGPT app may answer differently. There were 63 pages behind the answers; 8 could not be opened. All public data: this was not made for Notion, or with Notion.</p>
+    <p class="note" data-i18n="so_note"></p>
   </section>
 
-  <section class="wrap request on" id="request">
-    <header>
+  <section class="wrap band request" id="request">
+    <header class="mid">
       <h2 data-i18n="cta">Ask for a free trial audit</h2>
       <p class="sub" data-i18n="get"></p>
     </header>
+    <div class="frame ask"><div class="plate">
     <form class="fields" id="ask" novalidate>
       <div><label><span data-i18n="f_site">Your company's website</span><input name="site" type="text" required inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="60" aria-describedby="e-site" data-i18n-ph="p_site" placeholder="yourcompany.com"></label><p class="err" id="e-site" role="alert"></p></div>
       <div><label><span data-i18n="f_sell">What do you sell?</span><small data-i18n="h_sell">In the words a customer would use.</small><input name="sell" type="text" required maxlength="60" aria-describedby="e-sell"></label><p class="err" id="e-sell" role="alert"></p></div>
@@ -304,10 +360,11 @@ footer .who { font-stretch: 72%; font-weight: 800; font-size: 23px; margin-right
     </form>
     <div class="mail">
       <h3 data-i18n="mail_h"></h3>
-      <p class="letter" id="letter"></p>
+      <p id="letter"></p>
       <h3 class="next" data-i18n="get_h"></h3>
       <ul class="gets"><li data-i18n="get1"></li><li data-i18n="get2"></li><li data-i18n="get3"></li></ul>
     </div>
+    </div></div>
   </section>
 
   <section class="wrap band" id="limits">
@@ -341,15 +398,15 @@ const TEXT = {
     nav_how: "How it works", see: "See a real example", cta: "Ask for a free trial audit",
     hero_h1: "Does AI recommend you or a competitor?",
     hero_lede: "I ask AI the questions your customers ask and see whom it names. Then I tell you what to fix.",
-    a_label: "A real question, asked twice", a_q: "best software for project management and team task automation",
-    a_yes: "Both times AI names", a_no: "It never names", a_foot: "Answers from gpt-4o-mini, an OpenAI model (the company behind ChatGPT), searching the web on 8 December 2026. Asked in Italian.",
+    a_pages: "Some of the pages it cites", a_q: "best software for project management and team task automation",
+    a_yes: "Both times AI names", a_no: "Never Notion", a_foot: "A real question, asked twice in Italian. Answers from gpt-4o-mini, an OpenAI model (the company behind ChatGPT), searching the web on 8 December 2026.",
     m_h2: "One answer can be luck", m_lead: "AI can answer the same question in different ways. So I ask it more than once.",
     m1_h: "I ask what your customers ask", m1_p: `These are the questions of people who are still choosing whom to buy from.`,
     m2_h: "I count who gets named", m2_p: "You and your competitors, question by question.", m_num: 'of the time the same AI, asked again after 12 minutes, put a different brand first. From <a href="https://x.com/boringmarketer/status/2124924162825138598">a study of 1,804 answers</a>.',
     m3_h: "I read the pages behind the answer", m3_p: "That is where it can change: a list that adds you, a price put right, a better page on your own site.",
     so_h2: "Notion loses three questions out of five. Here is why, and what to do.",
     so_sub: "Notion is a program for documents and projects, used all over the world. People who ask AI these questions get other names, and Notion's website statistics do not show it.",
-    c_ask: "A customer asks", c_why: "The most likely reason", c_fix: "The fix", instead: "Among those AI names:",
+    k1a: "Recommended by AI: 3 of 8", k1b: "Notion: not in the list", k2a: "First: ClickUp, who wrote the list", k2b: "Ninth: Notion", k3a: "Last update of the pages AI cites", k3b: "Notion's guide", c_fix: "The fix", instead: "Among those AI names:",
     q1: "Best software for projects and team tasks", f1: "Missing", y1: `AI cites <a href="https://www.techradar.com/best/best-task-management-apps-of-year">TechRadar's ranking</a> and recommends three of the eight programs in it. Notion is not there.`,
     x1_h: "An email to the author", x1_p: "Already written, with facts and sources. You can read it below.",
     q2: "All-in-one software for documents and projects", f2: "Ninth out of eleven", y2: 'AI cites <a href="https://clickup.com/it/blog/551052/software-per-aree-di-lavoro-unificate">a ranking written by ClickUp</a>, a competitor, which puts itself first.',
@@ -384,15 +441,15 @@ const TEXT = {
     nav_how: "Come funziona", see: "Guarda un esempio vero", cta: "Chiedi un audit di prova gratuito",
     hero_h1: "L'AI consiglia te o un concorrente?",
     hero_lede: "Faccio all'AI le domande dei tuoi clienti e guardo chi nomina. Poi ti dico che cosa sistemare.",
-    a_label: "Una domanda vera, fatta due volte", a_q: "miglior software per gestione progetti e automazione task team",
-    a_yes: "Tutte e due le volte l'AI nomina", a_no: "Non nomina mai", a_foot: "Risposte di gpt-4o-mini, un modello di OpenAI (l'azienda di ChatGPT), con ricerca sul web, 8 dicembre 2026.",
+    a_pages: "Alcune delle pagine che cita", a_q: "miglior software per gestione progetti e automazione task team",
+    a_yes: "Tutte e due le volte l'AI nomina", a_no: "Mai Notion", a_foot: "Una domanda vera, fatta due volte. Risposte di gpt-4o-mini, un modello di OpenAI (l'azienda di ChatGPT), con ricerca sul web, 8 dicembre 2026.",
     m_h2: "Una risposta sola può essere un caso", m_lead: "Alla stessa domanda l'AI può rispondere in modi diversi. Per questo la faccio più volte.",
     m1_h: "Chiedo quello che chiedono i tuoi clienti", m1_p: `Sono le domande di chi sta ancora scegliendo da chi comprare.`,
     m2_h: "Conto chi viene nominato", m2_p: "Tu e i tuoi concorrenti, domanda per domanda.", m_num: 'delle volte la stessa AI, interrogata di nuovo dopo 12 minuti, metteva al primo posto un altro marchio. Da <a href="https://x.com/boringmarketer/status/2124924162825138598">uno studio su 1.804 risposte</a>.',
     m3_h: "Leggo le pagine da cui arriva la risposta", m3_p: "È lì che può cambiare: una classifica che ti aggiunge, un prezzo corretto, una pagina migliore sul tuo sito.",
     so_h2: "Notion perde tre domande su cinque. Ecco perché, e come rimediare.",
     so_sub: "Notion è un programma per documenti e progetti, usato in tutto il mondo. Chi fa queste domande all'AI riceve altri nomi, e le statistiche del sito di Notion non lo mostrano.",
-    c_ask: "Un cliente chiede", c_why: "Il motivo più probabile", c_fix: "Il rimedio", instead: "L'AI nomina, tra gli altri:",
+    k1a: "Consigliati dall'AI: 3 su 8", k1b: "Notion: non è in classifica", k2a: "Primo: ClickUp, che l'ha scritta", k2b: "Nono: Notion", k3a: "Ultimo aggiornamento delle pagine citate dall'AI", k3b: "La guida di Notion", c_fix: "Il rimedio", instead: "L'AI nomina, tra gli altri:",
     q1: "Miglior software per progetti e attività del team", f1: "Assente", y1: `L'AI cita <a href="https://www.techradar.com/best/best-task-management-apps-of-year">la classifica di TechRadar</a> e consiglia tre degli otto programmi che contiene. Notion non c'è.`,
     x1_h: "Un'email all'autore", x1_p: "Già scritta, con i fatti e le fonti. La leggi qui sotto.",
     q2: "Software tutto in uno per documenti e progetti", f2: "Nono su undici", y2: `L'AI cita <a href="https://clickup.com/it/blog/551052/software-per-aree-di-lavoro-unificate">una classifica scritta da ClickUp</a>, un concorrente, che al primo posto mette sé stesso.`,
@@ -488,6 +545,17 @@ document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("clic
   applyLang(b.dataset.lang);
 }));
 applyLang(LANG);
+
+// The two drawings: 100 dots for the 28%, and the lines from the pages to AI and from AI to the names.
+$("#dots").innerHTML = "<i></i>".repeat(100);
+function wires() {
+  const flow = $("#flow"), o = flow.getBoundingClientRect(), n = $(".node").getBoundingClientRect(), y0 = n.top + n.height / 2 - o.top, edge = $(".pages").getBoundingClientRect().right - o.left;
+  const line = (x0, x1, y1, x2, y2, cls, i) => { const m = (x1 + x2) / 2, d = `d="M${x0} ${y1}H${x1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}"`; return `<path class="wire ${cls}" ${d}/><path class="pulse ${cls}" pathLength="1" style="--i:${i}" ${d}/>`; };
+  const side = (css, make) => [...flow.querySelectorAll(css)].filter((el) => el.offsetParent).map((el, i) => { const r = el.getBoundingClientRect(); return make(r.left - o.left, r.right - o.left, r.top + r.height / 2 - o.top, i); }).join("");
+  flow.querySelector("svg").innerHTML = side(".pages li span", (l, r, y, i) => line(r, edge, y, n.left - o.left, y0, "in", i)) + side(".names li:not(.no) span", (l, r, y, i) => line(n.right - o.left, n.right - o.left, y0, l + 6, y, "out", i));
+}
+new ResizeObserver(wires).observe($("#flow"));
+document.fonts.ready.then(wires);
 </script>
 </body>
 </html>
