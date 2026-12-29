@@ -26,7 +26,7 @@ Dati pubblici, 8 dicembre 2026, modello `gpt-4o-mini` di OpenAI con ricerca sul 
 | --- | --- |
 | Non è nella classifica di TechRadar che l'AI cita | Un'email all'autore, già scritta |
 | È nono su undici nella classifica di un concorrente | Una risposta sul proprio sito |
-| La sua guida sull'argomento è ferma al 2023 | Tre aggiunte a quella guida |
+| La sua guida è ferma al 2023; delle 9 pagine con una data citate dall'AI, 7 sono state aggiornate da settembre 2026 in poi | Tre aggiunte a quella guida |
 
 L'esempio non è stato fatto per Notion, né con Notion.
 
@@ -42,6 +42,8 @@ Nella cartella [`caso-notion`](caso-notion) ci sono le [16 risposte dell'AI](cas
 python caso-notion/conta.py    # chi viene nominato, domanda per domanda
 python caso-notion/prova.py    # controlla che i numeri tornino
 ```
+
+**Le parole contano.** A «come centralizzare le informazioni del team» l'AI risponde soprattutto con Confluence e Asana. A «strumento per raccogliere documenti e procedure interne» solo con SharePoint. Sono due bisogni diversi, e lo script li mostra separati.
 
 Due risposte restano fuori dal conto, perché la domanda conteneva già il nome Notion. È una sola AI in un solo giorno: basta per mostrare come si conta, non per fare una classifica di questi programmi.
 
@@ -64,7 +66,8 @@ python caso-notion/conta.py caso-notion/risposte.json gennaio.json   # che cosa 
 - **Il modello che ha risposto resta scritto** accanto a ogni risposta, anche se è diverso da quello chiesto.
 - **Si dice «è cambiato» solo se Notion passa da mai a sempre, o il contrario.** Con due o quattro risposte per domanda, il resto può essere un caso.
 - **Gemini cerca con il motore di Perplexity, non con Google:** le condizioni di Google vietano di salvare e contare le risposte ottenute con la sua ricerca.
-- **Si interrogano i modelli, non le app:** ChatGPT, Gemini e Perplexity sul telefono possono rispondere in modo diverso.
+- **Dalla prossima misura si salva anche che cosa l'AI ha cercato** e, per Perplexity e Gemini, le pagine trovate ma non citate, con la data.
+- **Si interrogano i modelli, non le app:** nelle app contano anche [memoria, istruzioni personali e luogo](https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization). Qui ogni domanda parte da zero e il luogo non è impostato.
 
 **Che cosa resta privato:** il prodotto completo, cioè come si trovano il motivo e il rimedio e come si preparano i testi. Lo mostro dal vivo in un colloquio o in una chiamata: [scrivimi su LinkedIn](https://www.linkedin.com/in/riccardo-capanna-039a43415/).
 
