@@ -1,76 +1,74 @@
+🇮🇹 [Leggi in italiano](README.it.md)
+
 # AI Visibility Audit
 
-🇮🇹 **Un cliente chiede all'AI quale fornitore scegliere. Nomina te o un concorrente?** Questo progetto lo misura e dice che cosa sistemare. [Apri la pagina in italiano](https://errer441122.github.io/ai-visibility-audit-geo/?lang=it)
+**A buyer asks AI which supplier to choose. Does it name you or a competitor?** This project measures it and says what to fix. [Open the page](https://errer441122.github.io/ai-visibility-audit-geo/?lang=en)
 
-**A buyer asks AI which supplier to choose. Does it name you or a competitor?** This project measures it and says what to fix. [Open the page](https://errer441122.github.io/ai-visibility-audit-geo/)
+[![The project page: asked for the best project management software, AI names five competitors and never Notion](assets/page-en.png)](https://errer441122.github.io/ai-visibility-audit-geo/?lang=en)
 
-[![La pagina del progetto: alla domanda sul miglior software per gestire progetti l'AI nomina cinque concorrenti e mai Notion](assets/page.png)](https://errer441122.github.io/ai-visibility-audit-geo/?lang=it)
+## What it does
 
-## Che cosa fa
-
-| Domanda | Che cosa ottieni |
+| Question | What you get |
 | --- | --- |
-| L'AI riesce a leggere il tuo sito? | Le pagine che non vede e il motivo |
-| Chi viene nominato? | Tu e i concorrenti, domanda per domanda |
-| Da dove prende la risposta? | Le pagine che contano, e se su di te dicono il vero |
-| Che cosa faccio lunedì? | Al massimo tre cose, con i testi pronti da controllare |
+| Can AI read your website? | The pages it cannot see, and why |
+| Who gets named? | You and your competitors, question by question |
+| Where does the answer come from? | The pages that matter, and whether what they say about you is true |
+| What do I do on Monday? | Three things at most, with draft texts ready to check |
 
-**Per chi:** marketing e vendite di aziende B2B i cui clienti confrontano i fornitori prima di chiamare.
-**Chi decide:** sempre una persona. Il programma non scrive a nessuno e non pubblica niente.
+**Who it is for:** marketing and sales teams in B2B companies whose customers compare suppliers before they call.
+**Who decides:** always a person. The program writes to nobody and publishes nothing.
 
-## Un esempio vero
+## A real example
 
-Dati pubblici, 8 dicembre 2026, modello `gpt-4o-mini` di OpenAI con ricerca sul web. In tre domande su cinque l'AI non consiglia mai Notion. Ogni volta il motivo è diverso, e quindi anche il rimedio:
+Public data, 8 December 2026, OpenAI's `gpt-4o-mini` model with web search. In three questions out of five, AI never recommends Notion. The reason is different each time, and so is the fix:
 
-| Il motivo più probabile | Il rimedio |
+| Most likely reason | Fix |
 | --- | --- |
-| Non è nella classifica di TechRadar che l'AI cita | Un'email all'autore, già scritta |
-| È nono su undici nella classifica di un concorrente | Una risposta sul proprio sito |
-| La sua guida è ferma al 2023; delle 9 pagine con una data citate dall'AI, 7 sono state aggiornate da settembre 2026 in poi | Tre aggiunte a quella guida |
+| It is missing from the TechRadar ranking that AI cites | An email to the author, already drafted |
+| It is ninth out of eleven in a competitor's ranking | An answer on its own website |
+| Its guide stopped in 2023; of the 9 dated pages AI cites, 7 were updated in September 2026 or later | Three additions to that guide |
 
-L'esempio non è stato fatto per Notion, né con Notion.
+This example was not made for Notion, or with Notion.
 
-## Che cosa non promette
+## What it does not promise
 
-Nessuno può garantire che l'AI faccia il tuo nome, e nessuna AI pubblica quante volte viene fatta una domanda. Si sistemano le pagine, si rifanno le stesse domande e si guarda che cosa è cambiato.
+Nobody can guarantee that AI will name you, and no AI publishes how often a question is asked. You fix the pages, ask the same questions again and look at what changed.
 
-## Rifai il conto
+## Redo the count
 
-Nella cartella [`caso-notion`](caso-notion) ci sono le [16 risposte dell'AI](caso-notion/risposte.json) così come sono arrivate l'8 dicembre 2026, e gli script che fanno le domande e contano i nomi. Basta Python, senza installare niente e senza chiavi:
+The [`caso-notion`](caso-notion) folder holds the [16 AI answers](caso-notion/risposte.json) exactly as they arrived on 8 December 2026, and the scripts that ask the questions and count the names. The questions were asked in Italian. All you need is Python: nothing to install, no keys.
 
 ```bash
-python caso-notion/conta.py    # chi viene nominato, domanda per domanda
-python caso-notion/prova.py    # controlla che i numeri tornino
+python caso-notion/conta.py    # who gets named, question by question
+python caso-notion/prova.py    # checks that the numbers add up
 ```
 
-**Le parole contano.** A «come centralizzare le informazioni del team» l'AI risponde soprattutto con Confluence e Asana. A «strumento per raccogliere documenti e procedure interne» solo con SharePoint. Sono due bisogni diversi, e lo script li mostra separati.
+**Wording matters.** Asked how to bring a team's information together in one place, AI mostly answers Confluence and Asana. Asked for a tool to collect internal documents and procedures, it answers only SharePoint. These are two different needs, and the script shows them separately.
 
-Due risposte restano fuori dal conto, perché la domanda conteneva già il nome Notion. È una sola AI in un solo giorno: basta per mostrare come si conta, non per fare una classifica di questi programmi.
+Two answers are left out of the count, because the question already contained the name Notion. This is one AI on one day: enough to show how the counting works, not to rank these products.
 
-## Quale AI risponde, e la prossima misura
+## Which AI answers, and the next measurement
 
-| AI | Modello | A che punto è |
+| AI | Model | Status |
 | --- | --- | --- |
-| OpenAI | `gpt-4o-mini` | misurato l'8 dicembre 2026; OpenAI lo spegne il 14 gennaio 2027 |
-| OpenAI | `gpt-6-luna` | pronto: è il modello che OpenAI indica al suo posto |
-| Perplexity | `perplexity/sonar` | pronto, ancora da misurare |
-| Gemini | `google/gemini-3.8-flash` | pronto, ancora da misurare |
+| OpenAI | `gpt-4o-mini` | measured on 8 December 2026; OpenAI switches it off on 14 January 2027 |
+| OpenAI | `gpt-6-luna` | ready: it is the replacement OpenAI suggests |
+| Perplexity | `perplexity/sonar` | ready, not measured yet |
+| Gemini | `google/gemini-3.8-flash` | ready, not measured yet |
 
-Le stesse domande si rifanno dopo un mese, prima che il primo modello sparisca. Quel giorno rispondono tutti e quattro, così il confronto può continuare:
+The same questions are asked again after a month, before the first model disappears. On that day all four answer, so the comparison can go on:
 
 ```bash
-python caso-notion/chiedi.py --invia gennaio.json                 # chiede le chiavi e fa 16 domande a testa: in tutto meno di un euro
-python caso-notion/conta.py caso-notion/risposte.json gennaio.json   # che cosa è cambiato
+python caso-notion/chiedi.py --invia gennaio.json                 # asks for the keys, then 16 questions each: less than one euro in total
+python caso-notion/conta.py caso-notion/risposte.json gennaio.json   # what changed
 ```
 
-- **Il modello che ha risposto resta scritto** accanto a ogni risposta, anche se è diverso da quello chiesto.
-- **Si dice «è cambiato» solo se Notion passa da mai a sempre, o il contrario.** Con due o quattro risposte per domanda, il resto può essere un caso.
-- **Gemini cerca con il motore di Perplexity, non con Google:** le condizioni di Google vietano di salvare e contare le risposte ottenute con la sua ricerca.
-- **Dalla prossima misura si salva anche che cosa l'AI ha cercato** e, per Perplexity e Gemini, le pagine trovate ma non citate, con la data.
-- **Si interrogano i modelli, non le app:** nelle app contano anche [memoria, istruzioni personali e luogo](https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization). Qui ogni domanda parte da zero e il luogo non è impostato.
+- **The model that answered is written down** next to every answer, even when it is not the one requested.
+- **It says "changed" only if Notion goes from never to always, or the other way round.** With two or four answers per question, anything else can be chance.
+- **Gemini searches with Perplexity's engine, not with Google:** Google's terms do not allow saving and counting answers obtained with its search.
+- **From the next measurement it also saves what AI searched for** and, for Perplexity and Gemini, the pages found but not cited, with their dates.
+- **It asks the models, not the apps:** in the apps, [memory, personal instructions and location](https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization) also count. Here every question starts from zero, with no location set.
 
-**Che cosa resta privato:** il prodotto completo, cioè come si trovano il motivo e il rimedio e come si preparano i testi. Lo mostro dal vivo in un colloquio o in una chiamata: [scrivimi su LinkedIn](https://www.linkedin.com/in/riccardo-capanna-039a43415/).
+**What stays private:** the full product, meaning how the reason and the fix are found and how the texts are prepared. I show it live in an interview or a call: [message me on LinkedIn](https://www.linkedin.com/in/riccardo-capanna-039a43415/).
 
-*The [`caso-notion`](caso-notion) folder holds the 16 raw answers (OpenAI `gpt-4o-mini`, 8 December 2026) and the scripts that ask OpenAI, Perplexity and Gemini and compare two dates. The full product is private; I am happy to show it live.*
-
-© 2026 Riccardo Capanna. Tutti i diritti riservati; script e risposte del caso si possono scaricare ed eseguire per rifare il conto. Il carattere Archivo ha la sua [licenza](docs/fonts/OFL-Archivo.txt).
+© 2026 Riccardo Capanna. All rights reserved; the scripts and answers of the case can be downloaded and run to redo the count. The Archivo typeface has its own [licence](docs/fonts/OFL-Archivo.txt).
